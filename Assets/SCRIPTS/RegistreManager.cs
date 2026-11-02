@@ -7,6 +7,7 @@ public class RegistreManager : MonoBehaviour
     public List<Carte> registreCartes_P1 = new List<Carte>();
     public List<Carte> registreCartes_P2 = new List<Carte>();
 
+    [Space(10)]
 
     public List<Case> registreCases_Game = new List<Case>();
     public List<Case> registreCases_P1 = new List<Case>();
@@ -60,7 +61,7 @@ public class RegistreManager : MonoBehaviour
                 return null;
         }
     }
-    public void AjouterCarte(Joueur joueur, Carte carte)
+    public void AjouterCarteAuRegistre(Joueur joueur, Carte carte)
     {
         if (carte == null || joueur == Joueur.Game)
             return;
@@ -74,7 +75,7 @@ public class RegistreManager : MonoBehaviour
         }
     }
 
-    public void SuprimerCarte(Joueur joueur, Carte carte)
+    public void SuprimerCarteDuRegistre(Joueur joueur, Carte carte)
     {
         if (carte == null)
             return;
@@ -96,8 +97,8 @@ public class RegistreManager : MonoBehaviour
         if (carte == null || nouveauProprietaire == Joueur.Game)
             return;
 
-        SuprimerCarte(carte.proprietaire_Carte, carte);
-        AjouterCarte(nouveauProprietaire, carte);
+        SuprimerCarteDuRegistre(carte.proprietaire_Carte, carte);
+        AjouterCarteAuRegistre(nouveauProprietaire, carte);
     }
 
     public int CompterCartes(Joueur joueur, NomCarte nomCarte)

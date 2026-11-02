@@ -77,7 +77,7 @@ public class Case : MonoBehaviour
 
     private void OnMouseDown()
     {
-        PAM.DemanderAction(this);
+        PAM.ValiderAction(this);
     }
 
     public void DefinirTypeTuile(TypeTuile tuileCible)

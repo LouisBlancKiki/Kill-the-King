@@ -16,12 +16,13 @@ public class GameManager : MonoBehaviour
     public PlateauManager PM;
     public DeckManager DM;
     public MainManager MM;
-    public TableauManager TM;
+    public PanneauTourManager PTM;
     public BoutonManager BM;
     public ScoreManager SM;
     public PanneauActionManager PAM;
     public RegistreManager RM;
-
+    public PanneauMarcheManager PMM;
+    public PanneauCommandeManager PCM;
     [Space(10)]
 
     // MODE DEV
@@ -49,6 +50,14 @@ public class GameManager : MonoBehaviour
         }
     }
     public int prochainJoueur;
+
+    [Space(10)]
+
+    [Header("<b><color=#FFDC99>TEMPS</color></b>")]
+    public float tempsEntreChaquePioche;
+    public float tempsEntreChaqueDefausse;
+    public float tempsDeplacementDesCartes;
+    public float tempsAvantFinAction;
 
     [Space(10)]
 
@@ -89,6 +98,22 @@ public class GameManager : MonoBehaviour
 
     [Space(10)]
 
+    // RESSOURCES
+    [Header("<b><color=#FFDC99>RESSOURCES </color></b>")]
+    public Color couleur_Ressource_Nourriture;
+    public Color couleur_Ressource_Bois;
+    public Color couleur_Ressource_Pierre;
+    public Color couleur_Ressource_Charbon;
+    public Color couleur_Ressource_Metal;
+
+    public Sprite icone_Ressource_Nourriture;
+    public Sprite icone_Ressource_Bois;
+    public Sprite icone_Ressource_Pierre;
+    public Sprite icone_Ressource_Charbon;
+    public Sprite icone_Ressource_Metal;
+
+    [Space(10)]
+
     // RESSOURCES AU DEPART
     [Header("<b><color=#FFDC99>RESSOURCES AU DEBUT DE PARTIE</color></b>")]
     public int nbPieces_DebutDePartie;
@@ -100,16 +125,16 @@ public class GameManager : MonoBehaviour
 
     [Space(10)]
 
-    // DONNEES DU CHATEAU AU DEPART
-    [Header("<b><color=#FFDC99>RESSOURCES AU DEBUT DE PARTIE</color></b>")]
-    public int pointDeVieChateauMax;
-
-    [Space(10)]
-
     // DONNEES DE DEBUT DE TOUR
     [Header("<b><color=#FFDC99>DONNEES DE DEBUT DE TOUR</color></b>")]
     public int nbCartePiocheesAuDebutDuTour;
     public int nbActionAuDebutDuTour;
+
+    [Space(10)]
+
+    // CHATEAU
+    [Header("<b><color=#FFDC99>RESSOURCES AU DEBUT DE PARTIE</color></b>")]
+    public int pointDeVieChateauMax;
 
     [Space(10)]
 
@@ -170,7 +195,7 @@ public class GameManager : MonoBehaviour
             DM.deck_Actif = DM.deck_P1;
             DM.liste_Deck_Actif = DM.liste_Deck_P1;
             
-            DM.zone_Defaussse_Actif = DM.zone_Defaussse_P1;
+            DM.zone_Defaussse_Actif = DM.zone_Defausse_P1;
             DM.defausse_Actif = DM.defausse_P1;
             DM.liste_Defausse_Actif = DM.liste_Defausse_P1;
 
@@ -179,7 +204,7 @@ public class GameManager : MonoBehaviour
             DM.liste_Main_Actif = DM.liste_Main_P1;
 
             PAM.entete_Action_Actif = PAM.entete_Action_P1;
-            PAM.zone_Bouton_Action_Actif = PAM.zone_Bouton_Action_P1;
+            PAM.zone_Action_Actif = PAM.zone_Action_P1;
             PAM.bouton_Action_Actif = PAM.bouton_Action_P1;
             PAM.info_Action_Actif = PAM.info_Action_P1;
         }
@@ -189,7 +214,7 @@ public class GameManager : MonoBehaviour
             DM.deck_Actif = DM.deck_P2;
             DM.liste_Deck_Actif = DM.liste_Deck_P2;
 
-            DM.zone_Defaussse_Actif = DM.zone_Defaussse_P2;
+            DM.zone_Defaussse_Actif = DM.zone_Defausse_P2;
             DM.defausse_Actif = DM.defausse_P2;
             DM.liste_Defausse_Actif = DM.liste_Defausse_P2;
 
@@ -198,7 +223,7 @@ public class GameManager : MonoBehaviour
             DM.liste_Main_Actif = DM.liste_Main_P2;
 
             PAM.entete_Action_Actif = PAM.entete_Action_P2;
-            PAM.zone_Bouton_Action_Actif = PAM.zone_Bouton_Action_P2;
+            PAM.zone_Action_Actif = PAM.zone_Action_P2;
             PAM.bouton_Action_Actif = PAM.bouton_Action_P2;
             PAM.info_Action_Actif = PAM.info_Action_P2;
         }
@@ -265,7 +290,7 @@ public class GameManager : MonoBehaviour
     {
         Debug.Log("<b><color=#000000>=== CHANGEMENT DE JOUEUR ===</color></b>");
         RedeinirLeJoueurActif();
-        TM.AfficherTableau_DebutDeTour();
+        PTM.AfficherPanneauTour();
     }
 
     // ============================================================
@@ -318,7 +343,7 @@ public class GameManager : MonoBehaviour
 
     public void ConfirmationJoueurPret()
     {
-        TM.MasquerTableau_DebutDeTour();
+        PTM.MasquerPanneauTour();
         Invoke("InitialiserTourDuProchainJoueur", 0.2f);
     }
 

@@ -1,9 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
+using TMPro;
 
 //using System.Drawing;
 using UnityEngine;
+using UnityEngine.SocialPlatforms.Impl;
 using static Elements;
 
 public class ScoreManager : MonoBehaviour
@@ -71,7 +72,25 @@ public class ScoreManager : MonoBehaviour
 
     [Space(10)]
 
-    // BARRE RESSOURCE
+    // PARAMETRES COMPTEUR PIECES
+    [Header("<b><color=#FFDC99>PARAMETRES COMPTEUR PIECES</color></b>")]
+    public float tempsEntreChaquePiece ;
+
+    [Space(10)]
+
+    // COMPTEUR PIECES P1
+    [Header("<b><color=#FFDC99>COMPTEUR PIECES P1</color></b>")]
+    public TMP_Text txt_nbPieces_P1;
+
+    [Space(10)]
+
+    // COMPTEUR PIECES P2
+    [Header("<b><color=#FFDC99>COMPTEUR PIECES P2</color></b>")]
+    public TMP_Text txt_nbPieces_P2;
+
+    [Space(10)]
+
+    // BARRE RESSOURCE P1
     [Header("<b><color=#FFDC99>BARRE RESSOURCE P1</color></b>")]
 
     public GameObject barreRessource_Nourriture_P1;
@@ -79,10 +98,10 @@ public class ScoreManager : MonoBehaviour
     public GameObject barreRessource_Pierre_P1;
     public GameObject barreRessource_Charbon_P1;
     public GameObject barreRessource_Metal_P1;
-
+    
     [Space(10)]
 
-    // BARRE RESSOURCE
+    // BARRE RESSOURCE P2
     [Header("<b><color=#FFDC99>BARRE RESSOURCE P2</color></b>")]
 
     public GameObject barreRessource_Nourriture_P2;
@@ -95,35 +114,30 @@ public class ScoreManager : MonoBehaviour
 
     // NOURRITURE
     [Header("<b><color=#FFDC99>NOURRITURE</color></b>")]
-    public Color couleurRessource_Nourriture;
     public Sprite iconeRessource_Nourriture;
 
     [Space(10)]
 
     // BOIS
     [Header("<b><color=#FFDC99>BOIS</color></b>")]
-    public Color couleurRessource_Bois;
     public Sprite iconeRessource_Bois;
 
     [Space(10)]
 
     // PIERRE
     [Header("<b><color=#FFDC99>PIERRE</color></b>")]
-    public Color couleurRessource_Pierre;
     public Sprite iconeRessource_Pierre;
 
     [Space(10)]
 
     // CHARBON
     [Header("<b><color=#FFDC99>CHARBON</color></b>")]
-    public Color couleurRessource_Charbon;
     public Sprite iconeRessource_Charbon;
 
     [Space(10)]
 
     // METAL
     [Header("<b><color=#FFDC99>METAL</color></b>")]
-    public Color couleurRessource_Metal;
     public Sprite iconeRessource_Metal;
 
     void Start()
@@ -155,17 +169,17 @@ public class ScoreManager : MonoBehaviour
 
     private void AfficherIconeBarreRessource()
     {
-        ConfigurerIconesBarreRessource(barreRessource_Nourriture_P1, couleurRessource_Nourriture, iconeRessource_Nourriture);
-        ConfigurerIconesBarreRessource(barreRessource_Bois_P1, couleurRessource_Bois, iconeRessource_Bois);
-        ConfigurerIconesBarreRessource(barreRessource_Pierre_P1, couleurRessource_Pierre, iconeRessource_Pierre);
-        ConfigurerIconesBarreRessource(barreRessource_Charbon_P1, couleurRessource_Charbon, iconeRessource_Charbon);
-        ConfigurerIconesBarreRessource(barreRessource_Metal_P1, couleurRessource_Metal, iconeRessource_Metal);
+        ConfigurerIconesBarreRessource(barreRessource_Nourriture_P1, GM.couleur_Ressource_Nourriture, iconeRessource_Nourriture);
+        ConfigurerIconesBarreRessource(barreRessource_Bois_P1, GM.couleur_Ressource_Bois, iconeRessource_Bois);
+        ConfigurerIconesBarreRessource(barreRessource_Pierre_P1, GM.couleur_Ressource_Pierre, iconeRessource_Pierre);
+        ConfigurerIconesBarreRessource(barreRessource_Charbon_P1, GM.couleur_Ressource_Charbon, iconeRessource_Charbon);
+        ConfigurerIconesBarreRessource(barreRessource_Metal_P1, GM.couleur_Ressource_Metal, iconeRessource_Metal);
 
-        ConfigurerIconesBarreRessource(barreRessource_Nourriture_P2, couleurRessource_Nourriture, iconeRessource_Nourriture);
-        ConfigurerIconesBarreRessource(barreRessource_Bois_P2, couleurRessource_Bois, iconeRessource_Bois);
-        ConfigurerIconesBarreRessource(barreRessource_Pierre_P2, couleurRessource_Pierre, iconeRessource_Pierre);
-        ConfigurerIconesBarreRessource(barreRessource_Charbon_P2, couleurRessource_Charbon, iconeRessource_Charbon);
-        ConfigurerIconesBarreRessource(barreRessource_Metal_P2, couleurRessource_Metal, iconeRessource_Metal);
+        ConfigurerIconesBarreRessource(barreRessource_Nourriture_P2, GM.couleur_Ressource_Nourriture, iconeRessource_Nourriture);
+        ConfigurerIconesBarreRessource(barreRessource_Bois_P2, GM.couleur_Ressource_Bois, iconeRessource_Bois);
+        ConfigurerIconesBarreRessource(barreRessource_Pierre_P2, GM.couleur_Ressource_Pierre, iconeRessource_Pierre);
+        ConfigurerIconesBarreRessource(barreRessource_Charbon_P2, GM.couleur_Ressource_Charbon, iconeRessource_Charbon);
+        ConfigurerIconesBarreRessource(barreRessource_Metal_P2, GM.couleur_Ressource_Metal, iconeRessource_Metal);
     }
 
     private void ConfigurerIconesBarreRessource(GameObject barre, Color couleur, Sprite icone)
@@ -176,17 +190,17 @@ public class ScoreManager : MonoBehaviour
 
     private void InstancierTousLesStocks()
     {
-        InstancierStocksEtSegments(barreRessource_Nourriture_P1, liste_Stocks_Nourriture_P1, liste_Segments_Nourriture_P1, couleurRessource_Nourriture);
-        InstancierStocksEtSegments(barreRessource_Bois_P1, liste_Stocks_Bois_P1, liste_Segments_Bois_P1, couleurRessource_Bois);
-        InstancierStocksEtSegments(barreRessource_Pierre_P1, liste_Stocks_Pierre_P1, liste_Segments_Pierre_P1, couleurRessource_Pierre);
-        InstancierStocksEtSegments(barreRessource_Charbon_P1, liste_Stocks_Charbon_P1, liste_Segments_Charbon_P1, couleurRessource_Charbon);
-        InstancierStocksEtSegments(barreRessource_Metal_P1, liste_Stocks_Metal_P1, liste_Segments_Metal_P1, couleurRessource_Metal);
+        InstancierStocksEtSegments(barreRessource_Nourriture_P1, liste_Stocks_Nourriture_P1, liste_Segments_Nourriture_P1, GM.couleur_Ressource_Nourriture);
+        InstancierStocksEtSegments(barreRessource_Bois_P1, liste_Stocks_Bois_P1, liste_Segments_Bois_P1, GM.couleur_Ressource_Bois);
+        InstancierStocksEtSegments(barreRessource_Pierre_P1, liste_Stocks_Pierre_P1, liste_Segments_Pierre_P1, GM.couleur_Ressource_Pierre);
+        InstancierStocksEtSegments(barreRessource_Charbon_P1, liste_Stocks_Charbon_P1, liste_Segments_Charbon_P1, GM.couleur_Ressource_Charbon);
+        InstancierStocksEtSegments(barreRessource_Metal_P1, liste_Stocks_Metal_P1, liste_Segments_Metal_P1, GM.couleur_Ressource_Metal);
 
-        InstancierStocksEtSegments(barreRessource_Nourriture_P2, liste_Stocks_Nourriture_P2, liste_Segments_Nourriture_P2, couleurRessource_Nourriture);
-        InstancierStocksEtSegments(barreRessource_Bois_P2, liste_Stocks_Bois_P2, liste_Segments_Bois_P2, couleurRessource_Bois);
-        InstancierStocksEtSegments(barreRessource_Pierre_P2, liste_Stocks_Pierre_P2, liste_Segments_Pierre_P2, couleurRessource_Pierre);
-        InstancierStocksEtSegments(barreRessource_Charbon_P2, liste_Stocks_Charbon_P2, liste_Segments_Charbon_P2, couleurRessource_Charbon);
-        InstancierStocksEtSegments(barreRessource_Metal_P2, liste_Stocks_Metal_P2, liste_Segments_Metal_P2, couleurRessource_Metal);
+        InstancierStocksEtSegments(barreRessource_Nourriture_P2, liste_Stocks_Nourriture_P2, liste_Segments_Nourriture_P2, GM.couleur_Ressource_Nourriture);
+        InstancierStocksEtSegments(barreRessource_Bois_P2, liste_Stocks_Bois_P2, liste_Segments_Bois_P2, GM.couleur_Ressource_Bois);
+        InstancierStocksEtSegments(barreRessource_Pierre_P2, liste_Stocks_Pierre_P2, liste_Segments_Pierre_P2, GM.couleur_Ressource_Pierre);
+        InstancierStocksEtSegments(barreRessource_Charbon_P2, liste_Stocks_Charbon_P2, liste_Segments_Charbon_P2, GM.couleur_Ressource_Charbon);
+        InstancierStocksEtSegments(barreRessource_Metal_P2, liste_Stocks_Metal_P2, liste_Segments_Metal_P2, GM.couleur_Ressource_Metal);
     }
 
     private void InstancierStocksEtSegments(GameObject barreRessourceCible, List<GameObject> listeStocks, List<GameObject> listeSegments, Color couleurRessource)
@@ -211,7 +225,8 @@ public class ScoreManager : MonoBehaviour
 
     public void InitialiserDonneesDebutDePartie(Joueur joueurCible)
     {
-        ModifierScore(joueurCible, Ressource.Piece, GM.nbPieces_DebutDePartie);
+        AfficherScoreDebutDePartie(joueurCible, Ressource.Piece, GM.nbPieces_DebutDePartie);
+
         ModifierScore(joueurCible, Ressource.Nourriture, GM.nbNourritures_DebutDePartie);
         ModifierScore(joueurCible, Ressource.Bois, GM.nbBois_DebutDePartie);
         ModifierScore(joueurCible, Ressource.Pierre, GM.nbPierres_DebutDePartie);
@@ -219,7 +234,7 @@ public class ScoreManager : MonoBehaviour
         ModifierScore(joueurCible, Ressource.Metal, GM.nbMetals_DebutDePartie);
     }
 
-    private int CapaciteStockage(int nbEntrepots)
+    private int CapaciteStockageDesEntrepots(int nbEntrepots)
     {
         return (nbEntrepots + 1) * nbDeSegmentsParStock;
     }
@@ -230,7 +245,7 @@ public class ScoreManager : MonoBehaviour
         if (score == null) return;
 
         int nbEntrepots = score.nbEntrepots;
-        int capaciteStockage = CapaciteStockage(nbEntrepots);
+        int capaciteStockage = CapaciteStockageDesEntrepots(nbEntrepots);
 
         List<GameObject>[] listesStocks;
         Ressource[] ressources = { Ressource.Nourriture, Ressource.Bois, Ressource.Pierre, Ressource.Charbon, Ressource.Metal };
@@ -293,6 +308,32 @@ public class ScoreManager : MonoBehaviour
         }
     }
 
+    public void AfficherScoreDebutDePartie(Joueur joueurCible, Ressource ressourceCible, int quantite)
+    {
+        ScoreJoueur score = ObtenirScore(joueurCible);
+        score.scorePiece = quantite;
+
+        if (ressourceCible == Ressource.Piece)
+        {
+            TMP_Text txtCible;
+            if (joueurCible == Joueur.P1)
+            {
+                txtCible = txt_nbPieces_P1;
+            }
+            else if (joueurCible == Joueur.P2)
+            {
+                txtCible = txt_nbPieces_P2;
+            }
+            else
+            {
+                return;
+            }
+
+            txtCible.text = score.scorePiece.ToString();
+            return;
+        }
+    }
+
     public void ModifierScore(Joueur joueurCible, Ressource ressourceCible, int quantite)
     {
         ScoreJoueur score = ObtenirScore(joueurCible);
@@ -301,16 +342,20 @@ public class ScoreManager : MonoBehaviour
 
         Debug.Log($"<b><color=#FF5500> -> {joueurCible} modifie son score de {quantite} point(s) de {ressourceCible}</color></b>");
 
-        if (ressourceCible == Ressource.Piece)
-        {
-            score.scorePiece = Mathf.Clamp(score.scorePiece + quantite, 0, GM.limiteDePiece);
-            return;
-        }
-
-        int capaciteStockage = CapaciteStockage(score.nbEntrepots);
         int ancienScore;
         int nouveauScore;
 
+        if (ressourceCible == Ressource.Piece)
+        {
+            ancienScore = score.scorePiece;
+            score.scorePiece = Mathf.Clamp(score.scorePiece + quantite, 0, GM.limiteDePiece);
+            nouveauScore = score.scorePiece;
+            MiseAJourNombreDePieces(joueurCible, ancienScore, nouveauScore);
+            return;
+        }
+
+        int capaciteStockage = CapaciteStockageDesEntrepots(score.nbEntrepots);
+        
         switch (ressourceCible)
         {
             case Ressource.Nourriture:
@@ -438,5 +483,46 @@ public class ScoreManager : MonoBehaviour
 
         sprite.color = new Color(couleur.r, couleur.g, couleur.b, alphaFin);
         segment.transform.localScale = tailleFin;
+    }
+
+    private void MiseAJourNombreDePieces(Joueur joueurCible, int ancienScore, int nouveauScore)
+    {
+        TMP_Text txtCible;
+        if ( joueurCible  == Joueur.P1)
+        {
+            txtCible = txt_nbPieces_P1;
+        }
+        else if (joueurCible == Joueur.P2)
+        {
+            txtCible = txt_nbPieces_P2;
+        }
+        else
+        {
+            return;
+        }
+        StartCoroutine(AnimerScorePieces(txtCible, ancienScore, nouveauScore));
+    }
+
+    private IEnumerator AnimerScorePieces (TMP_Text txtCible,int ancienScore, int nouveauScore)
+    {
+        int scoreActuel = ancienScore;
+        txtCible.text = scoreActuel.ToString();
+
+        while (scoreActuel != nouveauScore)
+        {
+            if (scoreActuel < nouveauScore)
+            {
+                scoreActuel++;
+            }
+            else
+            {
+                scoreActuel--;
+            }
+
+            txtCible.text = scoreActuel.ToString();
+
+            yield return new WaitForSeconds(tempsEntreChaquePiece);
+        }
+
     }
 }

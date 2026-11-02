@@ -11,13 +11,6 @@ public class MainManager : MonoBehaviour
 
     [Space(10)]
 
-    [Header("<b><color=#FFDC99>TEMPS</color></b>")]
-    public float tempsEntreChaquePioche;
-    public float tempsEntreChaqueDefausse;
-    public float tempsDeplacementDesCartes;
-
-    [Space(10)]
-
     [Header("<b><color=#FFDC99>PRESENTATION DES CARTES</color></b>")]
     public float espacementDesCartes;
     public float hauteurCourbeMain;
@@ -27,29 +20,27 @@ public class MainManager : MonoBehaviour
 
     [Header("<b><color=#FFDC99>SELECTION CARTE</color></b>")]
     public float hauteurSelection;
-    public float facteurTailleSelection;
+    public float TailleCarteSelection;
     public float tempsAnimationSelection;
     [Space(10)]
-
-    [System.NonSerialized] public Carte carteSelectionnee;
-     
     /*
-        private Carte _carteSelectionnee;
-
-        public Carte carteSelectionnee
+    [System.NonSerialized] public Carte carteSelectionnee;
+    */
+    private Carte _carteSelectionnee;
+    public Carte carteSelectionnee
+    {
+        get => _carteSelectionnee;
+        set
         {
-            get => _carteSelectionnee;
-            set
-            {
-                Debug.Log($"Modification de carteSelectionnee : " +
-                          $"{(_carteSelectionnee == null ? "null" : "non null")} " +
-                          "-> " +
-                          $"{(value == null ? "null" : "non null")}\n" +
-                          System.Environment.StackTrace);
-
-                _carteSelectionnee = value;
-            }
-        }*/
+            /*
+            Debug.Log($"<b><color=#80D8FF>Modification de carteSelectionnee : "
+            + $"{(_carteSelectionnee == null ? "null" : "non null")} "
+            + "-> "
+            + $"{(value == null ? "null" : "non null")}</color></b>");
+            */
+            _carteSelectionnee = value;
+        }
+    }
 
     [Space(10)]
 
@@ -86,7 +77,7 @@ public class MainManager : MonoBehaviour
         {
             yield return StartCoroutine(PiocherCarte_Coroutine());
 
-            yield return new WaitForSeconds(tempsEntreChaquePioche);
+            yield return new WaitForSeconds(GM.tempsEntreChaquePioche);
         }
     }
 
@@ -136,7 +127,7 @@ public class MainManager : MonoBehaviour
             StartCoroutine(DeplacerCarteVersLaMain_Coroutine(carte, positionActuelle, positionFinale, presentationFinale.rotation));
         }
 
-        yield return new WaitForSeconds(tempsDeplacementDesCartes);
+        yield return new WaitForSeconds(GM.tempsDeplacementDesCartes);
     }
 
     // ============================================================
@@ -190,11 +181,11 @@ public class MainManager : MonoBehaviour
 
         Quaternion rotationDepart = carteCible.gameObject.transform.rotation;
 
-        while (temps < tempsDeplacementDesCartes)
+        while (temps < GM.tempsDeplacementDesCartes)
         {
             temps += Time.deltaTime;
 
-            float progression = temps / tempsDeplacementDesCartes;
+            float progression = temps / GM.tempsDeplacementDesCartes;
 
             carteCible.gameObject.transform.position = Vector3.Lerp(positionDepart, positionArrivee, progression);
 
@@ -242,9 +233,9 @@ public class MainManager : MonoBehaviour
 
             carte.gameObject.GetComponent<SpriteRenderer>().sortingOrder = GM.DM.liste_Defausse_Actif.Count * 10;
             
-            yield return StartCoroutine(DeplacerCarteVersDefausse_Coroutine(carte, positionDepart, GM.DM.zone_Defaussse_Actif.position));
+            yield return StartCoroutine(DeplacerCarteDeLaMainVersDefausse_Coroutine(carte, positionDepart, GM.DM.zone_Defaussse_Actif.position));
 
-            yield return new WaitForSeconds(tempsEntreChaqueDefausse);
+            yield return new WaitForSeconds(GM.tempsEntreChaqueDefausse);
         }
     }
 
@@ -252,7 +243,7 @@ public class MainManager : MonoBehaviour
     // DEFAUSSER CARTE SELECTIONNEE
     // ============================================================
     
-    public IEnumerator DefausserCarte_Coroutine(Carte carteCible)
+    public IEnumerator DefausserCarteSelectionnee_Coroutine(Carte carteCible)
     {
         yield return StartCoroutine(DeselectionnerCarte_Coroutine(carteCible));
 
@@ -260,7 +251,7 @@ public class MainManager : MonoBehaviour
 
         Vector3 positionDepart = carteCible.gameObject.transform.position;
 
-        yield return StartCoroutine(DeplacerCarteVersDefausse_Coroutine(carteCible, positionDepart, GM.DM.zone_Defaussse_Actif.position));
+        yield return StartCoroutine(DeplacerCarteDeLaMainVersDefausse_Coroutine(carteCible, positionDepart, GM.DM.zone_Defaussse_Actif.position));
 
         yield return StartCoroutine(ReorganiserMain_Coroutine());
     }
@@ -281,13 +272,13 @@ public class MainManager : MonoBehaviour
             StartCoroutine(DeplacerCarteVersLaMain_Coroutine(carte, positionActuelle, presentationFinale.position, presentationFinale.rotation));
         }
 
-        yield return new WaitForSeconds(tempsDeplacementDesCartes);
+        yield return new WaitForSeconds(GM.tempsDeplacementDesCartes);
     }
     // ============================================================
     // DEPLACER CARTE VERS LA DEFAUSSE
     // ============================================================
 
-    private IEnumerator DeplacerCarteVersDefausse_Coroutine(Carte carteCible, Vector3 positionDepart, Vector3 positionArrivee)
+    private IEnumerator DeplacerCarteDeLaMainVersDefausse_Coroutine(Carte carteCible, Vector3 positionDepart, Vector3 positionArrivee)
     {
         float temps = 0f;
         SpriteRenderer sr = carteCible.gameObject.GetComponent<SpriteRenderer>();
@@ -296,11 +287,11 @@ public class MainManager : MonoBehaviour
 
         sr.sortingLayerName = "CartePremierPlan"; 
 
-        while (temps < tempsDeplacementDesCartes)
+        while (temps < GM.tempsDeplacementDesCartes)
         {
             temps += Time.deltaTime;
 
-            float progression = temps / tempsDeplacementDesCartes;
+            float progression = temps / GM.tempsDeplacementDesCartes;
 
             carteCible.gameObject.transform.position = Vector3.Lerp(positionDepart, positionArrivee, progression);
 
@@ -387,13 +378,13 @@ public class MainManager : MonoBehaviour
             transformCarte.GetComponent<SpriteRenderer>().sortingOrder = 1000;
 
             positionArrivee += Vector3.up * hauteurSelection;
-            echelleArrivee *= facteurTailleSelection;
+            echelleArrivee *= TailleCarteSelection;
         }
         else
         {
             transformCarte.GetComponent<SpriteRenderer>().sortingOrder = GM.DM.liste_Main_Actif.IndexOf(carte) * 10;
             positionArrivee -= Vector3.up * hauteurSelection;
-            echelleArrivee /= facteurTailleSelection;
+            echelleArrivee /= TailleCarteSelection;
         }
         
         float temps = 0f;
@@ -447,7 +438,7 @@ public class MainManager : MonoBehaviour
 
     public bool CarteAccessible(Carte carteCible)
     {
-        // Verification du score de nourriture
+        // Verification du score de ressources
         if (carteCible.data.coutEnNourriture > GM.SM.ObtenirScore(GM.joueurActif).scoreNourriture)
         {
             Debug.Log($"<b><color=#80D8FF>!!! carte {carteCible.data.nom } désactivée : pas assez de Nourriture </color></b>");
@@ -471,6 +462,14 @@ public class MainManager : MonoBehaviour
         if (carteCible.data.coutEnMetal > GM.SM.ObtenirScore(GM.joueurActif).scoreMetal)
         {
             Debug.Log($"<b><color=#80D8FF>!!! carte {carteCible.data.nom} désactivée : pas assez de Metal </color></b>");
+            return false;
+        }
+
+        // Verification du score de pieces
+
+        if ((carteCible.data.nom == NomCarte.Marchand || carteCible.data.nom == NomCarte.Tavernier) && GM.SM.ObtenirScore(GM.joueurActif).scorePiece == 0)
+        {
+            Debug.Log($"<b><color=#80D8FF>!!! carte {carteCible.data.nom} désactivée : pas assez de Pièces </color></b>");
             return false;
         }
 

@@ -6,7 +6,7 @@ using UnityEngine;
 using static Elements;
 using static UnityEngine.Rendering.DebugUI;
 
-public class TableauManager : MonoBehaviour
+public class PanneauTourManager : MonoBehaviour
 {
     // MANAGERS
     [Header("<b><color=#FFDC99>MANAGERS</color></b>")]
@@ -14,42 +14,42 @@ public class TableauManager : MonoBehaviour
 
     [Space(10)]
 
-    // TABLEAUX DEBUT DE TOUR
-    [Header("<b><color=#FFDC99>TABLEAUX DEBUT DE TOUR</color></b>")]
-    public GameObject tableau_DebutDeTour;
-    TMP_Text txt_Nom_tableau_DebutDeTour;
-    Vector3  pos_Tableau_DebutDeTour;
+    // PANNEAU TOUR
+    [Header("<b><color=#FFDC99>PANNEAU TOUR</color></b>")]
+    public GameObject panneau_Tour;
+    TMP_Text txt_Nom_Panneau_Tour;
+    Vector3  pos_Panneau_Tour;
 
     void Start()
     {
-        tableau_DebutDeTour.SetActive(false);
-        txt_Nom_tableau_DebutDeTour = tableau_DebutDeTour.transform.Find("txt_NomDuJoueur").GetComponent<TMP_Text>();
-        pos_Tableau_DebutDeTour = tableau_DebutDeTour.transform.position;
+        panneau_Tour.SetActive(false);
+        txt_Nom_Panneau_Tour = panneau_Tour.transform.Find("txt_NomDuJoueur").GetComponent<TMP_Text>();
+        pos_Panneau_Tour = panneau_Tour.transform.position;
     }
 
     // ============================================================
     // TABLEAU DEBUT DE TOUR
     // ============================================================
 
-    public void AfficherTableau_DebutDeTour()
+    public void AfficherPanneauTour()
     {
         if (GM.joueurActif == Joueur.P1)
         {
-            txt_Nom_tableau_DebutDeTour.text = GM.nomJoueur_P1;
+            txt_Nom_Panneau_Tour.text = GM.nomJoueur_P1;
             //cadre_AQuiLeTour.GetComponent<CadreAQuiLeTour>().couleurJoueur_Cadre_AQuiLeTour.GetComponent<SpriteRenderer>().color = couleur_P1;
         }
         else if (GM.joueurActif == Joueur.P2)
         {
-            txt_Nom_tableau_DebutDeTour.text = GM.nomJoueur_P2;
+            txt_Nom_Panneau_Tour.text = GM.nomJoueur_P2;
             //cadre_AQuiLeTour.GetComponent<CadreAQuiLeTour>().couleurJoueur_Cadre_AQuiLeTour.GetComponent<SpriteRenderer>().color = couleur_P2;
         }
 
-        StartCoroutine(AfficherTableau_DebutDeTour_Coroutine(tableau_DebutDeTour));
+        StartCoroutine(AfficherPanneauTour(panneau_Tour));
     }
 
-    public IEnumerator AfficherTableau_DebutDeTour_Coroutine(GameObject tableau)
+    public IEnumerator AfficherPanneauTour(GameObject tableau)
     {
-        Vector3 positionFinale = pos_Tableau_DebutDeTour;
+        Vector3 positionFinale = pos_Panneau_Tour;
         Vector3 positionDepart = positionFinale + Vector3.up * 5f;
         Vector3 positionDepassee = positionFinale - Vector3.up * 0.25f;
 
@@ -118,15 +118,15 @@ public class TableauManager : MonoBehaviour
         tableau.transform.position = positionFinale;
     }
 
-    public void MasquerTableau_DebutDeTour()
+    public void MasquerPanneauTour()
     {
-        StartCoroutine(MasquerTableau_DebutDeTour_Coroutine(tableau_DebutDeTour));
+        StartCoroutine(MasquerPanneauTour_Coroutine(panneau_Tour));
     }
 
-    public IEnumerator MasquerTableau_DebutDeTour_Coroutine(GameObject tableau)
+    public IEnumerator MasquerPanneauTour_Coroutine(GameObject tableau)
     {
         Vector3 positionDepart = tableau.transform.position;
-        Vector3 positionFinale = pos_Tableau_DebutDeTour + Vector3.up * 5f;
+        Vector3 positionFinale = pos_Panneau_Tour + Vector3.up * 5f;
 
         SpriteRenderer[] sprites =
             tableau.GetComponentsInChildren<SpriteRenderer>(true);

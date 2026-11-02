@@ -11,6 +11,12 @@ public class Carte_Data : ScriptableObject
     
     [Space(10)]
 
+    [Header("<b><color=#FFDC99>RESSOURCES</color></b>")]
+
+    public Ressource resource;
+
+    [Space(10)]
+
     [Header("<b><color=#FFDC99>SPRITE</color></b>")]
     public Sprite sprite_Carte;
     public Sprite sprite_EnteteAction;

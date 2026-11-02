@@ -22,5 +22,29 @@ public class BoutonManager : MonoBehaviour
         GM.DemanderLaFinDeTour();
     }
 
-    
+    public void Bouton_Marche_Plus()
+    {
+        GM.PMM.DefinirNbRessourceSelectionee(1);
+    }
+
+    public void Bouton_Marche_Moins()
+    {
+        GM.PMM.DefinirNbRessourceSelectionee(-1);
+    }
+
+    public void Bouton_Marche_Negocier()
+    {
+        GM.PMM.DemanderAffichagePanneauCommande();
+    }
+
+    public void Bouton_Commande_Payer()
+    {
+        GM.PCM.PayerCommande();
+    }
+
+    public void Bouton_Commande_Annuler()
+    {
+        GM.PCM.AnnulerCommande();
+    }
+
 }

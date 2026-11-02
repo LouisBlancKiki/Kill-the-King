@@ -140,25 +140,25 @@ public class PlateauManager : MonoBehaviour
         HashSet<Vector2Int> casesUtilisees = new HashSet<Vector2Int>();
 
         // ZONE 1 : ligne 0 et 1, colonnes 0 à 6
-        PlacerGisementsDansLesZone(0, 1, 0, 6, -1, false, casesUtilisees);
+        PlacerGisementsDansLesZones(0, 1, 0, 6, -1, false, casesUtilisees);
 
         // ZONE 2 : ligne 0 et 1, colonnes 9 à 13
-        PlacerGisementsDansLesZone(0, 1, 9, 13, 1, false, casesUtilisees);
+        PlacerGisementsDansLesZones(0, 1, 9, 13, 1, false, casesUtilisees);
 
         // ZONE 3 : lignes 2 à 4, colonnes 1 à 6
-        PlacerGisementsDansLesZone(2, 4, 1, 6, -1, true, casesUtilisees);
+        PlacerGisementsDansLesZones(2, 4, 1, 6, -1, true, casesUtilisees);
 
         // ZONE 4 : lignes 2 à 4, colonnes 9 à 12
-        PlacerGisementsDansLesZone(2, 4, 9, 12, 1, true, casesUtilisees);
+        PlacerGisementsDansLesZones(2, 4, 9, 12, 1, true, casesUtilisees);
 
         // ZONE 5 : ligne 5 et 6, colonnes 0 à 6
-        PlacerGisementsDansLesZone(5, 6, 0, 6, -1, false, casesUtilisees);
+        PlacerGisementsDansLesZones(5, 6, 0, 6, -1, false, casesUtilisees);
 
         // ZONE 6 : ligne 5 et 6, colonnes 9 à 13
-        PlacerGisementsDansLesZone(5, 6, 9, 13, 1, false, casesUtilisees);
+        PlacerGisementsDansLesZones(5, 6, 9, 13, 1, false, casesUtilisees);
     }
 
-    void PlacerGisementsDansLesZone(int ligneMin, int ligneMax, int colonneMin, int colonneMax, int pierreSens, bool uneCaseParLigne, HashSet<Vector2Int> casesUtilisees)
+    void PlacerGisementsDansLesZones(int ligneMin, int ligneMax, int colonneMin, int colonneMax, int pierreSens, bool uneCaseParLigne, HashSet<Vector2Int> casesUtilisees)
     {
         List<Vector2Int> casesDisponibles = new List<Vector2Int>();
 
@@ -373,7 +373,16 @@ public class PlateauManager : MonoBehaviour
                 break;
 
             case Action.Extraire:
-                // A DEFINIR
+                foreach (Case caseCible in GM.RM.ObtenirRegistreCases(GM.joueurActif))
+                {
+                    if (caseCible.case_TypeTuile == TypeTuile.MineDePierre || caseCible.case_TypeTuile == TypeTuile.MineDeCharbon || caseCible.case_TypeTuile == TypeTuile.MineDeMetal)
+                    {
+                        if (caseCible.niveau >= GetTuileData(caseCible.case_TypeTuile).tuileNiveauMinimumRecoltable)
+                        {
+                            caseCible.DefinirSelectionable(true);
+                        }
+                    }
+                }
                 break;
         }
     }

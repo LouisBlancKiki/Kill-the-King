@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 2
   pointDeVieMax: 0
-  tuileNiveauMinimumRecoltable: 0
+  tuileNiveauMinimumRecoltable: 3
   tuileNiveauMaximum: 3
-  nbRessourcesRecolte: 5
+  nbRessourcesRecolte: 3
   estEvolutif: 1
   liste_SpriteSelonNiveau:
   - {fileID: 21300000, guid: 5eeade2a9b7578c4f83abbc35a73bbfd, type: 3}

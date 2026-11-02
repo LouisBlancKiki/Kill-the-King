@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50633b6f7bbf70e48863810789d34e94, type: 3}
+  m_Name: carte_Data_Colporteur_Metal
+  m_EditorClassIdentifier: 
+  type: 0
+  nom: 4
+  resource: 4
+  nombreDeRessources: 0
+  sprite_Carte: {fileID: 21300000, guid: 87e219c5903a1c1488e5e672c1fe7a42, type: 3}
+  sprite_EnteteAction: {fileID: 21300000, guid: 14b5bf5a62257d8479d812dac54ef298, type: 3}
+  liste_Sprite_Bouton_Action:
+  - {fileID: 21300000, guid: 8eeeee1fb711b214fafab45f705cbc03, type: 3}
+  liste_Sprite_BoutonSelect_Action:
+  - {fileID: 21300000, guid: b2c354b913b3cdb4e9abc17902d16c99, type: 3}
+  liste_Sprite_Info_Action:
+  - {fileID: 21300000, guid: 7907641fcc4a38f40be872a306c95022, type: 3}
+  liste_Action: 1b000000
+  sprite_BoutonRecrute: {fileID: 0}
+  prixEnPiece: 4
+  coutEnNourriture: 0
+  coutEnBois: 0
+  coutEnPierre: 0
+  coutEnCharbon: 0
+  coutEnMetal: 0
+  carteGameObject: {fileID: 4546394304669347893, guid: c0e4b2e6d0923e041bdb7210466d5295, type: 3}

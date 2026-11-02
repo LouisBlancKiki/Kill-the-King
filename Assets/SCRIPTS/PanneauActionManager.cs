@@ -20,10 +20,10 @@ public class PanneauActionManager : MonoBehaviour
     [Space(10)]
 
     [Header("<b><color=#FFDC99>BOUTONS ACTION</color></b>")]
-    public GameObject zone_Bouton_Action_Actif;
+    public GameObject zone_Action_Actif;
     [Space(10)]
-    public GameObject zone_Bouton_Action_P1;
-    public GameObject zone_Bouton_Action_P2;
+    public GameObject zone_Action_P1;
+    public GameObject zone_Action_P2;
     [Space(10)]
     public GameObject bouton_Action_Prefab;
     [Space(10)]
@@ -43,7 +43,7 @@ public class PanneauActionManager : MonoBehaviour
     public float delai_Entre_Pop_Bouton_Action;
     [Space(10)]
     public Action actionSelectionee;
-    private Coroutine AffichageBoutons_Coroutine;
+    private Coroutine coroutine_AffichagePanneauAction;
     [Space(10)]
     public Color couleur_Action_Accessible;
     public Color couleur_Action_Inaccessible;
@@ -57,35 +57,64 @@ public class PanneauActionManager : MonoBehaviour
     [Space(10)]
     public GameObject info_Action_Actif;
 
+    [Space(10)]
+
+    [Header("<b><color=#FFDC99>INFOS ACTION</color></b>")]
+
+    public GameObject panneauMarche;
+
     // ============================================================
     // PANNEAU ACTION
     // ============================================================
     public void AfficherPanneauAction(Carte carteCible)
     {
-        //Debug.Log($"<b><color=#FFFF00> -> Affichage du panneau action : {carteCible.data.nom}</color></b>");
+        Debug.Log($"<b><color=#FFFF00> -> Affichage du panneau action : {carteCible.data.nom}</color></b>");
 
-        if (AffichageBoutons_Coroutine != null)
+        if (coroutine_AffichagePanneauAction != null)
         {
-            StopCoroutine(AffichageBoutons_Coroutine);
-            AffichageBoutons_Coroutine = null;
+            StopCoroutine(coroutine_AffichagePanneauAction);
+            coroutine_AffichagePanneauAction = null;
         }
 
-        DetruireTousLesBoutonsAction();
+        //Detruire_BoutonsActionPlateau();
         AfficherEnteteAction(carteCible);
 
-        AffichageBoutons_Coroutine = StartCoroutine(InstancierBoutonAction_Coroutine(carteCible));
+        switch (carteCible.data.nom)
+        {
+            case NomCarte.Paysan:
+            case NomCarte.Bucheron:
+            case NomCarte.Mineur:
+            case NomCarte.Charpentier:
+            case NomCarte.Batisseur:
+            case NomCarte.Architecte:
+            case NomCarte.Forgeron:
+            case NomCarte.Aumonier:
+            case NomCarte.Magistrat:
+            case NomCarte.Mendiant:
+            case NomCarte.Artilleur:
+            case NomCarte.Assassin:
+                coroutine_AffichagePanneauAction = StartCoroutine(Instancier_BoutonActionPlateau_Coroutine(carteCible));
+                break;
+            case NomCarte.Marchand:
+                coroutine_AffichagePanneauAction = StartCoroutine(Instancier_PanneauMarche_Coroutine());
+                break;
+            case NomCarte.Tavernier:
+
+                break;
+        }
     }
 
     public void MasquerPanneauAction()
     {
-        if (AffichageBoutons_Coroutine != null)
+        if (coroutine_AffichagePanneauAction != null)
         {
-            StopCoroutine(AffichageBoutons_Coroutine);
-            AffichageBoutons_Coroutine = null;
+            StopCoroutine(coroutine_AffichagePanneauAction);
+            coroutine_AffichagePanneauAction = null;
         }
 
         MasquerEnteteAction();
-        DetruireTousLesBoutonsAction();
+        MasquerTableauMarche();
+        Detruire_BoutonsActionPlateau();
     }
 
     // ============================================================
@@ -102,12 +131,12 @@ public class PanneauActionManager : MonoBehaviour
     }
 
     // ============================================================
-    // BOUTONS ACTIONS
+    // BOUTONS ACTIONS PLATEAU
     // ============================================================
-    public IEnumerator InstancierBoutonAction_Coroutine(Carte carteCible)
+    public IEnumerator Instancier_BoutonActionPlateau_Coroutine(Carte carteCible)
     {
         int nbBoutons = carteCible.data.liste_Sprite_Bouton_Action.Count;
-        Vector3 positionCentre = zone_Bouton_Action_Actif.transform.position;
+        Vector3 positionCentre = zone_Action_Actif.transform.position;
 
         for (int i = 0; i < nbBoutons; i++)
         {
@@ -126,7 +155,7 @@ public class PanneauActionManager : MonoBehaviour
             
             boutonAction.Deselectionner();
 
-            boutonsActionAccessible(boutonAction);
+            boutons_Action_Accessible(boutonAction);
             
             boutonAction.DemarrerAnimationPop();
 
@@ -134,7 +163,7 @@ public class PanneauActionManager : MonoBehaviour
         }
     }
 
-    public void DetruireTousLesBoutonsAction()
+    public void Detruire_BoutonsActionPlateau()
     {
         DeselectionnerBoutonAction();
 
@@ -145,12 +174,29 @@ public class PanneauActionManager : MonoBehaviour
     }
 
     // ============================================================
+    // BOUTONS ACTIONS MARCHE
+    // ============================================================
+
+    public IEnumerator Instancier_PanneauMarche_Coroutine()
+    {
+        panneauMarche.transform.position = zone_Action_Actif.transform.position;
+        panneauMarche.SetActive(true);
+        GM.PMM.DefinirRessourceSelectionnee(Ressource.Nourriture);
+
+        yield return null;
+    }
+
+    public void MasquerTableauMarche()
+    {
+        panneauMarche.SetActive(false);
+    }
+    // ============================================================
     // DEFINIR ACCESSIBILITE DES BOUTONS ACTION
     // ============================================================
 
-    public bool boutonsActionAccessible(Bouton_Action boutonActionCible)
+    public bool boutons_Action_Accessible(Bouton_Action boutonActionCible)
     {
-        if (ActionPossible(boutonActionCible.action))
+        if (Action_Possible(boutonActionCible.action))
         {
             boutonActionCible.gameObject.GetComponent<BoxCollider2D>().enabled = true;
             DegriserBoutonAction(boutonActionCible);
@@ -164,7 +210,7 @@ public class PanneauActionManager : MonoBehaviour
         }
     }
 
-    public bool ActionPossible(Action actionCible)
+    public bool Action_Possible(Action actionCible)
     {
         switch (actionCible)
         {
@@ -195,8 +241,17 @@ public class PanneauActionManager : MonoBehaviour
                 return false;
 
             case Action.Creuser:
-                // A DEFINIR
-                break;
+                for (int x = 0; x < GM.PM.grillePlateau.GetLength(0); x++)
+                {
+                    for (int y = 0; y < GM.PM.grillePlateau.GetLength(1); y++)
+                    {
+                        if (GM.PM.EstInoccupeeEtAdjacenteAUneCaseOccupee(GM.PM.grillePlateau, x, y, GM.joueurActif) && GM.PM.grillePlateau[x,y].estUnGisement == true)
+                            return true;
+                    }
+                }
+
+                Debug.Log($"<b><color=#DDCC00>Action {actionCible} inaccessible : aucune case libre adjacente.</color></b>");
+                return false;
 
             case Action.Recolter:
 
@@ -211,13 +266,29 @@ public class PanneauActionManager : MonoBehaviour
                 return false;
 
             case Action.Couper:
-                 // A DEFINIR
-                break;
+                foreach (Case caseCible in GM.RM.ObtenirRegistreCases(GM.joueurActif))
+                {
+                    if (caseCible.case_TypeTuile == TypeTuile.Foret && caseCible.niveau >= GM.PM.GetTuileData(caseCible.case_TypeTuile).tuileNiveauMinimumRecoltable)
+                    {
+                        return true;
+                    }
+                }
+                Debug.Log($"<b><color=#DDCC00>Action {actionCible} inaccessible : aucune fôret recoltable.</color></b>");
+                return false;
 
             case Action.Extraire:
-                // A DEFINIR
-                break;
-
+                foreach (Case caseCible in GM.RM.ObtenirRegistreCases(GM.joueurActif))
+                {
+                    if (caseCible.case_TypeTuile == TypeTuile.MineDePierre || caseCible.case_TypeTuile == TypeTuile.MineDeCharbon || caseCible.case_TypeTuile == TypeTuile.MineDeMetal)
+                    {
+                        if(caseCible.niveau >= GM.PM.GetTuileData(caseCible.case_TypeTuile).tuileNiveauMinimumRecoltable)
+                        {
+                            return true;
+                        }
+                    }
+                }
+                Debug.Log($"<b><color=#DDCC00>Action {actionCible} inaccessible : aucune mine recoltable.</color></b>");
+                return false;
         }
 
         return true;
@@ -289,7 +360,7 @@ public class PanneauActionManager : MonoBehaviour
     }
 
 
-    public void DemanderAction(Case caseCible)
+    public void ValiderAction(Case caseCible)
     {
         switch (actionSelectionee)
         {
@@ -310,7 +381,12 @@ public class PanneauActionManager : MonoBehaviour
                 break;
 
             case Action.Couper:
-                
+
+                if (caseCible.niveau >= GM.PM.GetTuileData(TypeTuile.Foret).tuileNiveauMinimumRecoltable)
+                {
+                    GM.SM.ModifierScore(GM.joueurActif, Ressource.Bois, GM.PM.GetTuileData(TypeTuile.Foret).nbRessourcesRecolte);
+                    GM.PM.SuprimerTuile(caseCible);
+                }
                 break;
 
             case Action.Creuser:
@@ -332,9 +408,22 @@ public class PanneauActionManager : MonoBehaviour
 
             case Action.Extraire:
 
+                if (caseCible.case_TypeTuile == TypeTuile.MineDePierre  && caseCible.niveau >= GM.PM.GetTuileData(TypeTuile.MineDePierre).tuileNiveauMinimumRecoltable)
+                {
+                    GM.SM.ModifierScore(GM.joueurActif, Ressource.Pierre, GM.PM.GetTuileData(TypeTuile.MineDePierre).nbRessourcesRecolte);
+                }
+                else if (caseCible.case_TypeTuile == TypeTuile.MineDeCharbon && caseCible.niveau >= GM.PM.GetTuileData(TypeTuile.MineDeCharbon).tuileNiveauMinimumRecoltable)
+                {
+                    GM.SM.ModifierScore(GM.joueurActif, Ressource.Charbon, GM.PM.GetTuileData(TypeTuile.MineDeCharbon).nbRessourcesRecolte);
+                }
+                else if (caseCible.case_TypeTuile == TypeTuile.MineDeMetal && caseCible.niveau >= GM.PM.GetTuileData(TypeTuile.MineDeMetal).tuileNiveauMinimumRecoltable)
+                {
+                    GM.SM.ModifierScore(GM.joueurActif, Ressource.Metal, GM.PM.GetTuileData(TypeTuile.MineDeMetal).nbRessourcesRecolte);
+                }
                 break;
         }
 
+        GM.PM.RendreToutesLesCases_NonSelectionables();
         ValiderFinAction();
     }
     // ============================================================
@@ -343,9 +432,15 @@ public class PanneauActionManager : MonoBehaviour
 
     public void ValiderFinAction()
     {
-        GM.PM.RendreToutesLesCases_NonSelectionables();
-        MasquerPanneauAction();
-        StartCoroutine(GM.MM.DefausserCarte_Coroutine(GM.MM.carteSelectionnee));
+        StartCoroutine(ValiderFinAction_Coroutine());
+    }
 
+    public IEnumerator ValiderFinAction_Coroutine()
+    {
+        yield return new WaitForSeconds(GM.tempsAvantFinAction);
+
+        MasquerPanneauAction();
+        StartCoroutine(GM.MM.DefausserCarteSelectionnee_Coroutine(GM.MM.carteSelectionnee));
+        GM.MM.carteSelectionnee = null;
     }
 }

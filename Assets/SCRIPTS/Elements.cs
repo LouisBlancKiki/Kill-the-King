@@ -47,11 +47,11 @@ public static class Elements
 
     public enum NomCarte
     {
-        Nourriture,
-        Bois,
-        Pierre,
-        Charbon,
-        Metal,
+        Colporteur_Nourriture,
+        Colporteur_Bois,
+        Colporteur_Pierre,
+        Colporteur_Charbon,
+        Colporteur_Metal,
         Paysan,        
         Bucheron,
         Mineur,
@@ -65,7 +65,7 @@ public static class Elements
         Magistrat,
         Mendiant,
         Artilleur,
-        Assassin
+        Assassin,
     }
     public enum Ressource
     {
@@ -105,7 +105,8 @@ public static class Elements
         Construire_Rempart,
         Construire_Canon,
         Construire_Monument,
-        Demolir
+        Demolir,
+        Ravitailler
     }
 
 }

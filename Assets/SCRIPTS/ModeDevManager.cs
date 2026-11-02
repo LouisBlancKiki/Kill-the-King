@@ -10,14 +10,32 @@ public class ModeDevManager : MonoBehaviour
     public GameManager GM;
 
     public int nbRessources;
+    public int nbPiecces;
 
 
     public void DemanderModificationDeRessource(Joueur joueurCible, Ressource ressourceCible, int quantite)
     {
-        Debug.Log($"<b><color=#9900FF> !!! CHEAT !!! </color></b>");
+        Debug.Log($"<b><color=#15FF00> !!! CHEATING !!! </color></b>");
         GM.SM.ModifierScore(joueurCible, ressourceCible, quantite);
     }
 
+    // PIECES
+    public void Ajouter_Pieces_P1()
+    {
+        DemanderModificationDeRessource(Joueur.P1, Ressource.Piece, nbPiecces);
+    }
+    public void Ajouter_Pieces_P2()
+    {
+        DemanderModificationDeRessource(Joueur.P2, Ressource.Piece, nbPiecces);
+    }
+    public void Retirer_Pieces_P1()
+    {
+        DemanderModificationDeRessource(Joueur.P1, Ressource.Piece, -nbPiecces);
+    }
+    public void Retirer_Pieces_P2()
+    {
+        DemanderModificationDeRessource(Joueur.P2, Ressource.Piece, -nbPiecces);
+    }
 
     // NOURRITURE
     public void Ajouter_Nourriture_P1()

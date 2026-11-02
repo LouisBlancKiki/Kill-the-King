@@ -46,7 +46,7 @@ public class DeckManager : MonoBehaviour
     public GameObject deck_P1;
     public List<Carte> liste_Deck_P1 = new List<Carte>();
     [Space(10)]
-    public Transform zone_Defaussse_P1;
+    public Transform zone_Defausse_P1;
     public GameObject defausse_P1;
     public List<Carte> liste_Defausse_P1 = new List<Carte>();
     [Space(10)]
@@ -64,7 +64,7 @@ public class DeckManager : MonoBehaviour
     public GameObject deck_P2;
     public List<Carte> liste_Deck_P2 = new List<Carte>();
     [Space(10)]
-    public Transform zone_Defaussse_P2;
+    public Transform zone_Defausse_P2;
     public GameObject defausse_P2;
     public List<Carte> liste_Defausse_P2 = new List<Carte>();
     [Space(10)]
@@ -106,7 +106,7 @@ public class DeckManager : MonoBehaviour
         MelangerDeck(Joueur.P1);
         MelangerDeck(Joueur.P2);
     }
-
+    
     // ============================================================
     // CREATION DU DECK
     // ============================================================
@@ -150,7 +150,7 @@ public class DeckManager : MonoBehaviour
             zone_DeckCible = zone_Deck_P2;
         }
 
-        Carte_Data carteData = cartes_DataBase.TrouverCarte(nomCarte);
+        Carte_Data carteData = cartes_DataBase.TrouverCarteDansDataBase(nomCarte);
 
         if (carteData == null)
         {
@@ -162,16 +162,71 @@ public class DeckManager : MonoBehaviour
         {
             Carte carte = new Carte(carteData, joueurCible);
             liste_DeckCible.Add(carte);
-            GM.RM.AjouterCarte(joueurCible, carte);
+            GM.RM.AjouterCarteAuRegistre(joueurCible, carte);
             CreerVisuelDeLaCarte(joueurCible, deckCible, zone_DeckCible, carte);
         }
     }
 
-    private void CreerVisuelDeLaCarte(Joueur joueurCible,GameObject deckCible,Transform zone_DeskCible, Carte carte)
+    public void AjouterCarteALaDefausse(Joueur joueurCible, Carte carteCible)
     {
-        Debug.Log($"<b><color=#80D8FF> -> Visuel créé : {carte.data.nom} </color></b>");
+        List<Carte> liste_DefausseCible;
+        GameObject defausseCible;
+        Transform zone_DefausseCible;
 
-        GameObject nouvelleCarte = Instantiate(carte.data.carteGameObject, zone_DeskCible.position, Quaternion.identity, deckCible.transform);
+        if (joueurCible == Joueur.P1)
+        {
+            liste_DefausseCible = liste_Defausse_P1;
+            defausseCible = defausse_P1;
+            zone_DefausseCible = zone_Defausse_P1;
+        }
+        else
+        {
+            liste_DefausseCible = liste_Defausse_P2;
+            defausseCible = defausse_P2;
+            zone_DefausseCible = zone_Defausse_P2;
+        }
+
+        liste_DefausseCible.Add(carteCible);
+        SpriteRenderer sr = carteCible.gameObject.GetComponent<SpriteRenderer>();
+        sr.sortingLayerName = "Defausse";
+        sr.sortingOrder = (GM.DM.liste_Defausse_Actif.Count - 1) * 10;
+        GM.RM.AjouterCarteAuRegistre(joueurCible, carteCible);
+
+        StartCoroutine(DeplacerCarteVersDefausse_Coroutine(carteCible, defausseCible, zone_DefausseCible));
+    }
+
+    public IEnumerator DeplacerCarteVersDefausse_Coroutine(Carte carte, GameObject defausseCible, Transform zone_DefausseCible)
+    {
+        Transform transformCarte = carte.gameObject.transform;
+
+        Vector3 positionDepart = transformCarte.position;
+        Vector3 positionFinale = zone_DefausseCible.position;
+
+        transformCarte.SetParent(defausseCible.transform, true);
+
+        float temps = 0f;
+        float duree = GM.tempsDeplacementDesCartes;
+
+        while (temps < duree)
+        {
+            temps += Time.deltaTime;
+
+            float t = temps / duree;
+            float mouvement = 1f - Mathf.Pow(1f - t, 3f);
+
+            transformCarte.position = Vector3.Lerp(positionDepart, positionFinale, mouvement);
+
+            yield return null;
+        }
+
+        transformCarte.position = positionFinale;
+    }
+
+    public void CreerVisuelDeLaCarte(Joueur joueurCible,GameObject deckCible,Transform zone_DeckCible, Carte carte)
+    {
+        Debug.Log($"<b><color=#80D8FF> -> Visuel de carte créé : {carte.data.nom} </color></b>");
+
+        GameObject nouvelleCarte = Instantiate(carte.data.carteGameObject, zone_DeckCible.position, Quaternion.identity, deckCible.transform);
 
         carte.gameObject = nouvelleCarte;
 
@@ -218,9 +273,11 @@ public class DeckManager : MonoBehaviour
             liste_Deck_Cible[randomIndex] = temp;
 
             liste_Deck_Cible[i].gameObject.transform.position = zone_Deck_Cible.position + (decalage_EpaisseurDeck_Cible * i);
+            liste_Deck_Cible[i].gameObject.transform.SetParent(GM.DM.deck_Actif.transform);
             SpriteRenderer sr = liste_Deck_Cible[i].gameObject.GetComponent<SpriteRenderer>();
             sr.sortingLayerName = "Deck";
             sr.sortingOrder = i * 10;
+            
         }
     }
 

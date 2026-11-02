@@ -16,7 +16,7 @@ MonoBehaviour:
   pointDeVieMax: 0
   tuileNiveauMinimumRecoltable: 0
   tuileNiveauMaximum: 10
-  nbRessourcesRecolte: 0
+  nbRessourcesRecolte: 1
   estEvolutif: 1
   liste_SpriteSelonNiveau:
   - {fileID: 21300000, guid: b84031493b14eee47b335d3d84a79dac, type: 3}

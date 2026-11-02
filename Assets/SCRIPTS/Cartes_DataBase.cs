@@ -7,7 +7,7 @@ public class Cartes_DataBase : ScriptableObject
 {
     public List<Carte_Data> cartes_Liste;
 
-    public Carte_Data TrouverCarte(NomCarte nomCible)
+    public Carte_Data TrouverCarteDansDataBase(NomCarte nomCible)
     {
         foreach (Carte_Data carteData in cartes_Liste)
         {

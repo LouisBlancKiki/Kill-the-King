@@ -65,7 +65,7 @@ TagManager:
   - name: CartePremierPlan
     uniqueID: 103109471
     locked: 0
-  - name: Tableau
+  - name: Panneau
     uniqueID: 1584979547
     locked: 0
   - name: Mode Dev
