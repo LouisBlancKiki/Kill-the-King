@@ -37,7 +37,7 @@ public class PlateauManager : MonoBehaviour
     // ============================================================
     public void InitialiserPlateauDeJeu()
     {
-        Debug.Log("<b><color=#ACFF80> -> Initialisation du plateau de jeu</color></b>");
+        Debug.Log("<b><color=#ACFF80> --> Initialisation du plateau de jeu</color></b>");
         grillePlateau = CreerGrilleDeCase(nbColonnes, nbLignes);
         ConstruirePlateaudeDepart();
     }

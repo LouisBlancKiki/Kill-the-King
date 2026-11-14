@@ -28,7 +28,7 @@ public class PanneauTourManager : MonoBehaviour
     }
 
     // ============================================================
-    // TABLEAU DEBUT DE TOUR
+    // AFFICHAGE PANNEAU DEBUT DE TOUR
     // ============================================================
 
     public void AfficherPanneauTour()
@@ -47,16 +47,16 @@ public class PanneauTourManager : MonoBehaviour
         StartCoroutine(AfficherPanneauTour(panneau_Tour));
     }
 
-    public IEnumerator AfficherPanneauTour(GameObject tableau)
+    public IEnumerator AfficherPanneauTour(GameObject panneauCible)
     {
         Vector3 positionFinale = pos_Panneau_Tour;
         Vector3 positionDepart = positionFinale + Vector3.up * 5f;
         Vector3 positionDepassee = positionFinale - Vector3.up * 0.25f;
 
         SpriteRenderer[] sprites =
-            tableau.GetComponentsInChildren<SpriteRenderer>(true);
+            panneauCible.GetComponentsInChildren<SpriteRenderer>(true);
 
-        tableau.SetActive(true);
+        panneauCible.SetActive(true);
 
         foreach (SpriteRenderer sprite in sprites)
         {
@@ -66,7 +66,7 @@ public class PanneauTourManager : MonoBehaviour
         }
 
         // Position de départ : AU-DESSUS
-        tableau.transform.position = positionDepart;
+        panneauCible.transform.position = positionDepart;
 
         // ==========================================
         // ARRIVÉE DEPUIS LE HAUT
@@ -82,7 +82,7 @@ public class PanneauTourManager : MonoBehaviour
             float t = temps / duree;
             float mouvement = 1f - Mathf.Pow(1f - t, 3f);
 
-            tableau.transform.position = Vector3.Lerp(
+            panneauCible.transform.position = Vector3.Lerp(
                 positionDepart,
                 positionDepassee,
                 mouvement
@@ -105,7 +105,7 @@ public class PanneauTourManager : MonoBehaviour
             float t = temps / duree;
             float mouvement = 1f - Mathf.Pow(1f - t, 2f);
 
-            tableau.transform.position = Vector3.Lerp(
+            panneauCible.transform.position = Vector3.Lerp(
                 positionDepassee,
                 positionFinale,
                 mouvement
@@ -115,8 +115,12 @@ public class PanneauTourManager : MonoBehaviour
         }
 
         // On s'assure qu'il est exactement à sa position finale
-        tableau.transform.position = positionFinale;
+        panneauCible.transform.position = positionFinale;
     }
+
+    // ============================================================
+    // MASQUER PANNEAU DEBUT DE TOUR
+    // ============================================================
 
     public void MasquerPanneauTour()
     {

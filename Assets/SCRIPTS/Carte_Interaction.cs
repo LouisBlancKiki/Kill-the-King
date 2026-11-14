@@ -3,10 +3,13 @@ using UnityEngine;
 public class CarteInteraction : MonoBehaviour
 {
     public Carte carte;
-    public MainManager MM;
+    public GameManager GM;
 
     private void OnMouseDown()
     {
-        MM.SelectionnerCarte(carte);
+        if(!GM.interaction_Verrouillee)
+        {
+            GM.MM.SelectionnerCarte(carte);
+        }
     }
 }

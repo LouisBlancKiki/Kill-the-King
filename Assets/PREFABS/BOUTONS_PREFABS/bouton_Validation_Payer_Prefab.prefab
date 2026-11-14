@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4218388959111873902}
   - component: {fileID: 7723612816483707034}
   m_Layer: 0
-  m_Name: bouton_Commande_Payer_Prefab
+  m_Name: bouton_Validation_Payer_Prefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -73,15 +73,15 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1584979547
-  m_SortingLayer: 9
+  m_SortingLayerID: -2094515475
+  m_SortingLayer: -9
   m_SortingOrder: 1
-  m_Sprite: {fileID: 21300000, guid: dacacaad3f20c03409c1d8a2ce56175c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bfa41f475109a8348843488a2a7c0e33, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1.51, y: 0.51}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -101,19 +101,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   on_ClicGauche:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: BoutonManager, Assembly-CSharp
-        m_MethodName: Bouton_Commande_Payer
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   on_ClicDroit:
     m_PersistentCalls:
       m_Calls: []
@@ -154,7 +142,7 @@ BoxCollider2D:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 1.51, y: 0.51}
-    newSize: {x: 1, y: 1}
+    newSize: {x: 1.51, y: 0.51}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -174,7 +162,7 @@ GameObject:
   - component: {fileID: 3840740137604883731}
   - component: {fileID: 3145116035057394929}
   m_Layer: 0
-  m_Name: txt_PrixCommande
+  m_Name: txt_PrixAPayer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -237,8 +225,8 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1584979547
-  m_SortingLayer: 9
+  m_SortingLayerID: -2094515475
+  m_SortingLayer: -9
   m_SortingOrder: 2
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &3145116035057394929

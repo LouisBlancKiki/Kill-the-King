@@ -7,6 +7,7 @@ public class AccueilManager : MonoBehaviour
 {
     [Header("GAME OBJECTS")]
     public GameObject pageAcceuil;
+    public GameObject boutonJouer;
     public GameObject[] liste_Fanion_P1;
     public GameObject[] liste_Fanion_P2;
     public Sprite[] listeBlasonsRois;

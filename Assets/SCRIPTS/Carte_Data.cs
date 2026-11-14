@@ -27,7 +27,9 @@ public class Carte_Data : ScriptableObject
     public List<Action> liste_Action;
 
     [Space(10)]
-    public Sprite sprite_BoutonRecrute;
+    public bool recrutable;
+    public Sprite sprite_BoutonRecrut;
+    
 
     [Space(10)]
 

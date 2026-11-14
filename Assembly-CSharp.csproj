@@ -61,12 +61,16 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\SCRIPTS\Terrain_Data.cs" />
+    <Compile Include="Assets\SCRIPTS\Bouton_Recrut.cs" />
     <Compile Include="Assets\SCRIPTS\Terrains_DataBase.cs" />
     <Compile Include="Assets\SCRIPTS\Case.cs" />
+    <Compile Include="Assets\SCRIPTS\PanneauImporterManager.cs" />
+    <Compile Include="Assets\SCRIPTS\PanneauValidationManager.cs" />
     <Compile Include="Assets\SCRIPTS\PanneauTourManager.cs" />
     <Compile Include="Assets\SCRIPTS\Bouton_Fanion.cs" />
     <Compile Include="Assets\SCRIPTS\PanneauMarcheManager.cs" />
     <Compile Include="Assets\SCRIPTS\ScoreManager.cs" />
+    <Compile Include="Assets\SCRIPTS\PanneauCollecterManager.cs" />
     <Compile Include="Assets\SCRIPTS\Carte_Interaction.cs" />
     <Compile Include="Assets\SCRIPTS\BoutonManager.cs" />
     <Compile Include="Assets\SCRIPTS\AccueilManager.cs" />
@@ -82,11 +86,11 @@
     <Compile Include="Assets\SCRIPTS\ScoreJoueur.cs" />
     <Compile Include="Assets\SCRIPTS\RegistreManager.cs" />
     <Compile Include="Assets\SCRIPTS\MainManager.cs" />
+    <Compile Include="Assets\SCRIPTS\PanneauRecrutManager.cs" />
     <Compile Include="Assets\SCRIPTS\GameManager.cs" />
     <Compile Include="Assets\SCRIPTS\DeckManager.cs" />
     <Compile Include="Assets\SCRIPTS\Bouton.cs" />
     <Compile Include="Assets\SCRIPTS\Cartes_DataBase.cs" />
-    <Compile Include="Assets\SCRIPTS\PanneauCommandeManager.cs" />
     <Compile Include="Assets\SCRIPTS\ModeDevManager.cs" />
     <Compile Include="Assets\SCRIPTS\Tuile_Data.cs" />
     <Compile Include="Assets\SCRIPTS\Bouton_Action.cs" />

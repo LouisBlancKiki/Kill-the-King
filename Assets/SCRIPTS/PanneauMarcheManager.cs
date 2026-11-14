@@ -7,38 +7,183 @@ using static Elements;
 
 public class PanneauMarcheManager : MonoBehaviour
 {
+    // MANAGER
+    [Header("<b><color=#FFDC99>MANAGER</color></b>")]
     public GameManager GM;
 
+    [Space(10)]
+
+    // PANNEAU
+    [Header("<b><color=#FFDC99>PANNEAU</color></b>")]
+    public GameObject panneauMarche;
+
+    [Space(10)]
+
+    // SPRITES
+    [Header("<b><color=#FFDC99>SPRITES</color></b>")]
     public Sprite sprite_BoutonRessource_Nourriture;
     public Sprite sprite_BoutonRessource_Bois;
     public Sprite sprite_BoutonRessource_Pierre;
     public Sprite sprite_BoutonRessource_Charbon;
     public Sprite sprite_BoutonRessource_Metal;
 
-    public List<GameObject> liste_BoutonRessource;
+    [Space(10)]
 
+    // BOUTONS RESSOURCE
+    [Header("<b><color=#FFDC99>BOUTONS RESSOURCE</color></b>")]
+    public List<GameObject> liste_BoutonRessource;
     public Vector3 boutonRessource_positionSelect;
     public float boutonRessource_tailleSelect;
 
+    [Space(10)]
+
+    // VALEURS RESSOURCES
+    [Header("<b><color=#FFDC99>VALEURS RESSOURCES</color></b>")]
     public int valeur_Nourriture;
     public int valeur_Bois;
     public int valeur_Pierre;
     public int valeur_Charbon;
     public int valeur_Metal;
 
-    public Ressource ressourceSelectionee;
+    [Space(10)]
 
+    // CADRE RESSOURCES
+    [Header("<b><color=#FFDC99>CADRE RESSOURCES</color></b>")]
     public GameObject icone_Cadre_RessourceSelectionee;
     public GameObject fond_Cadre_RessourceSelectionee;
 
+    [Space(10)]
+
+    // RESSOURCES SELECTIONNEE
+    [Header("<b><color=#FFDC99>RESSOURCES SELECTIONNEE</color></b>")]
+    public Ressource ressourceSelectionee;
     public int nb_ressourceSelectionee;
     public TMP_Text txt_Nb_ressourceSelectionee;
 
+    [Space(10)]
+
+    // BOUTON
+    [Header("<b><color=#FFDC99>BOUTON</color></b>")]
     public GameObject bouton_Negocier;
+
+    [Space(10)]
+
+    // PRIX
+    [Header("<b><color=#FFDC99>PRIX</color></b>")]
     public int prixTotalNegocie;
     public TMP_Text txt_prixTotalNegocie;
 
+    [Space(10)]
 
+    // ANIMATION
+    [Header("<b><color=#FFDC99>ANIMATION</color></b>")]
+    float dureeDescente = 0.35f;
+    float dureeRemontee = 0.12f;
+    float decalageHauteur = 0.8f;
+    float amplitudeRebond = 0.15f;
+    float tempsIntervale = 0.1f;
+
+    void Start()
+    {
+        panneauMarche.SetActive(false);
+    }
+
+    // ============================================================
+    // OUVERTURE PANNEAU
+    // ============================================================
+
+    public void Ouvrir_PanneauMarche()
+    {
+        panneauMarche.transform.position = GM.PAM.zone_Action_Actif.transform.position;
+
+        foreach (GameObject bouton in liste_BoutonRessource)
+        {
+            Bouton_Marche_Ressource BMR = bouton.GetComponent<Bouton_Marche_Ressource>();
+            BMR.positionDefaut = bouton.transform.localPosition;
+            BMR.tailleDefaut = Vector3.one;
+
+            BMR.positionSelect = BMR.positionDefaut + boutonRessource_positionSelect;
+            BMR.tailleSelect = BMR.tailleDefaut * boutonRessource_tailleSelect;
+
+            bouton.transform.localPosition += Vector3.up * decalageHauteur;
+        }
+        panneauMarche.SetActive(true);
+
+        StartCoroutine(Animer_Ouverture_PanneauMarche_Coroutine());
+    }
+
+    public IEnumerator Animer_Ouverture_PanneauMarche_Coroutine()
+    {
+        foreach (GameObject bouton in liste_BoutonRessource)
+        {
+            StartCoroutine(AnimerBouton_Coroutine(bouton, dureeDescente, dureeRemontee, decalageHauteur, amplitudeRebond));
+            yield return new WaitForSeconds(tempsIntervale);
+        }
+
+        DefinirRessourceSelectionnee(Ressource.Nourriture);
+    }
+
+    private IEnumerator AnimerBouton_Coroutine(GameObject bouton, float dureeDescente, float dureeRemontee, float decalageHauteur, float amplitudeRebond)
+    {
+        Vector3 positionOriginale = bouton.transform.localPosition + Vector3.down * decalageHauteur;
+        Vector3 positionDepart = bouton.transform.localPosition;
+        Vector3 positionDepassee = positionOriginale + Vector3.down * amplitudeRebond;
+
+        // PHASE 1 : DESCENTE DE PLUS EN PLUS RAPIDE
+        float temps = 0f;
+
+        while (temps < dureeDescente)
+        {
+            temps += Time.deltaTime;
+            float progression = Mathf.Clamp01(temps / dureeDescente);
+            float acceleration = progression * progression;
+
+            bouton.transform.localPosition = Vector3.Lerp(positionDepart, positionDepassee, acceleration);
+
+            yield return null;
+        }
+
+        // PHASE 2 : REMONTÉE ÉLASTIQUE
+        temps = 0f;
+
+        while (temps < dureeRemontee)
+        {
+            temps += Time.deltaTime;
+            float progression = Mathf.Clamp01(temps / dureeRemontee);
+            float progressionElastique = 1f - Mathf.Pow(1f - progression, 3f);
+
+            bouton.transform.localPosition = Vector3.Lerp(positionDepassee, positionOriginale, progressionElastique);
+
+            yield return null;
+        }
+
+        bouton.transform.localPosition = positionOriginale;
+    }
+
+    // ============================================================
+    // FERMETURE PANNEAU
+    // ============================================================
+
+    public void Fermer_PanneauMarche()
+    {
+        panneauMarche.SetActive(false);
+    }
+
+    // ============================================================
+    // DESELECTION DE TOUS LES BOUTONS RESSOURCE
+    // ============================================================
+
+    public void DeselectionnerTousLesBoutonRessource()
+    {
+        foreach (GameObject boutonCible in liste_BoutonRessource)
+        {
+            boutonCible.GetComponent<Bouton_Marche_Ressource>().DeselectionnerBouton();
+        }
+    }
+
+    // ============================================================
+    // DEFINIR RESSOURCE SELECTIONNEE
+    // ============================================================
 
     public void DefinirRessourceSelectionnee(Ressource ressourceCible)
     {
@@ -51,14 +196,6 @@ public class PanneauMarcheManager : MonoBehaviour
         nb_ressourceSelectionee = 1;
         txt_Nb_ressourceSelectionee.text = nb_ressourceSelectionee.ToString();
         DefinirPrixTotalNegocie();
-    }
-
-    public void DeselectionnerTousLesBoutonRessource()
-    {
-        foreach (GameObject boutonCible in liste_BoutonRessource)
-        {
-            boutonCible.GetComponent<Bouton_Marche_Ressource>().DeselectionnerBouton();
-        }
     }
 
     public void DefinirIconeRessourceSelectionee(Ressource ressourceCible)
@@ -100,6 +237,10 @@ public class PanneauMarcheManager : MonoBehaviour
         DefinirPrixTotalNegocie();
     }
 
+    // ============================================================
+    // DEFINIR PRIX TOTAL
+    // ============================================================
+
     public void DefinirPrixTotalNegocie()
     {
         int valeurResourceCible = 0;
@@ -129,10 +270,12 @@ public class PanneauMarcheManager : MonoBehaviour
 
         prixTotalNegocie = nb_ressourceSelectionee * valeurResourceCible;
         txt_prixTotalNegocie.text = prixTotalNegocie.ToString();
+        
+        
 
         bool accesBoutonNegocier;
-
-        if (prixTotalNegocie <= GM.SM.ObtenirScore(GM.joueurActif).scorePiece && !GM.PCM.panneau_commande.activeSelf)
+        
+        if (prixTotalNegocie <= GM.SM.ObtenirScore(GM.joueurActif).scorePiece /*&& !GM.PCM.panneau_Commande.activeSelf*/)
         {
             accesBoutonNegocier = true;
         }
@@ -140,9 +283,8 @@ public class PanneauMarcheManager : MonoBehaviour
         {
             accesBoutonNegocier = false;
         }
-        Debug.Log("acces : " + accesBoutonNegocier);
-
-            DefinirAccesBoutonNegocier(accesBoutonNegocier);
+        
+        DefinirAccesBoutonNegocier(accesBoutonNegocier);
     }
 
     public void DefinirAccesBoutonNegocier(bool acces)
@@ -159,9 +301,14 @@ public class PanneauMarcheManager : MonoBehaviour
         }
     }
 
-    public void DemanderAffichagePanneauCommande()
+    // ============================================================
+    // PANNEAU VALIDATION
+    // ============================================================
+
+    public void DemanderAffichagePanneauValidation()
     {
         NomCarte nomCarteCible = NomCarte.Colporteur_Nourriture;
+
         switch (ressourceSelectionee)
         {
             case Ressource.Nourriture:
@@ -185,6 +332,6 @@ public class PanneauMarcheManager : MonoBehaviour
                 break;
         }
 
-        GM.PCM.AfficherPanneauCommande("Importer", prixTotalNegocie, nomCarteCible, nb_ressourceSelectionee);
+        GM.PVM.OuvertureDuPanneauValidation(nomCarteCible, nb_ressourceSelectionee);
     }
 }

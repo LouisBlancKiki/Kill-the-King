@@ -50,6 +50,9 @@ MonoBehaviour:
   PAM: {fileID: 0}
   sprite_Desselectionne: {fileID: 0}
   sprite_Selectionne: {fileID: 0}
+  sprite_Info_Action: {fileID: 0}
+  sr_Image: {fileID: 0}
+  action: 0
   estSelectionne: 0
 --- !u!61 &2649898213251259312
 BoxCollider2D:
@@ -167,7 +170,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1227463555
-  m_SortingLayer: 4
+  m_SortingLayer: -10
   m_SortingOrder: 2
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -250,8 +253,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1227463555
-  m_SortingLayer: 4
+  m_SortingLayerID: 1584979547
+  m_SortingLayer: -8
   m_SortingOrder: 4
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

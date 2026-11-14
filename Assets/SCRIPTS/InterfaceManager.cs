@@ -6,16 +6,16 @@ public class InterfaceManager : MonoBehaviour
 {
     public GameManager GM;
 
-    public TMP_Text txt_nbTourDeJeu;
+    public TMP_Text txt_NbTourDeJeu;
     public int nbTourDeJeu;
 
     public GameObject environnement_Joueur;
 
     public GameObject imageProfil_P1;
-    public TMP_Text txt_nomProfil_P1;
+    public TMP_Text txt_NomProfil_P1;
 
     public GameObject imageProfil_P2;
-    public TMP_Text txt_nomProfil_P2;
+    public TMP_Text txt_NomProfil_P2;
 
 
     void Start()
@@ -29,10 +29,10 @@ public class InterfaceManager : MonoBehaviour
     public void Afficher_ProfilDesJoueurs()
     {
         imageProfil_P1.GetComponent<SpriteRenderer>().sprite = GM.imageJoueur_P1;
-        txt_nomProfil_P1.text = GM.nomJoueur_P1;
+        txt_NomProfil_P1.text = GM.nomJoueur_P1;
 
         imageProfil_P2.GetComponent<SpriteRenderer>().sprite = GM.imageJoueur_P2;
-        txt_nomProfil_P2.text = GM.nomJoueur_P2;
+        txt_NomProfil_P2.text = GM.nomJoueur_P2;
     }
 
     // ============================================================
@@ -63,7 +63,7 @@ public class InterfaceManager : MonoBehaviour
 
     public void Afficher_nbTourDeJeu()
     {
-        txt_nbTourDeJeu.text = nbTourDeJeu.ToString();
+        txt_NbTourDeJeu.text = nbTourDeJeu.ToString();
     }
     
 }

@@ -6,11 +6,13 @@ using static Elements;
 
 public class PanneauActionManager : MonoBehaviour
 {
+    // MANAGERS
     [Header("<b><color=#FFDC99>MANAGERS</color></b>")]
     public GameManager GM;
 
     [Space(10)]
 
+    // ENTETE ACTION
     [Header("<b><color=#FFDC99>ENTETE ACTION</color></b>")]
     public GameObject entete_Action_Actif;
     [Space(10)]
@@ -19,6 +21,7 @@ public class PanneauActionManager : MonoBehaviour
 
     [Space(10)]
 
+    // BOUTONS ACTION
     [Header("<b><color=#FFDC99>BOUTONS ACTION</color></b>")]
     public GameObject zone_Action_Actif;
     [Space(10)]
@@ -43,13 +46,13 @@ public class PanneauActionManager : MonoBehaviour
     public float delai_Entre_Pop_Bouton_Action;
     [Space(10)]
     public Action actionSelectionee;
+    [Space(10)]
     private Coroutine coroutine_AffichagePanneauAction;
-    [Space(10)]
-    public Color couleur_Action_Accessible;
-    public Color couleur_Action_Inaccessible;
+    
 
     [Space(10)]
 
+    // INFOS ACTION
     [Header("<b><color=#FFDC99>INFOS ACTION</color></b>")]
 
     public GameObject info_Action_P1;
@@ -57,18 +60,17 @@ public class PanneauActionManager : MonoBehaviour
     [Space(10)]
     public GameObject info_Action_Actif;
 
-    [Space(10)]
 
-    [Header("<b><color=#FFDC99>INFOS ACTION</color></b>")]
+    
 
-    public GameObject panneauMarche;
 
+    
     // ============================================================
     // PANNEAU ACTION
     // ============================================================
     public void AfficherPanneauAction(Carte carteCible)
     {
-        Debug.Log($"<b><color=#FFFF00> -> Affichage du panneau action : {carteCible.data.nom}</color></b>");
+        Debug.Log($"<b><color=#FFFF00> --> Affichage du panneau action : {carteCible.data.nom}</color></b>");
 
         if (coroutine_AffichagePanneauAction != null)
         {
@@ -76,7 +78,7 @@ public class PanneauActionManager : MonoBehaviour
             coroutine_AffichagePanneauAction = null;
         }
 
-        //Detruire_BoutonsActionPlateau();
+        
         AfficherEnteteAction(carteCible);
 
         switch (carteCible.data.nom)
@@ -93,12 +95,20 @@ public class PanneauActionManager : MonoBehaviour
             case NomCarte.Mendiant:
             case NomCarte.Artilleur:
             case NomCarte.Assassin:
-                coroutine_AffichagePanneauAction = StartCoroutine(Instancier_BoutonActionPlateau_Coroutine(carteCible));
+                coroutine_AffichagePanneauAction = StartCoroutine(Demander_Affichage_BoutonActionPlateau_Coroutine(carteCible));
                 break;
             case NomCarte.Marchand:
-                coroutine_AffichagePanneauAction = StartCoroutine(Instancier_PanneauMarche_Coroutine());
+                coroutine_AffichagePanneauAction = StartCoroutine(Demander_Ouverture_PanneauMarche_Coroutine());
                 break;
             case NomCarte.Tavernier:
+                coroutine_AffichagePanneauAction = StartCoroutine(Demander_Ouverture_PanneauRecrut_Coroutine());
+                break;
+            case NomCarte.Colporteur_Nourriture:
+            case NomCarte.Colporteur_Bois:
+            case NomCarte.Colporteur_Pierre:
+            case NomCarte.Colporteur_Charbon:
+            case NomCarte.Colporteur_Metal:
+                coroutine_AffichagePanneauAction = StartCoroutine(Demander_Ouverture_PanneauImporter_Coroutine(carteCible.ressource, carteCible.nombreDeRessources));
 
                 break;
         }
@@ -113,13 +123,16 @@ public class PanneauActionManager : MonoBehaviour
         }
 
         MasquerEnteteAction();
-        MasquerTableauMarche();
+        GM.PMM.Fermer_PanneauMarche();
+        GM.PIM.Fermer_PanneauImporter();
+        GM.PRM.Fermer_PanneauRecrut();
         Detruire_BoutonsActionPlateau();
     }
 
     // ============================================================
     // ENETE ACTIONS
     // ============================================================
+
     public void AfficherEnteteAction(Carte carteCible)
     {
         entete_Action_Actif.GetComponent<SpriteRenderer>().sprite = carteCible.data.sprite_EnteteAction;
@@ -131,9 +144,39 @@ public class PanneauActionManager : MonoBehaviour
     }
 
     // ============================================================
+    // PANNEAU MARCHE
+    // ============================================================
+
+    public IEnumerator Demander_Ouverture_PanneauMarche_Coroutine()
+    {
+        GM.PMM.Ouvrir_PanneauMarche();
+        yield return null;
+    }
+
+    // ============================================================
+    // PANNEAU COLPORTEUR
+    // ============================================================
+
+    public IEnumerator Demander_Ouverture_PanneauImporter_Coroutine(Ressource ressourceCible,int nbRessourceCible)
+    {
+        GM.PIM.Ouvrir_PanneauImporter(ressourceCible, nbRessourceCible);
+        yield return null;
+    }
+
+    // ============================================================
+    // PANNEAU RECRUT
+    // ============================================================
+    public IEnumerator Demander_Ouverture_PanneauRecrut_Coroutine()
+    {
+        GM.PRM.Ouvrir_PanneauRecrut();
+        yield return null;
+    }
+
+    // ============================================================
     // BOUTONS ACTIONS PLATEAU
     // ============================================================
-    public IEnumerator Instancier_BoutonActionPlateau_Coroutine(Carte carteCible)
+
+    public IEnumerator Demander_Affichage_BoutonActionPlateau_Coroutine(Carte carteCible)
     {
         int nbBoutons = carteCible.data.liste_Sprite_Bouton_Action.Count;
         Vector3 positionCentre = zone_Action_Actif.transform.position;
@@ -152,60 +195,32 @@ public class PanneauActionManager : MonoBehaviour
             boutonAction.sprite_Info_Action = carteCible.data.liste_Sprite_Info_Action[i];
             boutonAction.action = carteCible.data.liste_Action[i];
             boutonAction.PAM = this;
-            
+
             boutonAction.Deselectionner();
 
-            boutons_Action_Accessible(boutonAction);
-            
             boutonAction.DemarrerAnimationPop();
+
+            Determiner_Accessibilite_BoutonAction(boutonAction);
 
             yield return new WaitForSeconds(delai_Entre_Pop_Bouton_Action);
         }
-    }
-
-    public void Detruire_BoutonsActionPlateau()
-    {
-        DeselectionnerBoutonAction();
-
-        for (int i = bouton_Action_Actif.transform.childCount - 1; i >= 0; i--)
-        {
-            Destroy(bouton_Action_Actif.transform.GetChild(i).gameObject);
-        }
-    }
-
-    // ============================================================
-    // BOUTONS ACTIONS MARCHE
-    // ============================================================
-
-    public IEnumerator Instancier_PanneauMarche_Coroutine()
-    {
-        panneauMarche.transform.position = zone_Action_Actif.transform.position;
-        panneauMarche.SetActive(true);
-        GM.PMM.DefinirRessourceSelectionnee(Ressource.Nourriture);
-
-        yield return null;
-    }
-
-    public void MasquerTableauMarche()
-    {
-        panneauMarche.SetActive(false);
     }
     // ============================================================
     // DEFINIR ACCESSIBILITE DES BOUTONS ACTION
     // ============================================================
 
-    public bool boutons_Action_Accessible(Bouton_Action boutonActionCible)
+    public bool Determiner_Accessibilite_BoutonAction(Bouton_Action boutonActionCible)
     {
         if (Action_Possible(boutonActionCible.action))
         {
             boutonActionCible.gameObject.GetComponent<BoxCollider2D>().enabled = true;
-            DegriserBoutonAction(boutonActionCible);
+            boutonActionCible.sr_Image.color = GM.BM.couleur_Bout_Accessible;
             return true;
         }
         else
         {
             boutonActionCible.gameObject.GetComponent<BoxCollider2D>().enabled = false;
-            GriserBoutonAction(boutonActionCible);
+            boutonActionCible.sr_Image.color = GM.BM.couleur_Bout_Inaccessible;
             return false;
         }
     }
@@ -237,7 +252,7 @@ public class PanneauActionManager : MonoBehaviour
                     }
                 }
 
-                Debug.Log($"<b><color=#DDCC00>Action {actionCible} inaccessible : aucune case libre adjacente.</color></b>");
+                Debug.Log($"<b><color=#9966EE>-X- Action {actionCible} inaccessible : aucune case libre adjacente.</color></b>");
                 return false;
 
             case Action.Creuser:
@@ -250,7 +265,7 @@ public class PanneauActionManager : MonoBehaviour
                     }
                 }
 
-                Debug.Log($"<b><color=#DDCC00>Action {actionCible} inaccessible : aucune case libre adjacente.</color></b>");
+                Debug.Log($"<b><color=#9966EE>-X- Action {actionCible} inaccessible : aucune case libre adjacente.</color></b>");
                 return false;
 
             case Action.Recolter:
@@ -262,7 +277,7 @@ public class PanneauActionManager : MonoBehaviour
                         return true;
                     }
                 }
-                Debug.Log($"<b><color=#DDCC00>Action {actionCible} inaccessible : aucun champ recoltable.</color></b>");
+                Debug.Log($"<b><color=#9966EE>-X- Action {actionCible} inaccessible : aucun champ recoltable.</color></b>");
                 return false;
 
             case Action.Couper:
@@ -273,7 +288,7 @@ public class PanneauActionManager : MonoBehaviour
                         return true;
                     }
                 }
-                Debug.Log($"<b><color=#DDCC00>Action {actionCible} inaccessible : aucune fôret recoltable.</color></b>");
+                Debug.Log($"<b><color=#9966EE>-X- Action {actionCible} inaccessible : aucune fôret recoltable.</color></b>");
                 return false;
 
             case Action.Extraire:
@@ -287,28 +302,31 @@ public class PanneauActionManager : MonoBehaviour
                         }
                     }
                 }
-                Debug.Log($"<b><color=#DDCC00>Action {actionCible} inaccessible : aucune mine recoltable.</color></b>");
+                Debug.Log($"<b><color=#9966EE>-X- Action {actionCible} inaccessible : aucune mine recoltable.</color></b>");
                 return false;
         }
 
         return true;
     }
 
-                
+    // ============================================================
+    // DETRUIRE BOUTONS ACTION
+    // ============================================================
 
-    public void GriserBoutonAction(Bouton_Action boutonActionCible)
+    public void Detruire_BoutonsActionPlateau()
     {
-        boutonActionCible.sr_Image.color = couleur_Action_Inaccessible;
-    }
+        DeselectionnerBoutonAction();
 
-    public void DegriserBoutonAction(Bouton_Action boutonActionCible)
-    {
-        boutonActionCible.sr_Image.color = couleur_Action_Accessible;
+        for (int i = bouton_Action_Actif.transform.childCount - 1; i >= 0; i--)
+        {
+            Destroy(bouton_Action_Actif.transform.GetChild(i).gameObject);
+        }
     }
 
     // ============================================================
     // DEFINIR ACTION SELECTIONEE
     // ============================================================
+
     public void DefinirActionSelectionnee(Action actionCible)
     {
         actionSelectionee = actionCible;
@@ -358,7 +376,6 @@ public class PanneauActionManager : MonoBehaviour
     {
         info_Action_Actif.GetComponent<SpriteRenderer>().sprite = null;
     }
-
 
     public void ValiderAction(Case caseCible)
     {
@@ -426,6 +443,7 @@ public class PanneauActionManager : MonoBehaviour
         GM.PM.RendreToutesLesCases_NonSelectionables();
         ValiderFinAction();
     }
+
     // ============================================================
     // FIN D'ACTION
     // ============================================================
@@ -439,8 +457,16 @@ public class PanneauActionManager : MonoBehaviour
     {
         yield return new WaitForSeconds(GM.tempsAvantFinAction);
 
-        MasquerPanneauAction();
-        StartCoroutine(GM.MM.DefausserCarteSelectionnee_Coroutine(GM.MM.carteSelectionnee));
+        if (GM.MM.carteSelectionnee.data.type == TypeCarte.Personnage)
+        {
+            yield return StartCoroutine(GM.MM.Defausser_CarteSelectionnee_Coroutine(GM.MM.carteSelectionnee));
+        }
+        else
+        {
+            yield return StartCoroutine(GM.MM.Ecarter_CarteSelectionnee_Coroutine(GM.MM.carteSelectionnee));
+        }
         GM.MM.carteSelectionnee = null;
+
+        GM.interaction_Verrouillee = false;
     }
 }

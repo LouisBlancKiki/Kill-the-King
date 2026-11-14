@@ -234,8 +234,9 @@ public class ScoreManager : MonoBehaviour
         ModifierScore(joueurCible, Ressource.Metal, GM.nbMetals_DebutDePartie);
     }
 
-    private int CapaciteStockageDesEntrepots(int nbEntrepots)
+    public int CapaciteStockageDesEntrepots(Joueur joueurCible)
     {
+        int nbEntrepots = ObtenirScore(joueurCible).nbEntrepots;
         return (nbEntrepots + 1) * nbDeSegmentsParStock;
     }
 
@@ -245,7 +246,7 @@ public class ScoreManager : MonoBehaviour
         if (score == null) return;
 
         int nbEntrepots = score.nbEntrepots;
-        int capaciteStockage = CapaciteStockageDesEntrepots(nbEntrepots);
+        int capaciteStockage = CapaciteStockageDesEntrepots(joueurCible);
 
         List<GameObject>[] listesStocks;
         Ressource[] ressources = { Ressource.Nourriture, Ressource.Bois, Ressource.Pierre, Ressource.Charbon, Ressource.Metal };
@@ -340,7 +341,7 @@ public class ScoreManager : MonoBehaviour
 
         if (score == null) return;
 
-        Debug.Log($"<b><color=#FF5500> -> {joueurCible} modifie son score de {quantite} point(s) de {ressourceCible}</color></b>");
+        Debug.Log($"<b><color=#FF5500> --> {joueurCible} modifie son score de {quantite} {ressourceCible}</color></b>");
 
         int ancienScore;
         int nouveauScore;
@@ -354,7 +355,7 @@ public class ScoreManager : MonoBehaviour
             return;
         }
 
-        int capaciteStockage = CapaciteStockageDesEntrepots(score.nbEntrepots);
+        int capaciteStockage = CapaciteStockageDesEntrepots(joueurCible);
         
         switch (ressourceCible)
         {

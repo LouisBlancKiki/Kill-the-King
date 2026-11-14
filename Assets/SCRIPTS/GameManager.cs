@@ -16,13 +16,21 @@ public class GameManager : MonoBehaviour
     public PlateauManager PM;
     public DeckManager DM;
     public MainManager MM;
-    public PanneauTourManager PTM;
     public BoutonManager BM;
     public ScoreManager SM;
-    public PanneauActionManager PAM;
     public RegistreManager RM;
+
+    [Space(10)]
+
+    [Header("<b><color=#FFDC99>PANNEAUX MANAGERS</color></b>")]
+    public PanneauTourManager PTM;
+    public PanneauActionManager PAM;
     public PanneauMarcheManager PMM;
-    public PanneauCommandeManager PCM;
+    public PanneauImporterManager PIM;
+    public PanneauRecrutManager PRM;
+    public PanneauValidationManager PVM;
+    public PanneauCollecterManager PCM;
+
     [Space(10)]
 
     // MODE DEV
@@ -50,6 +58,8 @@ public class GameManager : MonoBehaviour
         }
     }
     public int prochainJoueur;
+    public Sprite carteVerso;
+    public bool interaction_Verrouillee;
 
     [Space(10)]
 
@@ -58,6 +68,9 @@ public class GameManager : MonoBehaviour
     public float tempsEntreChaqueDefausse;
     public float tempsDeplacementDesCartes;
     public float tempsAvantFinAction;
+    public float tempsDePauseAprésRecyclageDefausse;
+    public float tempsPauseApresAchat;
+    public float tempsFlottementCarteCollectee;
 
     [Space(10)]
 
@@ -138,9 +151,10 @@ public class GameManager : MonoBehaviour
 
     [Space(10)]
 
-    // PLAFOND RESSOURCES
-    [Header("<b><color=#FFDC99>PLAFOND RESSOURCES</color></b>")]
+    // PLAFOND 
+    [Header("<b><color=#FFDC99>LIMITES </color></b>")]
     public int limiteDeTirage;
+    public int limiteDeCarte;
     public int limiteDeAction;
     public int limiteDePiece;
     public int limiteDeRessource;
@@ -154,6 +168,7 @@ public class GameManager : MonoBehaviour
     //>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
     void Start()
     {
+        interaction_Verrouillee = true;
         AM.pageAcceuil.SetActive(true);
         joueurActif = Joueur.Game;
         prochainJoueur = 2;
@@ -203,6 +218,8 @@ public class GameManager : MonoBehaviour
             DM.main_Actif = DM.main_P1;
             DM.liste_Main_Actif = DM.liste_Main_P1;
 
+            DM.decalage_EpaisseurDeck_Actif = DM.decalage_EpaisseurDeck_P1;
+
             PAM.entete_Action_Actif = PAM.entete_Action_P1;
             PAM.zone_Action_Actif = PAM.zone_Action_P1;
             PAM.bouton_Action_Actif = PAM.bouton_Action_P1;
@@ -221,6 +238,8 @@ public class GameManager : MonoBehaviour
             DM.zone_Main_Actif = DM.zone_Main_P2;
             DM.main_Actif = DM.main_P2;
             DM.liste_Main_Actif = DM.liste_Main_P2;
+
+            DM.decalage_EpaisseurDeck_Actif = DM.decalage_EpaisseurDeck_P2;
 
             PAM.entete_Action_Actif = PAM.entete_Action_P2;
             PAM.zone_Action_Actif = PAM.zone_Action_P2;
@@ -269,7 +288,7 @@ public class GameManager : MonoBehaviour
     public void InitialiserNouvellePartie()
     {
         DefinirIdentiteDesJoueurs();
-        DefinirAccesDesBoutonsFinDeTour();
+        DefinirQuelBoutonFinDeTourEstActif();
         IM.Afficher_ProfilDesJoueurs();
         PM.InitialiserPlateauDeJeu();
         DM.InitialiserDeckDesJoueurs();
@@ -297,7 +316,7 @@ public class GameManager : MonoBehaviour
     // ACCESSIBILITE DES BOUTONS
     // ============================================================
 
-    public void DefinirAccesDesBoutonsFinDeTour()
+    public void DefinirQuelBoutonFinDeTourEstActif()
     {
         if (joueurActif == Joueur.P1)
         {
@@ -358,8 +377,9 @@ public class GameManager : MonoBehaviour
 
     public void DebuterTourDuJoueur()
     {
-        DefinirAccesDesBoutonsFinDeTour();
+        DefinirQuelBoutonFinDeTourEstActif();
         MM.DefinirAccessibiliteDesCarte();
+        interaction_Verrouillee = false;
     }
 
     
@@ -369,7 +389,12 @@ public class GameManager : MonoBehaviour
 
     public void DemanderLaFinDeTour()
     {
-        AttendreFinDeMouvementEtFinaliserLeTour();
+        if (!interaction_Verrouillee)
+        {
+            interaction_Verrouillee = true;
+            AttendreFinDeMouvementEtFinaliserLeTour();
+        }
+        
     }
 
     public void AttendreFinDeMouvementEtFinaliserLeTour()
@@ -402,7 +427,7 @@ public class GameManager : MonoBehaviour
         // boutonFinDeTour_P2.GetComponent<Bouton_FinDeTour>().AfficherNbDeSupportLumaction(0);
         yield return StartCoroutine(MM.DefausserToutesLesCartesDeLaMain_Coroutine());
         joueurActif = Joueur.Game;
-        DefinirAccesDesBoutonsFinDeTour();
+        DefinirQuelBoutonFinDeTourEstActif();
         
         yield return new WaitForSeconds(0.2f);
 

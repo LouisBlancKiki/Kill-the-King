@@ -38,9 +38,6 @@ TagManager:
   - 
   - 
   m_SortingLayers:
-  - name: Default
-    uniqueID: 0
-    locked: 0
   - name: Fond
     uniqueID: 556908793
     locked: 0
@@ -53,24 +50,33 @@ TagManager:
   - name: Interface
     uniqueID: 1227463555
     locked: 0
-  - name: Defausse
-    uniqueID: 452413039
+  - name: Panneau_Validation
+    uniqueID: 2200451821
+    locked: 0
+  - name: Panneau_Action
+    uniqueID: 1584979547
     locked: 0
   - name: Deck
     uniqueID: 1247989851
     locked: 0
+  - name: Defausse
+    uniqueID: 452413039
+    locked: 0
   - name: Main
     uniqueID: 2675726601
     locked: 0
-  - name: CartePremierPlan
+  - name: PremierPlan
     uniqueID: 103109471
     locked: 0
-  - name: Panneau
-    uniqueID: 1584979547
+  - name: Panneau_Tour
+    uniqueID: 2926908459
     locked: 0
   - name: Mode Dev
     uniqueID: 1172080135
     locked: 0
   - name: Accueil
     uniqueID: 2828208247
+    locked: 0
+  - name: Default
+    uniqueID: 0
     locked: 0

@@ -9,6 +9,7 @@ public class BoutonManager : MonoBehaviour
 
     public void Bouton_Jouer()
     {
+        GM.AM.boutonJouer.GetComponent<CircleCollider2D>().enabled = false;
         GM.InitialiserNouvellePartie();
     }
 
@@ -34,17 +35,27 @@ public class BoutonManager : MonoBehaviour
 
     public void Bouton_Marche_Negocier()
     {
-        GM.PMM.DemanderAffichagePanneauCommande();
+        GM.PMM.DemanderAffichagePanneauValidation();
     }
 
-    public void Bouton_Commande_Payer()
+    public void Bouton_Validation_Payer()
     {
-        GM.PCM.PayerCommande();
+        GM.PVM.ValiderAchatCarte();
     }
 
-    public void Bouton_Commande_Annuler()
+    public void Bouton_Validation_Annuler()
     {
-        GM.PCM.AnnulerCommande();
+        GM.PVM.AnnulerAchatCarte();
+    }
+
+    public void Bouton_Colporteur_Valider()
+    {
+        GM.PIM.ValiderImportation();
+    }
+
+    public void Bouton_Colporteur_Annuler()
+    {
+        GM.PIM.AnnulerImportation();
     }
 
 }

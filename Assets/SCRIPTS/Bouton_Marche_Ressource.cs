@@ -9,15 +9,15 @@ public class Bouton_Marche_Ressource : MonoBehaviour
     public GameManager GM;
     public Ressource ressource;
 
-    Vector3 positionDefaut;
-    Vector3 tailleDefaut;
+    public Vector3 positionDefaut;
+    public Vector3 tailleDefaut;
 
-    Vector3 positionSelect;
-    Vector3 tailleSelect;
+    public Vector3 positionSelect;
+    public Vector3 tailleSelect;
 
     public TMP_Text txt_ValeurRessource;
 
-    private void Awake()
+    private void Start()
     {
         SpriteRenderer sr = this.GetComponent<SpriteRenderer>();
         switch (ressource)
@@ -43,13 +43,6 @@ public class Bouton_Marche_Ressource : MonoBehaviour
                 txt_ValeurRessource.text = GM.PMM.valeur_Metal.ToString();
                 break;
         }
-
-        positionDefaut = transform.localPosition;
-        tailleDefaut = Vector3.one;
-
-        positionSelect = positionDefaut + GM.PMM.boutonRessource_positionSelect;
-        tailleSelect = tailleDefaut * GM.PMM.boutonRessource_tailleSelect;
-
     }
     
     private void OnMouseDown()

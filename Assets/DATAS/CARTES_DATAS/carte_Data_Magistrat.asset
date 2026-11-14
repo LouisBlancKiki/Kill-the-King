@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 1
   nom: 15
+  resource: 0
   sprite_Carte: {fileID: 21300000, guid: 09ef2de88331ebb48beddd26bf5478fe, type: 3}
   sprite_EnteteAction: {fileID: 21300000, guid: 5d923272f7b65404d9de5e61d7b9c3da, type: 3}
   liste_Sprite_Bouton_Action:
@@ -26,7 +27,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 192ee9aa2c840324492535ffb7919e1f, type: 3}
   - {fileID: 21300000, guid: 4be3f5184abc0fa4889d02adaa47ab50, type: 3}
   liste_Action: 0a0000000b000000
-  sprite_BoutonRecrute: {fileID: 0}
+  recrutable: 1
+  sprite_BoutonRecrut: {fileID: 21300000, guid: c41fc23601a8e5948b09fdb06d697356, type: 3}
   prixEnPiece: 10
   coutEnNourriture: 1
   coutEnBois: 1
