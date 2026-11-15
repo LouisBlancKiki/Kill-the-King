@@ -9,7 +9,7 @@ public class CarteInteraction : MonoBehaviour
     {
         if(!GM.interaction_Verrouillee)
         {
-            GM.MM.SelectionnerCarte(carte);
+            GM.MM.DemanderASelectionnerLaCarte(carte);
         }
     }
 }

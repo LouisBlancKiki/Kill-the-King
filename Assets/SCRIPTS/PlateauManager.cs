@@ -82,15 +82,15 @@ public class PlateauManager : MonoBehaviour
 
     void ConstruirePlateaudeDepart()
     {
-        PlacerTerrainPrairieDuDebut();
+        PlacerTerrainPrairieEnDebutDePartie();
         
-        PlacerTerrainGisementDuDebut();
+        PlacerTerrainGisementEnDebutDePartie();
 
-        PlacerTuilesChateauDuDebut(Joueur.P1);
-        PlacerTuilesChateauDuDebut(Joueur.P2);
+        PlacerTuilesChateauEnDebutDePartie(Joueur.P1);
+        PlacerTuilesChateauEnDebutDePartie(Joueur.P2);
     }
 
-    void PlacerTerrainPrairieDuDebut()
+    void PlacerTerrainPrairieEnDebutDePartie()
     {
         for (int x = 0; x < grillePlateau.GetLength(0); x++)
         {
@@ -106,7 +106,7 @@ public class PlateauManager : MonoBehaviour
         }
     }
 
-    void PlacerTuilesChateauDuDebut(Joueur proprietaire)
+    void PlacerTuilesChateauEnDebutDePartie(Joueur proprietaire)
     {
         int colonne;
 
@@ -135,7 +135,7 @@ public class PlateauManager : MonoBehaviour
 
     }
 
-    void PlacerTerrainGisementDuDebut()
+    void PlacerTerrainGisementEnDebutDePartie()
     {
         HashSet<Vector2Int> casesUtilisees = new HashSet<Vector2Int>();
 
@@ -300,7 +300,7 @@ public class PlateauManager : MonoBehaviour
         int colonnes = grillePlateau.GetLength(0);
         int lignes = grillePlateau.GetLength(1);
 
-        Debug.Log($"<b><color=#ACFF80> -> Eclairage des cases selectionables pour l'action : {GM.PAM.actionSelectionee} </color></b>");
+        Debug.Log($"<b><color=#ACFF80> --> Eclairage des cases selectionables pour l'action : {GM.PAM.actionSelectionee} </color></b>");
         
 
         //RendreToutesLesCases_NonSelectionables();
@@ -406,16 +406,24 @@ public class PlateauManager : MonoBehaviour
 
     public void PlacerTuile(Case caseCible, TypeTuile tuileCible)
     {
+        Debug.Log($"<b><color=#ACFF80> --> La tuile de type : {tuileCible} est placé sur la case ( X: {caseCible.coordX} / Y: {caseCible.coordY})</color></b>");
         caseCible.proprietaire_Case = GM.joueurActif;
         GM.RM.TransfererCase(caseCible, GM.joueurActif);
         caseCible.DefinirTypeTuile(tuileCible);
+
+        GM.SM.ModifierNombreDeBatiment(GM.joueurActif, tuileCible, 1);
     }
 
     public void SuprimerTuile(Case caseCible)
     {
+        caseCible.niveau = 0;
+        caseCible.vie = 0;
         caseCible.proprietaire_Case = Joueur.Game;
         GM.RM.TransfererCase(caseCible, Joueur.Game);
-        caseCible.DefinirTypeTuile(TypeTuile.Vide);
         
+        TypeTuile tuileCible = caseCible.case_TypeTuile;
+        caseCible.DefinirTypeTuile(TypeTuile.Vide);
+
+        GM.SM.ModifierNombreDeBatiment(GM.joueurActif, tuileCible, -1);
     }
 }

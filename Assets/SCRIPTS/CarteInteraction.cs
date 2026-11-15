@@ -7,6 +7,6 @@ public class Carte_Interaction : MonoBehaviour
 
     private void OnMouseDown()
     {
-        Debug.Log($"Carte sélectionnée : {carte.data.nom}");
+        Debug.Log($"Carte sélectionnée : {carte.carteData.nom}");
     }
 }

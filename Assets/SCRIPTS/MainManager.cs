@@ -1,6 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using TMPro;
 using Unity.VisualScripting;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using static Elements;
 
@@ -48,6 +51,20 @@ public class MainManager : MonoBehaviour
 
     public Color couleur_Carte_Accessible;
     public Color couleur_Carte_Inaccessible;
+
+    [Header("<b><color=#FFDC99>MESSAGES PREREQUIS CARTE</color></b>")]
+    public GameObject picto_PrerequisCarte;
+
+    public Sprite sprite_picto_PrerequisCarte_Ressource;
+    public Sprite sprite_picto_PrerequisCarte_Tuile;
+    public Sprite sprite_picto_PrerequisCarte_Piece;
+
+    public float hauteurPicto;
+    public float dureePicto;
+    public float distanceMonteePicto;
+    public float decalagePicto;
+    public float largeurEntrePictos;
+    public float delaiEntrePictos;
 
     private void Awake()
     {
@@ -254,6 +271,8 @@ public class MainManager : MonoBehaviour
 
     public IEnumerator Ecarter_CarteSelectionnee_Coroutine(Carte carteCible)
     {
+        GM.interaction_Verrouillee = true;
+
         yield return StartCoroutine(DeselectionnerCarte_Coroutine(carteCible));
 
         carteCible.gameObject.GetComponent<BoxCollider2D>().enabled = false;
@@ -266,6 +285,8 @@ public class MainManager : MonoBehaviour
         GM.RM.SuprimerCarteDuRegistre(GM.joueurActif, carteCible);
 
         yield return StartCoroutine(ReorganiserMain_Coroutine());
+
+        GM.interaction_Verrouillee = false;
     }
 
     // ============================================================
@@ -374,16 +395,65 @@ public class MainManager : MonoBehaviour
 
         Destroy(carte.gameObject);
     }
+
     // ============================================================
     // SELECTION DES CARTE 
     // ============================================================
+    public void DemanderASelectionnerLaCarte(Carte carteCible)
+    {
+        List<Sprite> list_Sprite_PrerequisCarte = ObtenirRaisonsInaccessibilite(carteCible);
 
-    public void SelectionnerCarte(Carte carte)
+        if (list_Sprite_PrerequisCarte.Count > 0)
+        {
+            AfficherPictosInaccessibilite(carteCible, list_Sprite_PrerequisCarte);
+            VibrerCarte(carteCible);
+            return;
+        }
+
+        SelectionnerCarte(carteCible);
+    }
+
+    public void VibrerCarte(Carte carteCible)
+    {
+        StartCoroutine(VibrerCarte_Coroutine(carteCible));
+    }
+
+    private IEnumerator VibrerCarte_Coroutine(Carte carteCible)
+    {
+        carteCible.gameObject.GetComponent<BoxCollider2D>().enabled = false;
+
+        Transform carteTransform = carteCible.gameObject.transform;
+        Vector3 positionInitiale = carteTransform.localPosition;
+
+        float duree = 0.3f;
+        float amplitude = 0.2f;
+        float frequence = 7f;
+        float temps = 0f;
+
+        while (temps < duree)
+        {
+            temps += Time.deltaTime;
+
+            float progression = temps / duree;
+            float attenuation = 1f - progression;
+            float oscillation = Mathf.Sin(temps * frequence * Mathf.PI * 2f);
+
+            carteTransform.localPosition = positionInitiale + Vector3.up * oscillation * amplitude * attenuation;
+
+            yield return null;
+        }
+
+        carteTransform.localPosition = positionInitiale;
+
+        carteCible.gameObject.GetComponent<BoxCollider2D>().enabled = true;
+    }
+
+    public void SelectionnerCarte(Carte carteCible)
     {
         // Cliquer sur la carte déjà sélectionnée
-        if (carteSelectionnee == carte)
+        if (carteSelectionnee == carteCible)
         {
-            DeselectionnerCarte(carte);
+            DeselectionnerCarte(carteCible);
             return;
         }
         
@@ -394,36 +464,36 @@ public class MainManager : MonoBehaviour
         }
 
         // Sélectionner la nouvelle
-        carteSelectionnee = carte;
+        carteSelectionnee = carteCible;
 
-        StartCoroutine(AnimerSelectionCarte_Coroutine(carte, true));
+        StartCoroutine(AnimerSelectionCarte_Coroutine(carteCible, true));
 
-        Debug.Log($"<b><color=#80D8FF> --> Carte sélectionnée : {carte.data.nom}</color></b>");
+        Debug.Log($"<b><color=#80D8FF> --> Carte sélectionnée : {carteCible.carteData.nom}</color></b>");
 
-        GM.PAM.AfficherPanneauAction(carte);
+        GM.PAM.AfficherPanneauAction(carteCible);
     }
     
-    public void DeselectionnerCarte(Carte carte)
+    public void DeselectionnerCarte(Carte carteCible)
     {
-        if (carte == null)
+        if (carteCible == null)
         {
             Debug.LogError("DeselectionnerCarte : la carte reçue est null !");
             return;
         }
         
-        StartCoroutine(DeselectionnerCarte_Coroutine(carte));
+        StartCoroutine(DeselectionnerCarte_Coroutine(carteCible));
     }
 
-    private IEnumerator DeselectionnerCarte_Coroutine(Carte carte)
+    private IEnumerator DeselectionnerCarte_Coroutine(Carte carteCible)
     {
         GM.PAM.MasquerPanneauAction();
         carteSelectionnee = null;
-        yield return StartCoroutine(AnimerSelectionCarte_Coroutine(carte, false));
+        yield return StartCoroutine(AnimerSelectionCarte_Coroutine(carteCible, false));
     }
 
-    private IEnumerator AnimerSelectionCarte_Coroutine(Carte carte, bool selection)
+    private IEnumerator AnimerSelectionCarte_Coroutine(Carte carteCible, bool selection)
     {
-        Transform transformCarte = carte.gameObject.transform;
+        Transform transformCarte = carteCible.gameObject.transform;
 
         Vector3 positionDepart = transformCarte.position;
         Vector3 echelleDepart = transformCarte.localScale;
@@ -433,14 +503,14 @@ public class MainManager : MonoBehaviour
 
         if (selection)
         {
-            carte.MiseAJourVisuelCarte(true, "PremierPlan", 1000);
+            carteCible.MiseAJourVisuelCarte(true, "PremierPlan", 1000);
             
             positionArrivee += Vector3.up * hauteurSelection;
             echelleArrivee *= TailleCarteSelection;
         }
         else
         {
-            carte.MiseAJourVisuelCarte(true, "Main", GM.DM.liste_Main_Actif.IndexOf(carte) * 10);
+            carteCible.MiseAJourVisuelCarte(true, "Main", GM.DM.liste_Main_Actif.IndexOf(carteCible) * 10);
             
             positionArrivee -= Vector3.up * hauteurSelection;
             echelleArrivee /= TailleCarteSelection;
@@ -482,99 +552,17 @@ public class MainManager : MonoBehaviour
     {
         foreach (Carte carteCible in GM.DM.liste_Main_Actif)
         {
+            carteCible.gameObject.GetComponent<BoxCollider2D>().enabled = true;
+            
             if (CarteAccessible(carteCible))
             {
-                carteCible.gameObject.GetComponent<BoxCollider2D>().enabled = true;
                 DegriserCarte(carteCible);
             }
             else
             {
-                carteCible.gameObject.GetComponent<BoxCollider2D>().enabled = false;
                 GriserCarte(carteCible);
             }
         }
-    }
-
-    public bool CarteAccessible(Carte carteCible)
-    {
-        // Verification du score de ressources
-        if (carteCible.data.coutEnNourriture > GM.SM.ObtenirScore(GM.joueurActif).scoreNourriture)
-        {
-            Debug.Log($"<b><color=#80D8FF>!!! carte {carteCible.data.nom } désactivée : pas assez de Nourriture </color></b>");
-            return false;
-        }
-        if (carteCible.data.coutEnBois > GM.SM.ObtenirScore(GM.joueurActif).scoreBois)
-        {
-            Debug.Log($"<b><color=#80D8FF>!!! carte {carteCible.data.nom} désactivée : pas assez de Bois </color></b>");
-            return false;
-        }
-        if (carteCible.data.coutEnPierre > GM.SM.ObtenirScore(GM.joueurActif).scorePierre)
-        {
-            Debug.Log($"<b><color=#80D8FF>!!! carte {carteCible.data.nom} désactivée : pas assez de Pierre </color></b>");
-            return false;
-        }
-        if (carteCible.data.coutEnCharbon > GM.SM.ObtenirScore(GM.joueurActif).scoreCharbon)
-        {
-            Debug.Log($"<b><color=#80D8FF>!!! carte {carteCible.data.nom} désactivée : pas assez de Charbon </color></b>");
-            return false;
-        }
-        if (carteCible.data.coutEnMetal > GM.SM.ObtenirScore(GM.joueurActif).scoreMetal)
-        {
-            Debug.Log($"<b><color=#80D8FF>!!! carte {carteCible.data.nom} désactivée : pas assez de Metal </color></b>");
-            return false;
-        }
-
-        // Verification du score de pieces
-
-        if ((carteCible.data.nom == NomCarte.Marchand || carteCible.data.nom == NomCarte.Tavernier) && GM.SM.ObtenirScore(GM.joueurActif).scorePiece == 0)
-        {
-            Debug.Log($"<b><color=#80D8FF>!!! carte {carteCible.data.nom} désactivée : pas assez de Pièces </color></b>");
-            return false;
-        }
-
-        return true;
-        /*
-        // Verification du nombre de taverne
-        if (carteCible.template.nom == CarteTemplate.NomCarte.Tavernier && PM.NombreDeTuilesDuType(Case.TypeTuile.Taverne, GM.joueurActif) < GD2P.nbMinTavernePourActiver)
-        {
-            Debug.Log("--> carte " + carte.template.nom + " : bloquée - pas de Taverne -");
-            selectionnable = false;
-        }
-
-        // Verification du nombre de marché
-        if (carteCible.template.nom == CarteTemplate.NomCarte.Marchand && PM.NombreDeTuilesDuType(Case.TypeTuile.Marche, GM.joueurActif) < GD2P.nbMinMarchePourActiver)
-        {
-            Debug.Log("--> carte " + (carte.template.nom + " : bloquée - pas de Marché -"));
-            selectionnable = false;
-        }
-
-        // Verification du nombre de forge
-        if (carteCible.template.nom == CarteTemplate.NomCarte.Forgeron && PM.NombreDeTuilesDuType(Case.TypeTuile.Forge, GM.joueurActif) < GD2P.nbMinForgePourActiver)
-        {
-            Debug.Log("--> carte " + carte.template.nom + " : bloquée - pas de Forge -");
-            selectionnable = false;
-        }
-
-        // Verification du nombre de canon
-        if (carteCible.template.nom == CarteTemplate.NomCarte.Artilleur && PM.NombreDeTuilesDuType(Case.TypeTuile.Canon, GM.joueurActif) < GD2P.nbMinCanonPourActiver)
-        {
-            Debug.Log(carte.template.nom + " : bloquée - pas de Canon -");
-            selectionnable = false;
-        }
-
-        // Definir le grisage de la carte 
-        if (selectionnable && CRG.txt_CoutEnNourritureCarte != null)
-        {
-            CRG.GetComponent<SpriteRenderer>().color = GD2P.couleur_CarteAccessible;
-            CRG.txt_CoutEnNourritureCarte.GetComponent<TMPro.TMP_Text>().color = GD2P.couleur_CarteAccessible;
-        }
-        else if (CRG.txt_CoutEnNourritureCarte != null)
-        {
-            CRG.GetComponent<SpriteRenderer>().color = GD2P.couleur_CarteInaccessible;
-            CRG.txt_CoutEnNourritureCarte.GetComponent<TMPro.TMP_Text>().color = GD2P.couleur_CarteInaccessible;
-        }
-        */
-        
     }
 
     public void GriserCarte(Carte carteCible)
@@ -585,5 +573,112 @@ public class MainManager : MonoBehaviour
     public void DegriserCarte(Carte carteCible)
     {
         carteCible.gameObject.GetComponent<SpriteRenderer>().color = couleur_Carte_Accessible;
+    }
+
+    public bool CarteAccessible(Carte carteCible)
+    {
+        return ObtenirRaisonsInaccessibilite(carteCible).Count == 0;
+    }
+
+    // ============================================================
+    // MESSAGE PREREQUIS CARTE
+    // ============================================================
+
+    private List<Sprite> ObtenirRaisonsInaccessibilite(Carte carteCible)
+    {
+        List<Sprite> list_Picto_PrerequisCarte = new List<Sprite>();
+
+        var score = GM.SM.ObtenirScore(GM.joueurActif);
+
+        // VERIFICATION DES RESSOURCES
+        if (carteCible.carteData.coutEnNourriture > score.scoreNourriture ||
+            carteCible.carteData.coutEnBois > score.scoreBois ||
+            carteCible.carteData.coutEnPierre > score.scorePierre ||
+            carteCible.carteData.coutEnCharbon > score.scoreCharbon ||
+            carteCible.carteData.coutEnMetal > score.scoreMetal)
+        {
+            list_Picto_PrerequisCarte.Add(sprite_picto_PrerequisCarte_Ressource);
+        }
+
+        // VERIFICATION DES PIECES
+        if ((carteCible.carteData.nom == NomCarte.Marchand ||
+             carteCible.carteData.nom == NomCarte.Tavernier) &&
+             score.scorePiece == 0)
+        {
+            list_Picto_PrerequisCarte.Add(sprite_picto_PrerequisCarte_Piece);
+        }
+
+        // VERIFICATION DU BATIMENT REQUIS
+        if (!GM.RM.ObtenirRegistreCases(GM.joueurActif).Any(c => c.case_TypeTuile == carteCible.carteData.tuilePrerequise))
+        {
+            list_Picto_PrerequisCarte.Add(sprite_picto_PrerequisCarte_Tuile);
+        }
+
+        return list_Picto_PrerequisCarte;
+    }
+
+    private void AfficherPictosInaccessibilite(Carte carteCible, List<Sprite> spriteCible)
+    {
+        SpriteRenderer sr_CarteCible = carteCible.gameObject.GetComponentInChildren<SpriteRenderer>();
+
+        float positionY = sr_CarteCible.bounds.max.y + decalagePicto;
+
+        float largeurTotale = (spriteCible.Count - 1) * largeurEntrePictos;
+        float positionDepartX = sr_CarteCible.bounds.center.x - largeurTotale / 2f;
+
+        StartCoroutine(AfficherPictos_Coroutine(spriteCible, positionDepartX, positionY, carteCible.gameObject.transform.position.z - 0.5f));
+    }
+
+    private IEnumerator AfficherPictos_Coroutine(List<Sprite> spriteCible, float positionDepartX, float positionY, float positionZ)
+    {
+        for (int i = 0; i < spriteCible.Count; i++)
+        {
+            Vector3 position = new Vector3(
+                positionDepartX + i * largeurEntrePictos,
+                positionY,
+                positionZ
+            );
+
+            GameObject picto = Instantiate(picto_PrerequisCarte, position, Quaternion.identity);
+
+            picto.GetComponent<SpriteRenderer>().sprite = spriteCible[i];
+
+            StartCoroutine(Animer_Picto_PrerequisCarte_Coroutine(picto));
+
+            yield return new WaitForSeconds(delaiEntrePictos);
+        }
+    }
+    private IEnumerator Animer_Picto_PrerequisCarte_Coroutine(GameObject pictoCible)
+    {
+        SpriteRenderer sprite = pictoCible.GetComponent<SpriteRenderer>();
+        TextMeshPro texte = pictoCible.GetComponentInChildren<TextMeshPro>();
+
+        Vector3 positionDepart = pictoCible.transform.position;
+        Vector3 positionFinale = positionDepart + Vector3.up * distanceMonteePicto;
+
+        Color couleurSprite = sprite.color;
+
+        float temps = 0f;
+
+        while (temps < dureePicto)
+        {
+            temps += Time.deltaTime;
+
+            float progression = Mathf.Clamp01(temps / dureePicto);
+
+            // MONTEE DU PICTO
+            float progressionMontee = 1f - Mathf.Pow(1f - progression, 3f);
+
+            pictoCible.transform.position = Vector3.Lerp(positionDepart, positionFinale, progressionMontee);
+
+            // DISPARITION PROGRESSIVE
+            float alpha = progression < 0.5f ? 1f : 1f - (progression - 0.5f) * 2f;
+
+            sprite.color = new Color(couleurSprite.r, couleurSprite.g, couleurSprite.b, alpha);
+
+            yield return null;
+        }
+
+        Destroy(pictoCible);
     }
 }

@@ -8,7 +8,7 @@ using static Elements;
 public class Carte 
 {
     public GameManager GM;
-    public Carte_Data data;
+    public Carte_Data carteData;
 
     public Sprite spriteCarteVerso;
 
@@ -22,7 +22,7 @@ public class Carte
 
     public Carte(Carte_Data cartedataCible, Joueur proprietaireCible)
     {
-        this.data = cartedataCible;
+        this.carteData = cartedataCible;
         proprietaire_Carte = proprietaireCible;
     }
 
@@ -37,7 +37,7 @@ public class Carte
     {
         if (recto)
         {
-            gameObject.GetComponent<SpriteRenderer>().sprite = data.sprite_Carte;
+            gameObject.GetComponent<SpriteRenderer>().sprite = carteData.sprite_Carte;
             AfficherTxtNbRessource(sortingLayer, orderInLayer);
         }
         else
@@ -52,7 +52,7 @@ public class Carte
 
     public void AfficherTxtNbRessource(string sortingLayer, int orderInLayer)
     {
-        txt_NbRessource.SetActive(data.type == TypeCarte.Ressource);
+        txt_NbRessource.SetActive(carteData.type == TypeCarte.Ressource);
         txt_NbRessource.GetComponent<TMP_Text>().text = nombreDeRessources.ToString();
         txt_NbRessource.GetComponent<Renderer>().sortingLayerID = SortingLayer.NameToID(sortingLayer);
         txt_NbRessource.GetComponent<Renderer>().sortingOrder = orderInLayer + 1;

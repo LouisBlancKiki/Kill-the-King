@@ -32,7 +32,7 @@ public static class Elements
         Forge,
         Moulin,
         Chapelle,
-        Academie,
+        Tribunal,
         Rempart,
         Canon,
         Monument,

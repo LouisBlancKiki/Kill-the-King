@@ -8,7 +8,13 @@ public class Carte_Data : ScriptableObject
     [Header("<b><color=#FFDC99>DEFINITION</color></b>")]
     public TypeCarte type;
     public NomCarte nom;
-    
+
+    [Space(10)]
+
+    [Header("<b><color=#FFDC99>RESSOURCES</color></b>")]
+
+    public TypeTuile tuilePrerequise;
+
     [Space(10)]
 
     [Header("<b><color=#FFDC99>RESSOURCES</color></b>")]

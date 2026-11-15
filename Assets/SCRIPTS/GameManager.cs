@@ -159,7 +159,7 @@ public class GameManager : MonoBehaviour
     public int limiteDePiece;
     public int limiteDeRessource;
 
-    // [Space(10)]
+    //[Space(10)]
     
     //EVENT
     //[Header("<b><color=#FFDC99>EVENT</color></b>")]

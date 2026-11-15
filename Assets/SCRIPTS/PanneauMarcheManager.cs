@@ -83,9 +83,17 @@ public class PanneauMarcheManager : MonoBehaviour
     float amplitudeRebond = 0.15f;
     float tempsIntervale = 0.1f;
 
+
     void Start()
     {
         panneauMarche.SetActive(false);
+        
+        foreach (GameObject bouton in liste_BoutonRessource)
+        {
+            Bouton_Marche_Ressource BMR = bouton.GetComponent<Bouton_Marche_Ressource>();
+            BMR.positionDefaut = bouton.transform.localPosition;
+            BMR.tailleDefaut = bouton.transform.localScale;
+        }
     }
 
     // ============================================================
@@ -94,19 +102,20 @@ public class PanneauMarcheManager : MonoBehaviour
 
     public void Ouvrir_PanneauMarche()
     {
+        DefinirRessourceSelectionnee(Ressource.Nourriture);
+
         panneauMarche.transform.position = GM.PAM.zone_Action_Actif.transform.position;
 
         foreach (GameObject bouton in liste_BoutonRessource)
         {
             Bouton_Marche_Ressource BMR = bouton.GetComponent<Bouton_Marche_Ressource>();
-            BMR.positionDefaut = bouton.transform.localPosition;
-            BMR.tailleDefaut = Vector3.one;
 
             BMR.positionSelect = BMR.positionDefaut + boutonRessource_positionSelect;
             BMR.tailleSelect = BMR.tailleDefaut * boutonRessource_tailleSelect;
 
-            bouton.transform.localPosition += Vector3.up * decalageHauteur;
+            bouton.transform.localPosition = BMR.positionDefaut + Vector3.up * decalageHauteur;
         }
+
         panneauMarche.SetActive(true);
 
         StartCoroutine(Animer_Ouverture_PanneauMarche_Coroutine());
@@ -119,8 +128,6 @@ public class PanneauMarcheManager : MonoBehaviour
             StartCoroutine(AnimerBouton_Coroutine(bouton, dureeDescente, dureeRemontee, decalageHauteur, amplitudeRebond));
             yield return new WaitForSeconds(tempsIntervale);
         }
-
-        DefinirRessourceSelectionnee(Ressource.Nourriture);
     }
 
     private IEnumerator AnimerBouton_Coroutine(GameObject bouton, float dureeDescente, float dureeRemontee, float decalageHauteur, float amplitudeRebond)
@@ -167,13 +174,14 @@ public class PanneauMarcheManager : MonoBehaviour
     public void Fermer_PanneauMarche()
     {
         panneauMarche.SetActive(false);
+        DeselectionnerTousLesBoutonsRessource();
     }
 
     // ============================================================
     // DESELECTION DE TOUS LES BOUTONS RESSOURCE
     // ============================================================
 
-    public void DeselectionnerTousLesBoutonRessource()
+    public void DeselectionnerTousLesBoutonsRessource()
     {
         foreach (GameObject boutonCible in liste_BoutonRessource)
         {
@@ -188,7 +196,7 @@ public class PanneauMarcheManager : MonoBehaviour
     public void DefinirRessourceSelectionnee(Ressource ressourceCible)
     {
         ressourceSelectionee = ressourceCible;
-        DeselectionnerTousLesBoutonRessource();
+        DeselectionnerTousLesBoutonsRessource();
         GameObject boutonCible = liste_BoutonRessource.Find(go => go.GetComponent<Bouton_Marche_Ressource>().ressource == ressourceCible);
         boutonCible.GetComponent<Bouton_Marche_Ressource>().SelectionnerBouton();
 

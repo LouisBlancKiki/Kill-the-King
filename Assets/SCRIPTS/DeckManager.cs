@@ -172,9 +172,9 @@ public class DeckManager : MonoBehaviour
 
     public void CreerVisuelDeLaCarte(Joueur joueurCible, GameObject deckCible, Transform zone_DeckCible, Carte carte)
     {
-        Debug.Log($"<b><color=#80D8FF> --> Visuel de carte créé : {carte.data.nom}  dans l'objet {deckCible.name}</color></b>");
+        Debug.Log($"<b><color=#80D8FF> --> Visuel de carte créé : {carte.carteData.nom}  dans l'objet {deckCible.name}</color></b>");
 
-        GameObject carteGO = Instantiate(carte.data.carteGameObject, zone_DeckCible.position, Quaternion.identity, deckCible.transform);
+        GameObject carteGO = Instantiate(carte.carteData.carteGameObject, zone_DeckCible.position, Quaternion.identity, deckCible.transform);
 
         carte.GM = GM;
         carte.gameObject = carteGO;
@@ -211,7 +211,7 @@ public class DeckManager : MonoBehaviour
         
         StartCoroutine(DeplacerCarteVersDefausse_Coroutine(joueurCible, carteCible, defausseCible, zone_DefausseCible, liste_DefausseCible));
 
-        Debug.Log($"<b><color=#80D8FF> --> la carte : {carteCible.data.nom} est ajoutée à {defausseCible.name}</color></b>");
+        Debug.Log($"<b><color=#80D8FF> --> la carte : {carteCible.carteData.nom} est ajoutée à {defausseCible.name}</color></b>");
     }
 
     public IEnumerator DeplacerCarteVersDefausse_Coroutine(Joueur joueurCible,Carte carteCible, GameObject defausseCible, Transform zone_DefausseCible, List<Carte> liste_DefausseCible)

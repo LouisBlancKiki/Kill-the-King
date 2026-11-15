@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 1
   nom: 14
+  tuilePrerequise: 13
   resource: 0
   sprite_Carte: {fileID: 21300000, guid: 383141fcf52b544418e67d74dc977bd7, type: 3}
   sprite_EnteteAction: {fileID: 21300000, guid: 16770b0196603194c9221e41b374d9aa, type: 3}

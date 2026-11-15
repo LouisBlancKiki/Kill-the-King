@@ -70,7 +70,7 @@ public class PanneauActionManager : MonoBehaviour
     // ============================================================
     public void AfficherPanneauAction(Carte carteCible)
     {
-        Debug.Log($"<b><color=#FFFF00> --> Affichage du panneau action : {carteCible.data.nom}</color></b>");
+        Debug.Log($"<b><color=#FFFF00> --> Affichage du panneau action : {carteCible.carteData.nom}</color></b>");
 
         if (coroutine_AffichagePanneauAction != null)
         {
@@ -81,7 +81,7 @@ public class PanneauActionManager : MonoBehaviour
         
         AfficherEnteteAction(carteCible);
 
-        switch (carteCible.data.nom)
+        switch (carteCible.carteData.nom)
         {
             case NomCarte.Paysan:
             case NomCarte.Bucheron:
@@ -135,7 +135,7 @@ public class PanneauActionManager : MonoBehaviour
 
     public void AfficherEnteteAction(Carte carteCible)
     {
-        entete_Action_Actif.GetComponent<SpriteRenderer>().sprite = carteCible.data.sprite_EnteteAction;
+        entete_Action_Actif.GetComponent<SpriteRenderer>().sprite = carteCible.carteData.sprite_EnteteAction;
     }
 
     public void MasquerEnteteAction()
@@ -178,22 +178,22 @@ public class PanneauActionManager : MonoBehaviour
 
     public IEnumerator Demander_Affichage_BoutonActionPlateau_Coroutine(Carte carteCible)
     {
-        int nbBoutons = carteCible.data.liste_Sprite_Bouton_Action.Count;
+        int nbBoutons = carteCible.carteData.liste_Sprite_Bouton_Action.Count;
         Vector3 positionCentre = zone_Action_Actif.transform.position;
 
         for (int i = 0; i < nbBoutons; i++)
         {
-            float decalage = espaceEntreBoutonAction + carteCible.data.liste_Sprite_Bouton_Action[i].bounds.size.x;
+            float decalage = espaceEntreBoutonAction + carteCible.carteData.liste_Sprite_Bouton_Action[i].bounds.size.x;
             float decalageX = (i - (nbBoutons - 1) / 2f) * decalage;
             Vector3 position = positionCentre + new Vector3(decalageX, 0f, 0f);
 
             GameObject bouton = Instantiate(bouton_Action_Prefab, position, Quaternion.identity, bouton_Action_Actif.transform);
 
             Bouton_Action boutonAction = bouton.GetComponent<Bouton_Action>();
-            boutonAction.sprite_Desselectionne = carteCible.data.liste_Sprite_Bouton_Action[i];
-            boutonAction.sprite_Selectionne = carteCible.data.liste_Sprite_BoutonSelect_Action[i];
-            boutonAction.sprite_Info_Action = carteCible.data.liste_Sprite_Info_Action[i];
-            boutonAction.action = carteCible.data.liste_Action[i];
+            boutonAction.sprite_Desselectionne = carteCible.carteData.liste_Sprite_Bouton_Action[i];
+            boutonAction.sprite_Selectionne = carteCible.carteData.liste_Sprite_BoutonSelect_Action[i];
+            boutonAction.sprite_Info_Action = carteCible.carteData.liste_Sprite_Info_Action[i];
+            boutonAction.action = carteCible.carteData.liste_Action[i];
             boutonAction.PAM = this;
 
             boutonAction.Deselectionner();
@@ -379,6 +379,8 @@ public class PanneauActionManager : MonoBehaviour
 
     public void ValiderAction(Case caseCible)
     {
+        GM.interaction_Verrouillee = true;
+
         switch (actionSelectionee)
         {
             case Action.Semer:
@@ -420,7 +422,6 @@ public class PanneauActionManager : MonoBehaviour
                     GM.PM.PlacerTuile(caseCible, TypeTuile.MineDeMetal);
                 }
                 else return;
-
                 break;
 
             case Action.Extraire:
@@ -437,6 +438,50 @@ public class PanneauActionManager : MonoBehaviour
                 {
                     GM.SM.ModifierScore(GM.joueurActif, Ressource.Metal, GM.PM.GetTuileData(TypeTuile.MineDeMetal).nbRessourcesRecolte);
                 }
+                break;
+
+            case Action.Construire_Maison:
+                GM.PM.PlacerTuile(caseCible, TypeTuile.Maison);
+                break;
+
+            case Action.Construire_Marche:
+                GM.PM.PlacerTuile(caseCible, TypeTuile.Marche);
+                break;
+
+            case Action.Construire_Taverne:
+                GM.PM.PlacerTuile(caseCible, TypeTuile.Taverne);
+                break;
+
+            case Action.Construire_Entrepot:
+                GM.PM.PlacerTuile(caseCible, TypeTuile.Entrepot);
+                break;
+
+            case Action.Construire_Forge:
+                GM.PM.PlacerTuile(caseCible, TypeTuile.Forge);
+                break;
+
+            case Action.Construire_Moulin:
+                GM.PM.PlacerTuile(caseCible, TypeTuile.Moulin);
+                break;
+
+            case Action.Construire_Chapelle:
+                GM.PM.PlacerTuile(caseCible, TypeTuile.Chapelle);
+                break;
+
+            case Action.Construire_Tribunal:
+                GM.PM.PlacerTuile(caseCible, TypeTuile.Tribunal);
+                break;
+
+            case Action.Construire_Rempart:
+                GM.PM.PlacerTuile(caseCible, TypeTuile.Rempart);
+                break;
+
+            case Action.Construire_Canon:
+                GM.PM.PlacerTuile(caseCible, TypeTuile.Canon);
+                break;
+
+            case Action.Construire_Monument:
+                GM.PM.PlacerTuile(caseCible, TypeTuile.Monument);
                 break;
         }
 
@@ -457,7 +502,7 @@ public class PanneauActionManager : MonoBehaviour
     {
         yield return new WaitForSeconds(GM.tempsAvantFinAction);
 
-        if (GM.MM.carteSelectionnee.data.type == TypeCarte.Personnage)
+        if (GM.MM.carteSelectionnee.carteData.type == TypeCarte.Personnage)
         {
             yield return StartCoroutine(GM.MM.Defausser_CarteSelectionnee_Coroutine(GM.MM.carteSelectionnee));
         }
@@ -468,5 +513,7 @@ public class PanneauActionManager : MonoBehaviour
         GM.MM.carteSelectionnee = null;
 
         GM.interaction_Verrouillee = false;
+
+        GM.MM.DefinirAccessibiliteDesCarte();
     }
 }

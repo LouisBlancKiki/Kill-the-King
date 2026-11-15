@@ -1,10 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
-
-//using System.Drawing;
 using UnityEngine;
-using UnityEngine.SocialPlatforms.Impl;
 using static Elements;
 
 public class ScoreManager : MonoBehaviour
@@ -15,8 +12,9 @@ public class ScoreManager : MonoBehaviour
 
     [Space(10)]
 
-    [Header("<b><color=#FFDC99>SCORES DES JOUEURS</color></b>")]
+    [Header("<b><color=#FFDC99>SCORE DES JOUEURS</color></b>")]
     public ScoreJoueur score_P1 = new ScoreJoueur();
+    [Space(10)]
     public ScoreJoueur score_P2 = new ScoreJoueur();
 
 
@@ -144,27 +142,42 @@ public class ScoreManager : MonoBehaviour
     {
         
     }
-    public ScoreJoueur ObtenirScore(Joueur joueurCible)
-    {
-        switch (joueurCible)
-        {
-            case Joueur.P1:
-                return score_P1;
 
-            case Joueur.P2:
-                return score_P2;
-
-            default:
-                return null;
-        }
-    }
-
+    // ============================================================
+    // INITIALISATION DES TABLEAUX DE SCORE
+    // ============================================================
     public void InitialiserBarreRessouurce()
     {
         AfficherIconeBarreRessource();
         InstancierTousLesStocks();
         MiseAJourNbStock(Joueur.P1);
         MiseAJourNbStock(Joueur.P2);
+    }
+
+    public void AfficherScoreDebutDePartie(Joueur joueurCible, Ressource ressourceCible, int quantite)
+    {
+        ScoreJoueur score = ObtenirScore(joueurCible);
+        score.scorePiece = quantite;
+
+        if (ressourceCible == Ressource.Piece)
+        {
+            TMP_Text txtCible;
+            if (joueurCible == Joueur.P1)
+            {
+                txtCible = txt_nbPieces_P1;
+            }
+            else if (joueurCible == Joueur.P2)
+            {
+                txtCible = txt_nbPieces_P2;
+            }
+            else
+            {
+                return;
+            }
+
+            txtCible.text = score.scorePiece.ToString();
+            return;
+        }
     }
 
     private void AfficherIconeBarreRessource()
@@ -223,6 +236,24 @@ public class ScoreManager : MonoBehaviour
         }
     }
 
+    public ScoreJoueur ObtenirScore(Joueur joueurCible)
+    {
+        switch (joueurCible)
+        {
+            case Joueur.P1:
+                return score_P1;
+
+            case Joueur.P2:
+                return score_P2;
+
+            default:
+                return null;
+        }
+    }
+
+    // ============================================================
+    // AFFICHER LES SCORES EN DEBUT DE PARTIE
+    // ============================================================
     public void InitialiserDonneesDebutDePartie(Joueur joueurCible)
     {
         AfficherScoreDebutDePartie(joueurCible, Ressource.Piece, GM.nbPieces_DebutDePartie);
@@ -234,6 +265,9 @@ public class ScoreManager : MonoBehaviour
         ModifierScore(joueurCible, Ressource.Metal, GM.nbMetals_DebutDePartie);
     }
 
+    // ============================================================
+    // GESTION DES STOCK DES ENTREPOTS
+    // ============================================================
     public int CapaciteStockageDesEntrepots(Joueur joueurCible)
     {
         int nbEntrepots = ObtenirScore(joueurCible).nbEntrepots;
@@ -269,25 +303,25 @@ public class ScoreManager : MonoBehaviour
             switch (ressources[i])
             {
                 case Ressource.Nourriture:
-                    AjusterScore(ref score.scoreNourriture, capaciteStockage, segments);
+                    AjusterScoreAuCapaciteDeStockage(ref score.scoreNourriture, capaciteStockage, segments);
                     break;
                 case Ressource.Bois:
-                    AjusterScore(ref score.scoreBois, capaciteStockage, segments);
+                    AjusterScoreAuCapaciteDeStockage(ref score.scoreBois, capaciteStockage, segments);
                     break;
                 case Ressource.Pierre:
-                    AjusterScore(ref score.scorePierre, capaciteStockage, segments);
+                    AjusterScoreAuCapaciteDeStockage(ref score.scorePierre, capaciteStockage, segments);
                     break;
                 case Ressource.Charbon:
-                    AjusterScore(ref score.scoreCharbon, capaciteStockage, segments);
+                    AjusterScoreAuCapaciteDeStockage(ref score.scoreCharbon, capaciteStockage, segments);
                     break;
                 case Ressource.Metal:
-                    AjusterScore(ref score.scoreMetal, capaciteStockage, segments);
+                    AjusterScoreAuCapaciteDeStockage(ref score.scoreMetal, capaciteStockage, segments);
                     break;
             }
         }
     }
 
-    private void AjusterScore(ref int scoreRessource, int capaciteStockage, List<GameObject> listeSegments)
+    private void AjusterScoreAuCapaciteDeStockage(ref int scoreRessource, int capaciteStockage, List<GameObject> listeSegments)
     {
         int ancienScore = scoreRessource;
         int nouveauScore = Mathf.Clamp(ancienScore, 0, capaciteStockage);
@@ -309,31 +343,72 @@ public class ScoreManager : MonoBehaviour
         }
     }
 
-    public void AfficherScoreDebutDePartie(Joueur joueurCible, Ressource ressourceCible, int quantite)
+    // ============================================================
+    // MODIFICATION DU NOMBRE DE BATIMENT
+    // ============================================================
+
+    public void ModifierNombreDeBatiment(Joueur joueurCible, TypeTuile batimenCible, int quantite)
     {
         ScoreJoueur score = ObtenirScore(joueurCible);
-        score.scorePiece = quantite;
 
-        if (ressourceCible == Ressource.Piece)
+        if (score == null) return;
+
+        int compteurBatimentCible = 0;
+
+        switch (batimenCible)
         {
-            TMP_Text txtCible;
-            if (joueurCible == Joueur.P1)
-            {
-                txtCible = txt_nbPieces_P1;
-            }
-            else if (joueurCible == Joueur.P2)
-            {
-                txtCible = txt_nbPieces_P2;
-            }
-            else
-            {
-                return;
-            }
+            case TypeTuile.Entrepot:
+                compteurBatimentCible = score.nbEntrepots; 
+                MiseAJourNbStock(joueurCible);
+                break;
 
-            txtCible.text = score.scorePiece.ToString();
-            return;
+            case TypeTuile.Marche:
+                compteurBatimentCible = score.nbMarches;
+                break;
+
+            case TypeTuile.Taverne:
+                compteurBatimentCible = score.nbTavernes;
+                break;
+
+            case TypeTuile.Maison:
+                compteurBatimentCible = score.nbMaisons;
+                break;
+
+            case TypeTuile.Forge:
+                compteurBatimentCible = score.nbForge;
+                break;
+
+            case TypeTuile.Chapelle:
+                compteurBatimentCible = score.nbChapelle;
+                break;
+
+            case TypeTuile.Tribunal:
+                compteurBatimentCible = score.nbTribunal;
+                break;
+
+            case TypeTuile.Monument:
+                compteurBatimentCible = score.nbMonuments;
+                break;
+
+            default:
+                Debug.Log($"<b><color=#FF5500> !!! Pas de comptage atribué au nombre de {batimenCible}</color></b>");
+                break;
+        }
+
+        compteurBatimentCible += quantite;
+
+        if (quantite > 0)
+        {
+            Debug.Log($"<b><color=#FF5500> --> {joueurCible} construit {quantite} {batimenCible} ... ( nombre total de {batimenCible} = {compteurBatimentCible} )</color></b>");
+        }
+        else
+        {
+            Debug.Log($"<b><color=#FF5500> --> {joueurCible} detruit {quantite} {batimenCible} ... ( nombre total de {batimenCible} = {compteurBatimentCible} )</color></b>");
         }
     }
+    // ============================================================
+    // MODIFICATION DU SCORE
+    // ============================================================
 
     public void ModifierScore(Joueur joueurCible, Ressource ressourceCible, int quantite)
     {
@@ -398,6 +473,10 @@ public class ScoreManager : MonoBehaviour
 
         GM.MM.DefinirAccessibiliteDesCarte();
     }
+
+    // ============================================================
+    // GESTION DES SEGMENTS
+    // ============================================================
 
     private List<GameObject> ObtenirListeSegments(Joueur joueurCible, Ressource ressourceCible)
     {
@@ -485,6 +564,10 @@ public class ScoreManager : MonoBehaviour
         sprite.color = new Color(couleur.r, couleur.g, couleur.b, alphaFin);
         segment.transform.localScale = tailleFin;
     }
+
+    // ============================================================
+    // GESTION DES PIECES
+    // ============================================================
 
     private void MiseAJourNombreDePieces(Joueur joueurCible, int ancienScore, int nouveauScore)
     {

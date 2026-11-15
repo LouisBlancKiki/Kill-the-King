@@ -6961,11 +6961,11 @@ MonoBehaviour:
   nbCarte_AuDepart_Batisseur: 1
   nbCarte_AuDepart_Architecte: 1
   nbCarte_AuDepart_Forgeron: 1
-  nbCarte_AuDepart_Aumonier: 0
-  nbCarte_AuDepart_Magistrat: 0
+  nbCarte_AuDepart_Aumonier: 1
+  nbCarte_AuDepart_Magistrat: 1
   nbCarte_AuDepart_Mendiant: 0
-  nbCarte_AuDepart_Artilleur: 0
-  nbCarte_AuDepart_Assassin: 0
+  nbCarte_AuDepart_Artilleur: 1
+  nbCarte_AuDepart_Assassin: 1
   couleur_Ressource_Nourriture: {r: 0.9882353, g: 0.88235295, b: 0.4392157, a: 1}
   couleur_Ressource_Bois: {r: 0.21960784, g: 0.41960785, b: 0.043137256, a: 1}
   couleur_Ressource_Pierre: {r: 1, g: 0.9607843, b: 0.77254903, a: 1}
@@ -6976,16 +6976,16 @@ MonoBehaviour:
   icone_Ressource_Pierre: {fileID: 21300000, guid: ae93332f97561124eb8a1313393d86f8, type: 3}
   icone_Ressource_Charbon: {fileID: 21300000, guid: 7e4312dbbf034c14883fc2994839521e, type: 3}
   icone_Ressource_Metal: {fileID: 21300000, guid: 4af6a4c067178714bbb25af821a9d29c, type: 3}
-  nbPieces_DebutDePartie: 8
-  nbNourritures_DebutDePartie: 10
-  nbBois_DebutDePartie: 10
-  nbPierres_DebutDePartie: 10
-  nbCharbons_DebutDePartie: 10
-  nbMetals_DebutDePartie: 10
-  nbCartePiocheesAuDebutDuTour: 9
+  nbPieces_DebutDePartie: 0
+  nbNourritures_DebutDePartie: 0
+  nbBois_DebutDePartie: 0
+  nbPierres_DebutDePartie: 0
+  nbCharbons_DebutDePartie: 0
+  nbMetals_DebutDePartie: 0
+  nbCartePiocheesAuDebutDuTour: 13
   nbActionAuDebutDuTour: 3
   pointDeVieChateauMax: 0
-  limiteDeTirage: 10
+  limiteDeTirage: 13
   limiteDeCarte: 120
   limiteDeAction: 8
   limiteDePiece: 999
@@ -7240,8 +7240,8 @@ Transform:
   m_GameObject: {fileID: 649672717}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.2136, z: 0}
-  m_LocalScale: {x: 2.5, y: 1.92725, z: 1}
+  m_LocalPosition: {x: 0, y: 0.95, z: 0}
+  m_LocalScale: {x: 2.2, y: 1.2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1632061630}
@@ -10520,21 +10520,35 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   GM: {fileID: 626975056}
   score_P1:
+    scorePiece: 0
     scoreNourriture: 0
     scoreBois: 0
     scorePierre: 0
     scoreCharbon: 0
     scoreMetal: 0
-    scorePiece: 0
-    nbEntrepots: 4
+    nbEntrepots: 0
+    nbMarches: 0
+    nbTavernes: 0
+    nbMaisons: 0
+    nbForge: 0
+    nbChapelle: 0
+    nbTribunal: 0
+    nbMonuments: 0
   score_P2:
+    scorePiece: 0
     scoreNourriture: 0
     scoreBois: 0
     scorePierre: 0
     scoreCharbon: 0
     scoreMetal: 0
-    scorePiece: 0
-    nbEntrepots: 4
+    nbEntrepots: 0
+    nbMarches: 0
+    nbTavernes: 0
+    nbMaisons: 0
+    nbForge: 0
+    nbChapelle: 0
+    nbTribunal: 0
+    nbMonuments: 0
   stock_Prefab: {fileID: 1959037237481034243, guid: 66b34d5998a48bc4e8a96e6646012611, type: 3}
   posInit_Stock: -0.42
   espacement_Stock: 0.33
@@ -13844,6 +13858,16 @@ MonoBehaviour:
   tempsAnimationSelection: 0.1
   couleur_Carte_Accessible: {r: 1, g: 1, b: 1, a: 1}
   couleur_Carte_Inaccessible: {r: 0.15, g: 0.15, b: 0.15, a: 1}
+  picto_PrerequisCarte: {fileID: 6660379443320001245, guid: 6e85e698594375c4095482fa9d93838e, type: 3}
+  sprite_picto_PrerequisCarte_Ressource: {fileID: 21300000, guid: e5dfd2b9b8570894b944b3b573eb7e0e, type: 3}
+  sprite_picto_PrerequisCarte_Tuile: {fileID: 21300000, guid: 3ac7d846083cdfc4e941e0a7bb354c74, type: 3}
+  sprite_picto_PrerequisCarte_Piece: {fileID: 21300000, guid: a2fa4b33f71ca0249af2e781e944fc85, type: 3}
+  hauteurPicto: 0.3
+  dureePicto: 1.2
+  distanceMonteePicto: 0.7
+  decalagePicto: 0.2
+  largeurEntrePictos: 0.5
+  delaiEntrePictos: 0.2
 --- !u!1 &1323837160
 GameObject:
   m_ObjectHideFlags: 0
@@ -15158,7 +15182,7 @@ MonoBehaviour:
   amplitudeRebond: 0.15
   carteAValider:
     GM: {fileID: 0}
-    data: {fileID: 0}
+    carteData: {fileID: 0}
     spriteCarteVerso: {fileID: 0}
     proprietaire_Carte: 0
     ressource: 0

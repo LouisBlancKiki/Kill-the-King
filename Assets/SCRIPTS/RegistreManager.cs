@@ -111,7 +111,7 @@ public class RegistreManager : MonoBehaviour
 
         foreach (Carte carte in registre)
         {
-            if (carte != null && carte.data != null && carte.data.nom == nomCarte)
+            if (carte != null && carte.carteData != null && carte.carteData.nom == nomCarte)
                 nombre++;
         }
 
