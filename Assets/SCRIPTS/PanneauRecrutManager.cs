@@ -52,7 +52,7 @@ public class PanneauRecrutManager : MonoBehaviour
     {
         panneauRecrut.transform.position = GM.PAM.zone_Action_Actif.transform.position;
         panneauRecrut.SetActive(true);
-        GM.PRM.InitialiserMenuRecrutPerso();
+        InitialiserMenuRecrutPerso();
     }
 
     // ============================================================
@@ -89,6 +89,7 @@ public class PanneauRecrutManager : MonoBehaviour
                 nouveauBoutonRecrut.GetComponent<Button>().onClick.AddListener(() =>
                 {
                     if (GM.interaction_Verrouillee) return;
+                    Debug.Log("<b><color=#FF80FF> [ CLIC GAUCHE ] : " + nouveauBoutonRecrut.gameObject.name + "</color></b>");
                     DemanderOuverturePanneauValidation(boutRecrut.carteData);
                 });
                
@@ -185,7 +186,7 @@ public class PanneauRecrutManager : MonoBehaviour
     {
         carteDataCible = carteData;
 
-        if (carteDataCible.prixEnPiece <= GM.SM.ObtenirScore(GM.joueurActif).scorePiece)
+        if (Mathf.Abs(carteDataCible.prixEnPiece) <= GM.SM.ObtenirScore(GM.joueurActif).scorePiece)
         {
             boutonCible.GetComponent<Image>().color = GM.BM.couleur_Bout_Accessible;
             boutonCible.GetComponent<Button>().interactable = true;

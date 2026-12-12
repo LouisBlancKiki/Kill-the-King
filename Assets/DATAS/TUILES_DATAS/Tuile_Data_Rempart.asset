@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: Tuile_Data_Rempart
   m_EditorClassIdentifier: 
   type: 15
-  pointDeVieMax: 0
+  estBombardable: 1
+  pointDeVieMax: 5
+  estEvolutif: 0
+  niveauDeDepart: 0
   tuileNiveauMinimumRecoltable: 0
   tuileNiveauMaximum: 0
   nbRessourcesRecolte: 0
-  estEvolutif: 0
   liste_SpriteSelonNiveau:
-  - {fileID: 21300000, guid: 8d72e21f0d43ccf44b8de26b7c8263ca, type: 3}
+  - {fileID: 21300000, guid: 3f94d16a7d918fc4883a7d9c96a82f78, type: 3}

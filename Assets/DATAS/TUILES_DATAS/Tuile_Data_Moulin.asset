@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: Tuile_Data_Moulin
   m_EditorClassIdentifier: 
   type: 12
-  pointDeVieMax: 0
+  estBombardable: 1
+  pointDeVieMax: 3
+  estEvolutif: 0
+  niveauDeDepart: 0
   tuileNiveauMinimumRecoltable: 0
   tuileNiveauMaximum: 0
   nbRessourcesRecolte: 0
-  estEvolutif: 0
   liste_SpriteSelonNiveau:
-  - {fileID: 21300000, guid: 85ee868245a86474f946115b1cb3133a, type: 3}
+  - {fileID: 21300000, guid: 00d6020e60d237247a6280a5a251258b, type: 3}

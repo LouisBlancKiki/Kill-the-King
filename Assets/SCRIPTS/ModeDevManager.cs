@@ -16,7 +16,7 @@ public class ModeDevManager : MonoBehaviour
     public void DemanderModificationDeRessource(Joueur joueurCible, Ressource ressourceCible, int quantite)
     {
         Debug.Log($"<b><color=#15FF00> !!! CHEATING !!! </color></b>");
-        GM.SM.ModifierScore(joueurCible, ressourceCible, quantite);
+        StartCoroutine(GM.SM.ModifierScore_Coroutine(joueurCible, ressourceCible, quantite));
     }
 
     // PIECES

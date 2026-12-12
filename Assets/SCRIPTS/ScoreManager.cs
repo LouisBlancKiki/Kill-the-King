@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using static Elements;
 
@@ -63,8 +64,6 @@ public class ScoreManager : MonoBehaviour
     private List<GameObject> liste_Segments_Metal_P2 = new List<GameObject>();
     [Space(10)]
     public float dureeAnimationSegment;
-    public float delaiEntreSegments;
-    public float taillePopSegment;
     [Space(10)]
     private Dictionary<List<GameObject>, Coroutine> animationsSegments = new Dictionary<List<GameObject>, Coroutine>();
 
@@ -110,43 +109,33 @@ public class ScoreManager : MonoBehaviour
 
     [Space(10)]
 
-    // NOURRITURE
-    [Header("<b><color=#FFDC99>NOURRITURE</color></b>")]
+    //SPRITES ICONES RESSOURCES
+    [Header("<b><color=#FFDC99>SPRITES ICONES RESSOURCES</color></b>")]
     public Sprite iconeRessource_Nourriture;
-
-    [Space(10)]
-
-    // BOIS
-    [Header("<b><color=#FFDC99>BOIS</color></b>")]
     public Sprite iconeRessource_Bois;
-
-    [Space(10)]
-
-    // PIERRE
-    [Header("<b><color=#FFDC99>PIERRE</color></b>")]
     public Sprite iconeRessource_Pierre;
-
-    [Space(10)]
-
-    // CHARBON
-    [Header("<b><color=#FFDC99>CHARBON</color></b>")]
     public Sprite iconeRessource_Charbon;
-
-    [Space(10)]
-
-    // METAL
-    [Header("<b><color=#FFDC99>METAL</color></b>")]
     public Sprite iconeRessource_Metal;
 
-    void Start()
-    {
-        
-    }
+    [Space(10)]
+
+    //JETONS RESSOURCES
+    [Header("<b><color=#FFDC99>JETONS RESSOURCES</color></b>")]
+    public GameObject jetonRessource_Prefab;
+
+    [Space(10)]
+
+    public Sprite sprite_Jeton_Nourriture;
+    public Sprite sprite_Jeton_Bois;
+    public Sprite sprite_Jeton_Pierre;
+    public Sprite sprite_Jeton_Charbon;
+    public Sprite sprite_Jeton_Metal;
+    public Sprite sprite_Jeton_Piece;
 
     // ============================================================
     // INITIALISATION DES TABLEAUX DE SCORE
     // ============================================================
-    public void InitialiserBarreRessouurce()
+    public void InitialiserBarreRessource()
     {
         AfficherIconeBarreRessource();
         InstancierTousLesStocks();
@@ -180,7 +169,7 @@ public class ScoreManager : MonoBehaviour
         }
     }
 
-    private void AfficherIconeBarreRessource()
+    public void AfficherIconeBarreRessource()
     {
         ConfigurerIconesBarreRessource(barreRessource_Nourriture_P1, GM.couleur_Ressource_Nourriture, iconeRessource_Nourriture);
         ConfigurerIconesBarreRessource(barreRessource_Bois_P1, GM.couleur_Ressource_Bois, iconeRessource_Bois);
@@ -195,13 +184,13 @@ public class ScoreManager : MonoBehaviour
         ConfigurerIconesBarreRessource(barreRessource_Metal_P2, GM.couleur_Ressource_Metal, iconeRessource_Metal);
     }
 
-    private void ConfigurerIconesBarreRessource(GameObject barre, Color couleur, Sprite icone)
+    public void ConfigurerIconesBarreRessource(GameObject barre, Color couleur, Sprite icone)
     {
         barre.transform.Find("porteIcone_BarreRessource").GetComponent<SpriteRenderer>().color = couleur;
         barre.transform.Find("iconeRessource").GetComponent<SpriteRenderer>().sprite = icone;
     }
 
-    private void InstancierTousLesStocks()
+    public void InstancierTousLesStocks()
     {
         InstancierStocksEtSegments(barreRessource_Nourriture_P1, liste_Stocks_Nourriture_P1, liste_Segments_Nourriture_P1, GM.couleur_Ressource_Nourriture);
         InstancierStocksEtSegments(barreRessource_Bois_P1, liste_Stocks_Bois_P1, liste_Segments_Bois_P1, GM.couleur_Ressource_Bois);
@@ -216,7 +205,7 @@ public class ScoreManager : MonoBehaviour
         InstancierStocksEtSegments(barreRessource_Metal_P2, liste_Stocks_Metal_P2, liste_Segments_Metal_P2, GM.couleur_Ressource_Metal);
     }
 
-    private void InstancierStocksEtSegments(GameObject barreRessourceCible, List<GameObject> listeStocks, List<GameObject> listeSegments, Color couleurRessource)
+    public void InstancierStocksEtSegments(GameObject barreRessourceCible, List<GameObject> listeStocks, List<GameObject> listeSegments, Color couleurRessource)
     {
         for (int i = 0; i < nbDeStocksMax; i++)
         {
@@ -254,32 +243,47 @@ public class ScoreManager : MonoBehaviour
     // ============================================================
     // AFFICHER LES SCORES EN DEBUT DE PARTIE
     // ============================================================
-    public void InitialiserDonneesDebutDePartie(Joueur joueurCible)
+    public void InitialiserScoreRessourcesDebutDePartie(Joueur joueurCible)
     {
-        AfficherScoreDebutDePartie(joueurCible, Ressource.Piece, GM.nbPieces_DebutDePartie);
+        if(GM.devTest)
+        {
+            AfficherScoreDebutDePartie(joueurCible, Ressource.Piece, GM.nbPieces_DevTest);
 
-        ModifierScore(joueurCible, Ressource.Nourriture, GM.nbNourritures_DebutDePartie);
-        ModifierScore(joueurCible, Ressource.Bois, GM.nbBois_DebutDePartie);
-        ModifierScore(joueurCible, Ressource.Pierre, GM.nbPierres_DebutDePartie);
-        ModifierScore(joueurCible, Ressource.Charbon, GM.nbCharbons_DebutDePartie);
-        ModifierScore(joueurCible, Ressource.Metal, GM.nbMetals_DebutDePartie);
+            StartCoroutine(ModifierScore_Coroutine(joueurCible, Ressource.Nourriture, GM.nbNourritures_DevTest));
+            StartCoroutine(ModifierScore_Coroutine(joueurCible, Ressource.Bois, GM.nbBois_DevTest));
+            StartCoroutine(ModifierScore_Coroutine(joueurCible, Ressource.Pierre, GM.nbPierres_DevTest));
+            StartCoroutine(ModifierScore_Coroutine(joueurCible, Ressource.Charbon, GM.nbCharbons_DevTest));
+            StartCoroutine(ModifierScore_Coroutine(joueurCible, Ressource.Metal, GM.nbMetals_DevTest));
+        }
+        else
+        {
+            AfficherScoreDebutDePartie(joueurCible, Ressource.Piece, GM.nbPieces_DebutDePartie);
+
+            StartCoroutine(ModifierScore_Coroutine(joueurCible, Ressource.Nourriture, GM.nbNourritures_DebutDePartie));
+            StartCoroutine(ModifierScore_Coroutine(joueurCible, Ressource.Bois, GM.nbBois_DebutDePartie));
+            StartCoroutine(ModifierScore_Coroutine(joueurCible, Ressource.Pierre, GM.nbPierres_DebutDePartie));
+            StartCoroutine(ModifierScore_Coroutine(joueurCible, Ressource.Charbon, GM.nbCharbons_DebutDePartie));
+            StartCoroutine(ModifierScore_Coroutine(joueurCible, Ressource.Metal, GM.nbMetals_DebutDePartie));
+        }
+            
     }
 
     // ============================================================
     // GESTION DES STOCK DES ENTREPOTS
     // ============================================================
+
     public int CapaciteStockageDesEntrepots(Joueur joueurCible)
     {
         int nbEntrepots = ObtenirScore(joueurCible).nbEntrepots;
         return (nbEntrepots + 1) * nbDeSegmentsParStock;
     }
 
-    private void MiseAJourNbStock(Joueur joueurCible)
+    public void MiseAJourNbStock(Joueur joueurCible)
     {
-        ScoreJoueur score = ObtenirScore(joueurCible);
-        if (score == null) return;
+        ScoreJoueur scoreJoueurCible = ObtenirScore(joueurCible);
+        if (scoreJoueurCible == null) return;
 
-        int nbEntrepots = score.nbEntrepots;
+        int nbEntrepots = scoreJoueurCible.nbEntrepots;
         int capaciteStockage = CapaciteStockageDesEntrepots(joueurCible);
 
         List<GameObject>[] listesStocks;
@@ -303,25 +307,27 @@ public class ScoreManager : MonoBehaviour
             switch (ressources[i])
             {
                 case Ressource.Nourriture:
-                    AjusterScoreAuCapaciteDeStockage(ref score.scoreNourriture, capaciteStockage, segments);
+                    AjusterScoreAuCapaciteDeStockage(ref scoreJoueurCible.scoreNourriture, capaciteStockage, segments);
                     break;
                 case Ressource.Bois:
-                    AjusterScoreAuCapaciteDeStockage(ref score.scoreBois, capaciteStockage, segments);
+                    AjusterScoreAuCapaciteDeStockage(ref scoreJoueurCible.scoreBois, capaciteStockage, segments);
                     break;
                 case Ressource.Pierre:
-                    AjusterScoreAuCapaciteDeStockage(ref score.scorePierre, capaciteStockage, segments);
+                    AjusterScoreAuCapaciteDeStockage(ref scoreJoueurCible.scorePierre, capaciteStockage, segments);
                     break;
                 case Ressource.Charbon:
-                    AjusterScoreAuCapaciteDeStockage(ref score.scoreCharbon, capaciteStockage, segments);
+                    AjusterScoreAuCapaciteDeStockage(ref scoreJoueurCible.scoreCharbon, capaciteStockage, segments);
                     break;
                 case Ressource.Metal:
-                    AjusterScoreAuCapaciteDeStockage(ref score.scoreMetal, capaciteStockage, segments);
+                    AjusterScoreAuCapaciteDeStockage(ref scoreJoueurCible.scoreMetal, capaciteStockage, segments);
                     break;
             }
         }
+
+        Debug.Log($"<b><color=#FF5500> /// Mise a jour du nombre de stock de {joueurCible}</color></b>");
     }
 
-    private void AjusterScoreAuCapaciteDeStockage(ref int scoreRessource, int capaciteStockage, List<GameObject> listeSegments)
+    public void AjusterScoreAuCapaciteDeStockage(ref int scoreRessource, int capaciteStockage, List<GameObject> listeSegments)
     {
         int ancienScore = scoreRessource;
         int nouveauScore = Mathf.Clamp(ancienScore, 0, capaciteStockage);
@@ -333,7 +339,7 @@ public class ScoreManager : MonoBehaviour
         StartCoroutine(AnimerSegments(ancienScore, nouveauScore, listeSegments));
     }
 
-    private void AfficherStocks(List<GameObject> listeStocks, int nbEntrepots)
+    public void AfficherStocks(List<GameObject> listeStocks, int nbEntrepots)
     {
         int nbStocks = Mathf.Clamp(nbEntrepots + 1, 1, listeStocks.Count);
 
@@ -347,47 +353,69 @@ public class ScoreManager : MonoBehaviour
     // MODIFICATION DU NOMBRE DE BATIMENT
     // ============================================================
 
-    public void ModifierNombreDeBatiment(Joueur joueurCible, TypeTuile batimenCible, int quantite)
+    public void ModifierNombreDeBatiment(Joueur joueurCible, TypeTuile batimenCible, int quantiteDeBatiment)
     {
         ScoreJoueur score = ObtenirScore(joueurCible);
 
         if (score == null) return;
 
-        int compteurBatimentCible = 0;
+        int nbBatimentCible = 0;
 
         switch (batimenCible)
         {
+            case TypeTuile.Chateau:
+                score.nbChateaux += quantiteDeBatiment;
+                nbBatimentCible = score.nbChateaux;
+                break;
+
+            case TypeTuile.AileDeChateau:
+                score.nbAilesDeChateaux += quantiteDeBatiment;
+                nbBatimentCible = score.nbAilesDeChateaux;
+                break;
+
             case TypeTuile.Entrepot:
-                compteurBatimentCible = score.nbEntrepots; 
-                MiseAJourNbStock(joueurCible);
+                score.nbEntrepots += quantiteDeBatiment;
+                nbBatimentCible = score.nbEntrepots; 
                 break;
 
             case TypeTuile.Marche:
-                compteurBatimentCible = score.nbMarches;
+                score.nbMarches += quantiteDeBatiment;
+                nbBatimentCible = score.nbMarches;
                 break;
 
             case TypeTuile.Taverne:
-                compteurBatimentCible = score.nbTavernes;
+                score.nbTavernes += quantiteDeBatiment;
+                nbBatimentCible = score.nbTavernes;
                 break;
 
             case TypeTuile.Maison:
-                compteurBatimentCible = score.nbMaisons;
+                score.nbMaisons += quantiteDeBatiment;
+                nbBatimentCible = score.nbMaisons;
                 break;
 
             case TypeTuile.Forge:
-                compteurBatimentCible = score.nbForge;
+                score.nbForges += quantiteDeBatiment;
+                nbBatimentCible = score.nbForges;
                 break;
 
             case TypeTuile.Chapelle:
-                compteurBatimentCible = score.nbChapelle;
+                score.nbChapelles += quantiteDeBatiment;
+                nbBatimentCible = score.nbChapelles;
                 break;
 
-            case TypeTuile.Tribunal:
-                compteurBatimentCible = score.nbTribunal;
+            case TypeTuile.Sanctuaire:
+                score.nbSanctuaires += quantiteDeBatiment;
+                nbBatimentCible = score.nbSanctuaires;
                 break;
 
-            case TypeTuile.Monument:
-                compteurBatimentCible = score.nbMonuments;
+            case TypeTuile.Flambeau:
+                score.nbFlambeaux += quantiteDeBatiment;
+                nbBatimentCible = score.nbFlambeaux;
+                break;
+
+            case TypeTuile.Canon:
+                score.nbCanons += quantiteDeBatiment;
+                nbBatimentCible = score.nbCanons;
                 break;
 
             default:
@@ -395,28 +423,76 @@ public class ScoreManager : MonoBehaviour
                 break;
         }
 
-        compteurBatimentCible += quantite;
-
-        if (quantite > 0)
+        //nbBatimentCible += quantite;
+        if(batimenCible == TypeTuile.Entrepot)
         {
-            Debug.Log($"<b><color=#FF5500> --> {joueurCible} construit {quantite} {batimenCible} ... ( nombre total de {batimenCible} = {compteurBatimentCible} )</color></b>");
+            MiseAJourNbStock(joueurCible);
+        }
+        
+
+        if (quantiteDeBatiment > 0)
+        {
+            Debug.Log($"<b><color=#FF5500> --> {joueurCible} ajoute {quantiteDeBatiment} {batimenCible} à son score ( nombre total de tuile de {batimenCible} = {nbBatimentCible} )</color></b>");
         }
         else
         {
-            Debug.Log($"<b><color=#FF5500> --> {joueurCible} detruit {quantite} {batimenCible} ... ( nombre total de {batimenCible} = {compteurBatimentCible} )</color></b>");
+            Debug.Log($"<b><color=#FF5500> --> {joueurCible} enlève {quantiteDeBatiment} {batimenCible} à son score ( nombre total de tuile de {batimenCible} = {nbBatimentCible} )</color></b>");
         }
     }
+
+    // ============================================================
+    // PAYER LE COUT EN RESSOURCE DE LA CARTE 
+    // ============================================================
+
+    public IEnumerator PayerCoutRessourceCarte_Coroutine(Carte carteCible)
+    {
+        Debug.Log($"<b><color=#FF5500> --> Paiement des ressources de la carte {carteCible.carteData.nom} </color></b>");
+
+        if (carteCible.carteData.coutEnNourriture < 0)
+        {
+            yield return StartCoroutine(ModifierScore_Coroutine(GM.joueurActif,Ressource.Nourriture, carteCible.carteData.coutEnNourriture, carteCible.gameObject));
+        }
+
+        if (carteCible.carteData.coutEnBois < 0)
+        {
+            yield return StartCoroutine(ModifierScore_Coroutine(GM.joueurActif, Ressource.Bois, carteCible.carteData.coutEnBois, carteCible.gameObject));
+        }
+
+        if (carteCible.carteData.coutEnPierre < 0)
+        {
+            yield return StartCoroutine(ModifierScore_Coroutine(GM.joueurActif, Ressource.Pierre, carteCible.carteData.coutEnPierre, carteCible.gameObject));
+        }
+
+        if (carteCible.carteData.coutEnCharbon < 0)
+        {
+            yield return StartCoroutine(ModifierScore_Coroutine(GM.joueurActif, Ressource.Charbon, carteCible.carteData.coutEnCharbon, carteCible.gameObject));
+        }
+
+        if (carteCible.carteData.coutEnMetal < 0)
+        {
+            yield return StartCoroutine(ModifierScore_Coroutine(GM.joueurActif, Ressource.Metal, carteCible.carteData.coutEnMetal, carteCible.gameObject));
+        }
+    }
+
+    // ============================================================
+    // RECEVOIR LES RESSOURCEs DE LA CARTE 
+    // ============================================================
+
+    public IEnumerator RecevoirCoutRessourceCarte_Coroutine(Carte carteCible)
+    {
+        Debug.Log($"<b><color=#FF5500> --> Gain des ressources de la carte {carteCible.carteData.nom} ( {carteCible.nombreDeRessourcesTransportees} {carteCible.ressourceTransportees} ) </color></b>");
+        yield return StartCoroutine(ModifierScore_Coroutine(GM.joueurActif, carteCible.ressourceTransportees, carteCible.nombreDeRessourcesTransportees, carteCible.gameObject));
+    }
+
     // ============================================================
     // MODIFICATION DU SCORE
     // ============================================================
 
-    public void ModifierScore(Joueur joueurCible, Ressource ressourceCible, int quantite)
+    public IEnumerator ModifierScore_Coroutine(Joueur joueurCible, Ressource ressourceCible, int quantite, GameObject objetEmetteur = null)
     {
         ScoreJoueur score = ObtenirScore(joueurCible);
 
-        if (score == null) return;
-
-        Debug.Log($"<b><color=#FF5500> --> {joueurCible} modifie son score de {quantite} {ressourceCible}</color></b>");
+        if (score == null) yield break;
 
         int ancienScore;
         int nouveauScore;
@@ -426,8 +502,9 @@ public class ScoreManager : MonoBehaviour
             ancienScore = score.scorePiece;
             score.scorePiece = Mathf.Clamp(score.scorePiece + quantite, 0, GM.limiteDePiece);
             nouveauScore = score.scorePiece;
+            yield return StartCoroutine(DemanderEmissionDeJetonRessource(quantite, ressourceCible, objetEmetteur));
             MiseAJourNombreDePieces(joueurCible, ancienScore, nouveauScore);
-            return;
+            yield break;
         }
 
         int capaciteStockage = CapaciteStockageDesEntrepots(joueurCible);
@@ -465,20 +542,144 @@ public class ScoreManager : MonoBehaviour
                 break;
 
             default:
-                return;
+                ancienScore = 0;
+                nouveauScore = 0;
+                break;
         }
 
-        List<GameObject> listeSegments = ObtenirListeSegments(joueurCible, ressourceCible);
-        StartCoroutine(AnimerSegments(ancienScore, nouveauScore, listeSegments));
+        Debug.Log($"<b><color=#FF5500> --> {joueurCible} modifie son score de {quantite} {ressourceCible} ( nouveau score  : {nouveauScore} )</color></b>");
 
-        GM.MM.DefinirAccessibiliteDesCarte();
+        List<GameObject> listeSegments = ObtenirListeSegments(joueurCible, ressourceCible);
+
+        StartCoroutine(DemanderEmissionDeJetonRessource(quantite, ressourceCible, objetEmetteur));
+
+        yield return StartCoroutine(AnimerSegments(ancienScore, nouveauScore, listeSegments));
+
+        GM.MM.DefinirAccessibiliteDeToutesLesCartesDeLaMain();
+    }
+
+    // ============================================================
+    // GESTION DES JETONS RESSOURCES
+    // ============================================================
+    public IEnumerator DemanderEmissionDeJetonRessource(int quantite, Ressource ressourceCible, GameObject objetEmetteur)
+    {
+        if (objetEmetteur != null)
+        {
+            Vector3 positionEmetteur = objetEmetteur.transform.position;
+
+            for (int i = 0; i < Mathf.Abs(quantite); i++)
+            {
+                StartCoroutine(InstancierJetonRessource_Coroutine(ressourceCible, objetEmetteur, i, positionEmetteur));
+
+                yield return new WaitForSeconds(GM.tempsEntreChaqueJetonRessource);
+            }
+        }
+    }
+    public IEnumerator InstancierJetonRessource_Coroutine(Ressource ressourceCible, GameObject objetEmetteur, int numJeton, Vector3 positionEmetteur)
+    {
+        if (ressourceCible == Ressource.Aucune)
+        {
+            yield break;
+        }
+
+        Sprite spriteJeton = null;
+        GameObject jeton;
+
+        switch (ressourceCible)
+        {
+            case Ressource.Piece:
+                spriteJeton = sprite_Jeton_Piece;
+                break;
+            case Ressource.Nourriture:
+                spriteJeton = sprite_Jeton_Nourriture;
+                break;
+            case Ressource.Bois:
+                spriteJeton = sprite_Jeton_Bois;
+                break;
+            case Ressource.Pierre:
+                spriteJeton = sprite_Jeton_Pierre;
+                break;
+            case Ressource.Charbon:
+                spriteJeton = sprite_Jeton_Charbon;
+                break;
+            case Ressource.Metal:
+                spriteJeton = sprite_Jeton_Metal;
+                break;
+            default:
+                spriteJeton = null;
+                break;
+        }
+
+        jeton = jetonRessource_Prefab;
+        jeton = Instantiate(jetonRessource_Prefab);
+        jeton.GetComponent<SpriteRenderer>().sprite = spriteJeton;
+        jeton.transform.position = objetEmetteur.transform.position + (Vector3.up * (objetEmetteur.GetComponent<SpriteRenderer>().sprite.bounds.size.y / 2f));
+
+        yield return StartCoroutine(LancerJeton_Coroutine(jeton, numJeton, objetEmetteur, positionEmetteur));
+
+        Destroy(jeton);
+    }
+
+    public IEnumerator LancerJeton_Coroutine(GameObject jetonCible, int numJeton, GameObject objetEmetteur, Vector3 positionEmetteur)
+    {
+        Transform transformJeton = jetonCible.transform;
+        SpriteRenderer sr_Jeton = jetonCible.GetComponent<SpriteRenderer>();
+        SpriteRenderer sr_ObjetEmetteur = objetEmetteur.GetComponent<SpriteRenderer>();
+
+        Vector3 positionDepart = positionEmetteur;
+        Vector3 tailleDepart = transformJeton.localScale;
+        Color couleur = sr_Jeton.color;
+
+        sr_Jeton.color = new Color(couleur.r, couleur.g, couleur.b, 1f);
+        sr_Jeton.sortingOrder = numJeton;
+
+        // PARAMETRES
+        float facteurGrossissement = 1.5f;
+        float hauteur = sr_ObjetEmetteur.bounds.size.y + Random.Range(0.3f, 1.5f);
+        float dureeTotale = 0.25f * hauteur;
+
+        float deportHorizontal = Random.Range(0.2f, 0.9f);
+
+        if (Random.value < 0.5f)
+            deportHorizontal *= -1f;
+
+        Vector3 tailleMaximum = tailleDepart * facteurGrossissement;
+
+        // TRAJECTOIRE COMPLETE
+        float progression = 0f;
+
+        while (progression < 1f)
+        {
+            progression += Time.deltaTime / dureeTotale;
+            float t = Mathf.Clamp01(progression);
+
+            // TRAJECTOIRE EN CLOCHE
+            float progressionHorizontal = t;
+            float progressionVertical = 4f * t * (1f - t);
+
+            transformJeton.position = positionDepart + new Vector3(deportHorizontal * progressionHorizontal, hauteur * progressionVertical, 0f);
+
+            // GROSSISSEMENT
+            transformJeton.localScale = Vector3.Lerp(tailleDepart, tailleMaximum, progressionVertical);
+
+            // FONDU UNIQUEMENT SUR LES 40 DERNIERS % DE LA DESCENTE
+            float progressionAlpha = Mathf.InverseLerp(0.6f, 1f, t);
+            sr_Jeton.color = new Color(couleur.r, couleur.g, couleur.b, 1f - progressionAlpha);
+
+            yield return null;
+        }
+
+        // REMISE EN POSITION FINALE
+        transformJeton.position = positionDepart;
+        transformJeton.localScale = tailleDepart;
+        sr_Jeton.color = new Color(couleur.r, couleur.g, couleur.b, 0f);
     }
 
     // ============================================================
     // GESTION DES SEGMENTS
     // ============================================================
 
-    private List<GameObject> ObtenirListeSegments(Joueur joueurCible, Ressource ressourceCible)
+    public List<GameObject> ObtenirListeSegments(Joueur joueurCible, Ressource ressourceCible)
     {
         switch (joueurCible)
         {
@@ -508,7 +709,7 @@ public class ScoreManager : MonoBehaviour
         return null;
     }
 
-    private IEnumerator AnimerSegments(int ancienScore, int nouveauScore, List<GameObject> listeSegments)
+    public IEnumerator AnimerSegments(int ancienScore, int nouveauScore, List<GameObject> listeSegments)
     {
         if (nouveauScore > ancienScore)
         {
@@ -516,14 +717,11 @@ public class ScoreManager : MonoBehaviour
             {
                 GameObject segment = listeSegments[i];
                 SpriteRenderer sprite = segment.GetComponent<SpriteRenderer>();
-                Vector3 tailleFinale = tailleSegment;
 
                 segment.SetActive(true);
                 sprite.color = new Color(sprite.color.r, sprite.color.g, sprite.color.b, 0f);
-                segment.transform.localScale = tailleFinale * 0.5f;
 
-                yield return StartCoroutine(PopLeSegment(segment, sprite, tailleFinale, true));
-                yield return new WaitForSeconds(delaiEntreSegments);
+                StartCoroutine(PopLeSegment(segment, sprite, true));
             }
         }
         else if (nouveauScore < ancienScore)
@@ -532,23 +730,26 @@ public class ScoreManager : MonoBehaviour
             {
                 GameObject segment = listeSegments[i];
                 SpriteRenderer sprite = segment.GetComponent<SpriteRenderer>();
-                Vector3 tailleInitiale = tailleSegment;
 
-                yield return StartCoroutine(PopLeSegment(segment, sprite, tailleInitiale, false));
-                segment.SetActive(false);
-                yield return new WaitForSeconds(delaiEntreSegments);
+                StartCoroutine(PopLeSegment(segment, sprite, false));
             }
         }
+        yield return null;
     }
 
-    private IEnumerator PopLeSegment(GameObject segment, SpriteRenderer sprite, Vector3 tailleCible, bool apparition)
+    public IEnumerator PopLeSegment(GameObject segment, SpriteRenderer sprite, bool apparition)
     {
-        float progression = 0f;
         Color couleur = sprite.color;
         float alphaDepart = apparition ? 0f : 1f;
         float alphaFin = apparition ? 1f : 0f;
-        Vector3 tailleDepart = apparition ? tailleCible * taillePopSegment : tailleCible;
-        Vector3 tailleFin = apparition ? tailleCible : tailleCible * taillePopSegment;
+
+        Vector3 tailleDepart = apparition ? Vector3.zero : tailleSegment;
+        Vector3 tailleFin = apparition ? tailleSegment : Vector3.zero;
+
+        sprite.color = new Color(couleur.r, couleur.g, couleur.b, alphaDepart);
+        segment.transform.localScale = tailleDepart;
+
+        float progression = 0f;
 
         while (progression < 1f)
         {
@@ -556,20 +757,25 @@ public class ScoreManager : MonoBehaviour
             float t = Mathf.Clamp01(progression);
 
             sprite.color = new Color(couleur.r, couleur.g, couleur.b, Mathf.Lerp(alphaDepart, alphaFin, t));
-            segment.transform.localScale = Vector3.Lerp(tailleDepart, tailleFin, t);
+            segment.transform.localScale = Vector3.Lerp(tailleDepart * 3.5f, tailleFin * 3.5f, t);
 
             yield return null;
         }
 
         sprite.color = new Color(couleur.r, couleur.g, couleur.b, alphaFin);
         segment.transform.localScale = tailleFin;
+
+        if( !apparition)
+        {
+            segment.SetActive(false);
+        }
     }
 
     // ============================================================
     // GESTION DES PIECES
     // ============================================================
 
-    private void MiseAJourNombreDePieces(Joueur joueurCible, int ancienScore, int nouveauScore)
+    public void MiseAJourNombreDePieces(Joueur joueurCible, int ancienScore, int nouveauScore)
     {
         TMP_Text txtCible;
         if ( joueurCible  == Joueur.P1)
@@ -587,7 +793,7 @@ public class ScoreManager : MonoBehaviour
         StartCoroutine(AnimerScorePieces(txtCible, ancienScore, nouveauScore));
     }
 
-    private IEnumerator AnimerScorePieces (TMP_Text txtCible,int ancienScore, int nouveauScore)
+    public IEnumerator AnimerScorePieces (TMP_Text txtCible,int ancienScore, int nouveauScore)
     {
         int scoreActuel = ancienScore;
         txtCible.text = scoreActuel.ToString();
@@ -607,6 +813,5 @@ public class ScoreManager : MonoBehaviour
 
             yield return new WaitForSeconds(tempsEntreChaquePiece);
         }
-
     }
 }

@@ -13,7 +13,7 @@ public class RegistreManager : MonoBehaviour
     public List<Case> registreCases_P1 = new List<Case>();
     public List<Case> registreCases_P2 = new List<Case>();
 
-    public void AjouterCase(Joueur joueur, Case caseCible)
+    public void AjouterCaseAuRegistre(Joueur joueur, Case caseCible)
     {
         if (caseCible == null)
             return;
@@ -23,11 +23,11 @@ public class RegistreManager : MonoBehaviour
         if (registre != null && !registre.Contains(caseCible))
         {
             registre.Add(caseCible);
-            caseCible.proprietaire_Case = joueur;
+            caseCible.case_Proprietaire = joueur;
         }
     }
 
-    public void SuprimerCase(Joueur joueur, Case caseCible)
+    public void SuprimerCaseAuRegistre(Joueur joueur, Case caseCible)
     {
         if (caseCible == null)
             return;
@@ -38,13 +38,13 @@ public class RegistreManager : MonoBehaviour
             registre.Remove(caseCible);
     }
 
-    public void TransfererCase(Case caseCible, Joueur nouveauProprietaire)
+    public void TransfererCaseDeRegistre(Case caseCible, Joueur nouveauProprietaire)
     {
         if (caseCible == null)
             return;
 
-        SuprimerCase(caseCible.proprietaire_Case, caseCible);
-        AjouterCase(nouveauProprietaire, caseCible);
+        SuprimerCaseAuRegistre(caseCible.case_Proprietaire, caseCible);
+        AjouterCaseAuRegistre(nouveauProprietaire, caseCible);
     }
 
     public List<Case> ObtenirRegistreCases(Joueur joueur)
@@ -61,6 +61,23 @@ public class RegistreManager : MonoBehaviour
                 return null;
         }
     }
+    public int CompterCasesDansLeRegistre(Joueur joueur, TypeTuile typeTuile)
+    {
+        int nombre = 0;
+        List<Case> registre = ObtenirRegistreCases(joueur);
+
+        if (registre == null)
+            return nombre;
+
+        foreach (Case caseCible in registre)
+        {
+            if (caseCible != null && caseCible.case_TypeTuile == typeTuile)
+                nombre++;
+        }
+
+        return nombre;
+    }
+
     public void AjouterCarteAuRegistre(Joueur joueur, Carte carte)
     {
         if (carte == null || joueur == Joueur.Game)
@@ -92,7 +109,7 @@ public class RegistreManager : MonoBehaviour
         }
     }
 
-    public void TransfererCarte(Carte carte, Joueur nouveauProprietaire)
+    public void TransfererCarteDeRegistre(Carte carte, Joueur nouveauProprietaire)
     {
         if (carte == null || nouveauProprietaire == Joueur.Game)
             return;
@@ -101,7 +118,7 @@ public class RegistreManager : MonoBehaviour
         AjouterCarteAuRegistre(nouveauProprietaire, carte);
     }
 
-    public int CompterCartes(Joueur joueur, NomCarte nomCarte)
+    public int CompterCartesDansLeRegistre(Joueur joueur, NomCarte nomCarte)
     {
         int nombre = 0;
         List<Carte> registre = ObtenirRegistreCartes(joueur);

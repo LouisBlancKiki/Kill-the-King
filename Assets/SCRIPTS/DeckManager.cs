@@ -14,10 +14,17 @@ public class DeckManager : MonoBehaviour
     
     [Space(10)]
 
-    [Header("<b><color=#FFDC99>CARTES</color></b>")]
+    [Header("<b><color=#FFDC99>DATABASE</color></b>")]
     public Cartes_DataBase cartes_DataBase;
+
+    [Space(10)]
+
+    [Header("<b><color=#FFDC99>SPRITES</color></b>")]
     public Sprite carte_Verso;
-    
+    public Sprite sceau_Promouvoir;
+    public Sprite sceau_Bannir;
+    public Sprite sceau_Condamner;
+
 
     [Space(10)]
 
@@ -42,6 +49,7 @@ public class DeckManager : MonoBehaviour
 
     private int nombreCartesTerminees;
 
+    [Space(10)]
 
     // P1
     [Header("<b><color=#FFDC99>P1</color></b>")]
@@ -117,21 +125,40 @@ public class DeckManager : MonoBehaviour
     public void CreerDeckDeDepart( Joueur joueurCible)
     {
         Debug.Log($"<b><color=#80D8FF> --> Création  du deck de départ de {joueurCible}</color></b>");
-
-        AjouterCartesAuDeck(joueurCible, NomCarte.Paysan, GM.nbCarte_AuDepart_Paysan);
-        AjouterCartesAuDeck(joueurCible, NomCarte.Bucheron, GM.nbCarte_AuDepart_Bucheron);
-        AjouterCartesAuDeck(joueurCible, NomCarte.Mineur, GM.nbCarte_AuDepart_Mineur);
-        AjouterCartesAuDeck(joueurCible, NomCarte.Marchand, GM.nbCarte_AuDepart_Marchand);
-        AjouterCartesAuDeck(joueurCible, NomCarte.Tavernier, GM.nbCarte_AuDepart_Tavernier);
-        AjouterCartesAuDeck(joueurCible, NomCarte.Charpentier, GM.nbCarte_AuDepart_Charpentier);
-        AjouterCartesAuDeck(joueurCible, NomCarte.Batisseur, GM.nbCarte_AuDepart_Batisseur);
-        AjouterCartesAuDeck(joueurCible, NomCarte.Architecte, GM.nbCarte_AuDepart_Architecte);
-        AjouterCartesAuDeck(joueurCible, NomCarte.Forgeron, GM.nbCarte_AuDepart_Forgeron);
-        AjouterCartesAuDeck(joueurCible, NomCarte.Aumonier, GM.nbCarte_AuDepart_Aumonier);
-        AjouterCartesAuDeck(joueurCible, NomCarte.Magistrat, GM.nbCarte_AuDepart_Magistrat);
-        AjouterCartesAuDeck(joueurCible, NomCarte.Mendiant, GM.nbCarte_AuDepart_Mendiant);
-        AjouterCartesAuDeck(joueurCible, NomCarte.Artilleur, GM.nbCarte_AuDepart_Artilleur);
-        AjouterCartesAuDeck(joueurCible, NomCarte.Assassin, GM.nbCarte_AuDepart_Assassin);
+        
+        if (GM.devTest)
+        {
+            AjouterCartesAuDeck(joueurCible, NomCarte.Paysan, GM.nbCarte_Paysan_DevTest);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Bucheron, GM.nbCarte_Bucheron_DevTest);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Mineur, GM.nbCarte_Mineur_DevTest);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Marchand, GM.nbCarte_Marchand_DevTest);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Tavernier, GM.nbCarte_Tavernier_DevTest);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Charpentier, GM.nbCarte_Charpentier_DevTest);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Batisseur, GM.nbCarte_Batisseur_DevTest);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Architecte, GM.nbCarte_Architecte_DevTest);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Forgeron, GM.nbCarte_Forgeron_DevTest);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Aumonier, GM.nbCarte_Aumonier_DevTest);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Inquisiteur, GM.nbCarte_Inquisiteur_DevTest);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Mendiant, GM.nbCarte_Mendiant_DevTest);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Artilleur, GM.nbCarte_Artilleur_DevTest);
+        }
+        else
+        {
+            AjouterCartesAuDeck(joueurCible, NomCarte.Paysan, GM.nbCarte_Paysan_AuDebutDePartie);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Bucheron, GM.nbCarte_Bucheron_AuDebutDePartie);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Mineur, GM.nbCarte_Mineur_AuDebutDePartie);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Marchand, GM.nbCarte_Marchand_AuDebutDePartie);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Tavernier, GM.nbCarte_Tavernier_AuDebutDePartie);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Charpentier, GM.nbCarte_Charpentier_AuDebutDePartie);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Batisseur, GM.nbCarte_Batisseur_AuDebutDePartie);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Architecte, GM.nbCarte_Architecte_AuDebutDePartie);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Forgeron, GM.nbCarte_Forgeron_AuDebutDePartie);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Aumonier, GM.nbCarte_Aumonier_AuDebutDePartie);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Inquisiteur, GM.nbCarte_Inquisiteur_AuDebutDePartie);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Mendiant, GM.nbCarte_Mendiant_AuDebutDePartie);
+            AjouterCartesAuDeck(joueurCible, NomCarte.Artilleur, GM.nbCarte_Artilleur_AuDebutDePartie);
+        }
+            
     }
 
     public void AjouterCartesAuDeck(Joueur joueurCible, NomCarte nomCarte, int nbExemplaire)
@@ -186,6 +213,8 @@ public class DeckManager : MonoBehaviour
         carte.InitialiserCarte();
         carte.MiseAJourVisuelCarte(false, "Deck", 0);
         carteGO.GetComponent<BoxCollider2D>().enabled = false;
+        carte.MasquerCarteLumSelect();
+        carte.MasquerSceauJugement();
     }
 
     public void AjouterCarteALaDefausse(Joueur joueurCible, Carte carteCible)
@@ -207,7 +236,7 @@ public class DeckManager : MonoBehaviour
             zone_DefausseCible = zone_Defausse_P2;
         }
 
-        carteCible.MiseAJourVisuelCarte(true, "PremierPlan", 1000);
+        carteCible.MiseAJourVisuelCarte(true, "PremierPlan", 100);
         
         StartCoroutine(DeplacerCarteVersDefausse_Coroutine(joueurCible, carteCible, defausseCible, zone_DefausseCible, liste_DefausseCible));
 
@@ -272,7 +301,7 @@ public class DeckManager : MonoBehaviour
             zone_Deck_Cible = zone_Deck_P2;
         }
 
-        Debug.Log($"<b><color=#80D8FF> --> Mélange du deck de {joueurCible}, total : {liste_Deck_Cible.Count} cartes </color></b>");
+        Debug.Log($"<b><color=#80D8FF> /// Mélange du deck de {joueurCible}, total : {liste_Deck_Cible.Count} cartes </color></b>");
 
         for (int i = 0; i < liste_Deck_Cible.Count; i++)
         {

@@ -47,6 +47,9 @@ TagManager:
   - name: Plateau
     uniqueID: 1897949661
     locked: 0
+  - name: Panneau_Tir_Canon
+    uniqueID: 1077430225
+    locked: 0
   - name: Interface
     uniqueID: 1227463555
     locked: 0
@@ -55,6 +58,15 @@ TagManager:
     locked: 0
   - name: Panneau_Action
     uniqueID: 1584979547
+    locked: 0
+  - name: Panneau_Canon
+    uniqueID: 3753848611
+    locked: 0
+  - name: Panneau_Jugement
+    uniqueID: 1452901993
+    locked: 0
+  - name: Bouton_FinDeTour
+    uniqueID: 427650071
     locked: 0
   - name: Deck
     uniqueID: 1247989851
@@ -65,11 +77,17 @@ TagManager:
   - name: Main
     uniqueID: 2675726601
     locked: 0
+  - name: Panneau_Tour
+    uniqueID: 2926908459
+    locked: 0
   - name: PremierPlan
     uniqueID: 103109471
     locked: 0
-  - name: Panneau_Tour
-    uniqueID: 2926908459
+  - name: Jetons
+    uniqueID: 3056270509
+    locked: 0
+  - name: FX
+    uniqueID: 4070140703
     locked: 0
   - name: Mode Dev
     uniqueID: 1172080135
@@ -79,4 +97,7 @@ TagManager:
     locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Panneau_Fin
+    uniqueID: 2677314961
     locked: 0

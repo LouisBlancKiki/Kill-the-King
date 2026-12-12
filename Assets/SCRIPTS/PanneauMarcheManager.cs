@@ -62,12 +62,6 @@ public class PanneauMarcheManager : MonoBehaviour
 
     [Space(10)]
 
-    // BOUTON
-    [Header("<b><color=#FFDC99>BOUTON</color></b>")]
-    public GameObject bouton_Negocier;
-
-    [Space(10)]
-
     // PRIX
     [Header("<b><color=#FFDC99>PRIX</color></b>")]
     public int prixTotalNegocie;
@@ -117,20 +111,22 @@ public class PanneauMarcheManager : MonoBehaviour
         }
 
         panneauMarche.SetActive(true);
-
+        
         StartCoroutine(Animer_Ouverture_PanneauMarche_Coroutine());
+
+        DemanderAffichagePanneauValidation();
     }
 
     public IEnumerator Animer_Ouverture_PanneauMarche_Coroutine()
     {
         foreach (GameObject bouton in liste_BoutonRessource)
         {
-            StartCoroutine(AnimerBouton_Coroutine(bouton, dureeDescente, dureeRemontee, decalageHauteur, amplitudeRebond));
+            StartCoroutine(AnimerBoutonMarcheRessource_Coroutine(bouton, dureeDescente, dureeRemontee, decalageHauteur, amplitudeRebond));
             yield return new WaitForSeconds(tempsIntervale);
         }
     }
 
-    private IEnumerator AnimerBouton_Coroutine(GameObject bouton, float dureeDescente, float dureeRemontee, float decalageHauteur, float amplitudeRebond)
+    private IEnumerator AnimerBoutonMarcheRessource_Coroutine(GameObject bouton, float dureeDescente, float dureeRemontee, float decalageHauteur, float amplitudeRebond)
     {
         Vector3 positionOriginale = bouton.transform.localPosition + Vector3.down * decalageHauteur;
         Vector3 positionDepart = bouton.transform.localPosition;
@@ -277,36 +273,10 @@ public class PanneauMarcheManager : MonoBehaviour
         }
 
         prixTotalNegocie = nb_ressourceSelectionee * valeurResourceCible;
-        txt_prixTotalNegocie.text = prixTotalNegocie.ToString();
-        
-        
 
-        bool accesBoutonNegocier;
-        
-        if (prixTotalNegocie <= GM.SM.ObtenirScore(GM.joueurActif).scorePiece /*&& !GM.PCM.panneau_Commande.activeSelf*/)
-        {
-            accesBoutonNegocier = true;
-        }
-        else
-        {
-            accesBoutonNegocier = false;
-        }
-        
-        DefinirAccesBoutonNegocier(accesBoutonNegocier);
-    }
+        GM.PVM.MiseAJourPrixAPayer(prixTotalNegocie);
 
-    public void DefinirAccesBoutonNegocier(bool acces)
-    {
-        if (acces)
-        {
-            bouton_Negocier.GetComponent<BoxCollider2D>().enabled = true;
-            bouton_Negocier.GetComponent<SpriteRenderer>().color = GM.BM.couleur_Bout_Accessible;
-        }
-        else
-        {
-            bouton_Negocier.GetComponent<BoxCollider2D>().enabled = false;
-            bouton_Negocier.GetComponent<SpriteRenderer>().color = GM.BM.couleur_Bout_Inaccessible;
-        }
+        DemanderAffichagePanneauValidation();
     }
 
     // ============================================================

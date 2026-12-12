@@ -13,7 +13,7 @@ public class Bouton : MonoBehaviour
     {
         if (Input.GetMouseButtonDown(0))
         {
-            Debug.Log("<b><color=#FF80FF>[ CLIC GAUCHE ] : " + gameObject.name + "</color></b>");
+            Debug.Log("<b><color=#FF80FF> [ CLIC GAUCHE ] : " + gameObject.name + "</color></b>");
             
             transform.localScale = taille_boutonPresse;
         }
@@ -24,7 +24,7 @@ public class Bouton : MonoBehaviour
         }
         if (Input.GetMouseButtonDown(1))
         {
-            Debug.Log("<b><color=#FF80FF>[ CLIC DROIT ] : " + gameObject.name + "</color></b>");
+            Debug.Log("<b><color=#FF80FF> [ CLIC DROIT ] : " + gameObject.name + "</color></b>");
 
             transform.localScale = taille_boutonPresse;
         }

@@ -19,6 +19,9 @@ public class GameManager : MonoBehaviour
     public BoutonManager BM;
     public ScoreManager SM;
     public RegistreManager RM;
+    public AnimationCarteManager ACM;
+    public BoutonFinDeTourManager BFTM;
+    public TimerManager TM;
 
     [Space(10)]
 
@@ -30,6 +33,10 @@ public class GameManager : MonoBehaviour
     public PanneauRecrutManager PRM;
     public PanneauValidationManager PVM;
     public PanneauCollecterManager PCM;
+    public PanneauTirCanonManager PTCM;
+    public PanneauJugementManager PJM;
+    public PanneauFinManager PFM;
+    
 
     [Space(10)]
 
@@ -57,21 +64,16 @@ public class GameManager : MonoBehaviour
             MiseAJourJoueurActif();
         }
     }
-    public int prochainJoueur;
-    public Sprite carteVerso;
     public bool interaction_Verrouillee;
 
     [Space(10)]
 
-    [Header("<b><color=#FFDC99>TEMPS</color></b>")]
-    public float tempsEntreChaquePioche;
-    public float tempsEntreChaqueDefausse;
-    public float tempsDeplacementDesCartes;
-    public float tempsAvantFinAction;
-    public float tempsDePauseAprésRecyclageDefausse;
-    public float tempsPauseApresAchat;
-    public float tempsFlottementCarteCollectee;
-
+    // JOUEUR ACTIF
+    [Header("<b><color=#FFDC99>JOUEUR ACTIF</color></b>")]
+    public Color couleur_JoueurActif;
+    public int prochainJoueur;
+    public int nbActionJoueurActif;
+    
     [Space(10)]
 
     // P1
@@ -80,6 +82,8 @@ public class GameManager : MonoBehaviour
     public Sprite imageJoueur_P1;
     public string nomJoueur_P1;
     public GameObject boutonFinDeTour_P1;
+    public int PointsDeVie_P1;
+    
 
     [Space(10)]
 
@@ -89,25 +93,96 @@ public class GameManager : MonoBehaviour
     public Sprite imageJoueur_P2;
     public string nomJoueur_P2;
     public GameObject boutonFinDeTour_P2;
+    public int PointsDeVie_P2;
 
     [Space(10)]
 
-    // COMPO DU DECK AU DEPART
+    // TEST AU DEVELOPPEMENT
+    [Header("<b><color=#FFDC99>TEST AU DEVELOPPEMENT</color></b>")]
+    public bool devTest;
+
+    [Space(10)]
+    // COMPO DU DECK TEST AU DEVELOPPEMENT
+    [Header("<b><color=#FFDC99>COMPO DU DECK TEST AU DEVELOPPEMENT</color></b>")]
+    public int nbCarte_Paysan_DevTest;
+    public int nbCarte_Bucheron_DevTest;
+    public int nbCarte_Mineur_DevTest;
+    public int nbCarte_Marchand_DevTest;
+    public int nbCarte_Tavernier_DevTest;
+    public int nbCarte_Charpentier_DevTest;
+    public int nbCarte_Batisseur_DevTest;
+    public int nbCarte_Architecte_DevTest;
+    public int nbCarte_Forgeron_DevTest;
+    public int nbCarte_Aumonier_DevTest;
+    public int nbCarte_Inquisiteur_DevTest;
+    public int nbCarte_Mendiant_DevTest;
+    public int nbCarte_Artilleur_DevTest;
+
+    [Space(10)]
+
+    // RESSOURCES RESSOURCES TEST AU DEVELOPPEMENT
+    [Header("<b><color=#FFDC99>RESSOURCES TEST AU DEVELOPPEMENT</color></b>")]
+    public int nbPieces_DevTest;
+    public int nbNourritures_DevTest;
+    public int nbBois_DevTest;
+    public int nbPierres_DevTest;
+    public int nbCharbons_DevTest;
+    public int nbMetals_DevTest;
+
+    [Space(10)]
+
+    // DONNEES DE DEBUT DE TOUR
+    [Header("<b><color=#FFDC99>DONNEES DE DEBUT DE TOUR TEST AU DEVELOPPEMENT</color></b>")]
+    public int nbCartePiocheesAuDebutDuTour_DevTest;
+    public int nbActionAuDebutDuTour_DevTest;
+
+    [Space(10)]
+
+    // COMPO DU DECK AU DEBUT DE PARTIE
     [Header("<b><color=#FFDC99>COMPO DU DECK AU DEBUT DE PARTIE</color></b>")]
-    public int nbCarte_AuDepart_Paysan;
-    public int nbCarte_AuDepart_Bucheron;
-    public int nbCarte_AuDepart_Mineur;
-    public int nbCarte_AuDepart_Marchand;
-    public int nbCarte_AuDepart_Tavernier;
-    public int nbCarte_AuDepart_Charpentier;
-    public int nbCarte_AuDepart_Batisseur;
-    public int nbCarte_AuDepart_Architecte;
-    public int nbCarte_AuDepart_Forgeron;
-    public int nbCarte_AuDepart_Aumonier;
-    public int nbCarte_AuDepart_Magistrat;
-    public int nbCarte_AuDepart_Mendiant;
-    public int nbCarte_AuDepart_Artilleur;
-    public int nbCarte_AuDepart_Assassin;
+    public int nbCarte_Paysan_AuDebutDePartie;
+    public int nbCarte_Bucheron_AuDebutDePartie;
+    public int nbCarte_Mineur_AuDebutDePartie;
+    public int nbCarte_Marchand_AuDebutDePartie;
+    public int nbCarte_Tavernier_AuDebutDePartie;
+    public int nbCarte_Charpentier_AuDebutDePartie;
+    public int nbCarte_Batisseur_AuDebutDePartie;
+    public int nbCarte_Architecte_AuDebutDePartie;
+    public int nbCarte_Forgeron_AuDebutDePartie;
+    public int nbCarte_Aumonier_AuDebutDePartie;
+    public int nbCarte_Inquisiteur_AuDebutDePartie;
+    public int nbCarte_Mendiant_AuDebutDePartie;
+    public int nbCarte_Artilleur_AuDebutDePartie;
+
+    [Space(10)]
+
+    // RESSOURCES AU DEBUT DE PARTIE
+    [Header("<b><color=#FFDC99>RESSOURCES AU DEBUT DE PARTIE</color></b>")]
+    public int nbPieces_DebutDePartie;
+    public int nbNourritures_DebutDePartie;
+    public int nbBois_DebutDePartie;
+    public int nbPierres_DebutDePartie;
+    public int nbCharbons_DebutDePartie;
+    public int nbMetals_DebutDePartie;
+
+    [Space(10)]
+
+    // DONNEES DE DEBUT DE TOUR
+    [Header("<b><color=#FFDC99>DONNEES DE DEBUT DE TOUR</color></b>")]
+    public int nbCartePiocheesAuDebutDuTour;
+    public int nbActionAuDebutDuTour;
+    public Ressource ressourceSenechal;
+    public int nbRessourcesSenechal;
+
+    [Space(10)]
+
+    // PLAFOND 
+    [Header("<b><color=#FFDC99>LIMITES </color></b>")]
+    public int limiteDeTirage;
+    public int limiteDeCarte;
+    public int limiteDeAction;
+    public int limiteDePiece;
+    public int limiteDeRessource;
 
     [Space(10)]
 
@@ -124,43 +199,31 @@ public class GameManager : MonoBehaviour
     public Sprite icone_Ressource_Pierre;
     public Sprite icone_Ressource_Charbon;
     public Sprite icone_Ressource_Metal;
-
-    [Space(10)]
-
-    // RESSOURCES AU DEPART
-    [Header("<b><color=#FFDC99>RESSOURCES AU DEBUT DE PARTIE</color></b>")]
-    public int nbPieces_DebutDePartie;
-    public int nbNourritures_DebutDePartie;
-    public int nbBois_DebutDePartie;
-    public int nbPierres_DebutDePartie;
-    public int nbCharbons_DebutDePartie;
-    public int nbMetals_DebutDePartie;
-
-    [Space(10)]
-
-    // DONNEES DE DEBUT DE TOUR
-    [Header("<b><color=#FFDC99>DONNEES DE DEBUT DE TOUR</color></b>")]
-    public int nbCartePiocheesAuDebutDuTour;
-    public int nbActionAuDebutDuTour;
-
     [Space(10)]
 
     // CHATEAU
-    [Header("<b><color=#FFDC99>RESSOURCES AU DEBUT DE PARTIE</color></b>")]
+    [Header("<b><color=#FFDC99>DONNEES DE DEBUT DE PARTIE</color></b>")]
     public int pointDeVieChateauMax;
 
     [Space(10)]
 
-    // PLAFOND 
-    [Header("<b><color=#FFDC99>LIMITES </color></b>")]
-    public int limiteDeTirage;
-    public int limiteDeCarte;
-    public int limiteDeAction;
-    public int limiteDePiece;
-    public int limiteDeRessource;
-
+    [Header("<b><color=#FFDC99>TEMPS</color></b>")]
+    public float tempsEntreChaquePioche;
+    public float tempsEntreChaqueDefausse;
+    public float tempsDeplacementDesCartes;
+    public float tempsAvantDebutDeTour;
+    public float tempsAvantFinAction;
+    public float tempsDePauseAprésRecyclageDefausse;
+    public float tempsPauseApresAchat;
+    public float tempsFlottementCarteCollectee;
+    public float tempsEntreChaqueMendiant;
+    public float tempsAvantDefausseDeFinDeTour;
+    public float tempsAvantChangementDeJoueur;
+    public float tempsEntreChaqueJetonRessource;
+    public float tempsApresTransformationDeCarteApresJugement;
+    public float tempsEntreChaqueBougie;
     //[Space(10)]
-    
+
     //EVENT
     //[Header("<b><color=#FFDC99>EVENT</color></b>")]
     public event System.Action Event_TourSuivant;
@@ -171,8 +234,8 @@ public class GameManager : MonoBehaviour
         interaction_Verrouillee = true;
         AM.pageAcceuil.SetActive(true);
         joueurActif = Joueur.Game;
-        prochainJoueur = 2;
-        //prochainJoueur = Random.Range(1, 3);
+        //prochainJoueur = 2;
+        prochainJoueur = UnityEngine.Random.Range(1, 3);
     }
     // ============================================================
     // MODE DEV
@@ -181,21 +244,31 @@ public class GameManager : MonoBehaviour
     private void Update()
     {
         mode_Dev.SetActive(Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl));
+
+        if (Input.GetKeyDown(KeyCode.K))
+        {
+            /*
+            GameObject carte = MM.carteAJuger;
+
+            if (carte != null)
+                ACM.DecapiterCarte(carte);
+            */
+        }
     }
 
     // ============================================================
     // JOUEUR ACTF
     // ============================================================
 
-    public void RedeinirLeJoueurActif()
+    public void RedeinirLeJoueurActif(int joueurSuivant)
     {
-        if (prochainJoueur == 1)
+        if (joueurSuivant == 1)
         {
             joueurActif = Joueur.P1;
             prochainJoueur = 2;
         }
 
-        else if (prochainJoueur == 2)
+        else if (joueurSuivant == 2)
         {
             joueurActif = Joueur.P2;
             prochainJoueur = 1;
@@ -206,6 +279,8 @@ public class GameManager : MonoBehaviour
     {
         if (joueurActif == Joueur.P1)
         {
+            couleur_JoueurActif = couleur_P1;
+
             DM.zone_Deck_Actif = DM.zone_Deck_P1;
             DM.deck_Actif = DM.deck_P1;
             DM.liste_Deck_Actif = DM.liste_Deck_P1;
@@ -222,11 +297,13 @@ public class GameManager : MonoBehaviour
 
             PAM.entete_Action_Actif = PAM.entete_Action_P1;
             PAM.zone_Action_Actif = PAM.zone_Action_P1;
-            PAM.bouton_Action_Actif = PAM.bouton_Action_P1;
+            PAM.conteneur_Boutons_Action_Actif = PAM.conteneur_Boutons_Action_P1;
             PAM.info_Action_Actif = PAM.info_Action_P1;
         }
         else
         {
+            couleur_JoueurActif = couleur_P2;
+
             DM.zone_Deck_Actif = DM.zone_Deck_P2;
             DM.deck_Actif = DM.deck_P2;
             DM.liste_Deck_Actif = DM.liste_Deck_P2;
@@ -243,7 +320,7 @@ public class GameManager : MonoBehaviour
 
             PAM.entete_Action_Actif = PAM.entete_Action_P2;
             PAM.zone_Action_Actif = PAM.zone_Action_P2;
-            PAM.bouton_Action_Actif = PAM.bouton_Action_P2;
+            PAM.conteneur_Boutons_Action_Actif = PAM.conteneur_Boutons_Action_P2;
             PAM.info_Action_Actif = PAM.info_Action_P2;
         }
 
@@ -271,6 +348,10 @@ public class GameManager : MonoBehaviour
             nomJoueur_P1 = "Joueur 1";
         }
 
+        IM.barreDeVie_P1.transform.Find("barre").GetComponent<SpriteRenderer>().color = couleur_P1;
+
+        PointsDeVie_P1 = PM.GetTuileData(TypeTuile.Chateau).pointDeVieMax;
+
         // P2
         couleur_P2 = listeCouleurJoueur[AM.numCouleurSelectionee_P2 - 1];
         imageJoueur_P2 = AM.blason_Roi_P2.GetComponent<SpriteRenderer>().sprite;
@@ -283,22 +364,34 @@ public class GameManager : MonoBehaviour
         {
             nomJoueur_P2 = "Joueur 2";
         }
+
+        IM.barreDeVie_P2.transform.Find("barre").GetComponent<SpriteRenderer>().color = couleur_P2;
+
+        PointsDeVie_P2 = PM.GetTuileData(TypeTuile.Chateau).pointDeVieMax;
     }
 
     public void InitialiserNouvellePartie()
     {
+        interaction_Verrouillee = true;
+
         DefinirIdentiteDesJoueurs();
-        DefinirQuelBoutonFinDeTourEstActif();
+        
         IM.Afficher_ProfilDesJoueurs();
         PM.InitialiserPlateauDeJeu();
         DM.InitialiserDeckDesJoueurs();
-        SM.InitialiserBarreRessouurce();
+        SM.InitialiserBarreRessource();
 
-        SM.InitialiserDonneesDebutDePartie(Joueur.P1);
-        SM.InitialiserDonneesDebutDePartie(Joueur.P2);
+        SM.InitialiserScoreRessourcesDebutDePartie(Joueur.P1);
+        SM.InitialiserScoreRessourcesDebutDePartie(Joueur.P2);
+
+        BFTM.Initialisation_BoutonFinDeTour(Joueur.P1);
+        BFTM.Initialisation_BoutonFinDeTour(Joueur.P2);
+        DefinirQuelBoutonFinDeTourEstActif();
 
         AM.OuvertureDesVoletsAcceuil();
         Invoke("ChangementDeJoueur", 1.5f);
+
+        TM.LancerTimer();
     }
 
     // ============================================================
@@ -308,7 +401,11 @@ public class GameManager : MonoBehaviour
     public void ChangementDeJoueur()
     {
         Debug.Log("<b><color=#000000>=== CHANGEMENT DE JOUEUR ===</color></b>");
-        RedeinirLeJoueurActif();
+
+        IM.nbTourDeJeu++;
+        IM.Afficher_nbTourDeJeu();
+
+        RedeinirLeJoueurActif(prochainJoueur);
         PTM.AfficherPanneauTour();
     }
 
@@ -362,27 +459,92 @@ public class GameManager : MonoBehaviour
 
     public void ConfirmationJoueurPret()
     {
-        PTM.MasquerPanneauTour();
-        Invoke("InitialiserTourDuProchainJoueur", 0.2f);
+        StartCoroutine(InitialiserTourDuProchainJoueur_Coroutine());
     }
 
-    public void InitialiserTourDuProchainJoueur()
+    public IEnumerator InitialiserTourDuProchainJoueur_Coroutine()
     {
-        IM.nbTourDeJeu++;
+        yield return StartCoroutine(RecevoirRessourceSenechal());
 
-        IM.Afficher_nbTourDeJeu();
+        yield return new WaitForSeconds(tempsAvantDebutDeTour);
+
+        PTM.MasquerPanneauTour();
+
+        DefinirQuelBoutonFinDeTourEstActif();
+
+        DefinirNbActionJoueurActifAuDebutDuTour();
+
         Event_TourSuivant?.Invoke();
-        MM.DemanderDistributionDesCartes();
+
+        yield return MM.DistributionDesCartesDebutDeTour_Coroutine();
+
+        DebuterTourDuJoueur();
     }
 
     public void DebuterTourDuJoueur()
     {
-        DefinirQuelBoutonFinDeTourEstActif();
-        MM.DefinirAccessibiliteDesCarte();
+        MM.DefinirAccessibiliteDeToutesLesCartesDeLaMain();
         interaction_Verrouillee = false;
+        VerifierSiLeJoueurActifPeutJouerUneCarte();
     }
 
-    
+    public IEnumerator RecevoirRessourceSenechal()
+    {
+        yield return SM.StartCoroutine(SM.ModifierScore_Coroutine(joueurActif, ressourceSenechal, nbRessourcesSenechal, PTM.boutonDebutDeTour));
+    }
+    // ============================================================
+    // VERIFICATION SI LE JOUEUR PEUT JOUER UNE CARTE
+    // ============================================================
+
+    public void VerifierSiLeJoueurActifPeutJouerUneCarte()
+    {
+        if (DM.liste_Main_Actif.Count == 0 || !DM.liste_Main_Actif.Exists(carte => carte.estAccessible && carte.carteData.nom != NomCarte.Mendiant))
+        {
+            DemanderLaFinDeTour();
+        }
+    }
+
+    // ============================================================
+    // GESTION DU NOMBRE D'ACTION
+    // ============================================================
+
+    public void DefinirNbActionJoueurActifAuDebutDuTour()
+    {
+        int nbActionDeBase = 1;
+
+        if (devTest)
+        {
+            nbActionDeBase = nbActionAuDebutDuTour_DevTest;
+        }
+        else
+        {
+            nbActionDeBase = nbActionAuDebutDuTour;
+        }
+
+        nbActionDeBase = Mathf.Clamp(nbActionDeBase, 1, limiteDeAction);
+
+        nbActionJoueurActif = nbActionDeBase + SM.ObtenirScore(joueurActif).nbFlambeaux;
+        BFTM.AfficherNbBougies_BoutonFinDeTour(joueurActif, nbActionJoueurActif);
+    }
+
+    public void DepenserUneActionAuJoueurActif()
+    {
+        nbActionJoueurActif--;
+        StartCoroutine(BFTM.ExtinctionFlamme_Coroutine(joueurActif));
+    }
+
+    public void VerifierSiLeJoueurActifAEncoreDesActions()
+    {
+        if(nbActionJoueurActif <= 0)
+        {
+            DemanderLaFinDeTour();
+        }
+        else
+        {
+            return;
+        }
+    }
+
     // ============================================================
     // FIN DE TOUR
     // ============================================================
@@ -392,45 +554,77 @@ public class GameManager : MonoBehaviour
         if (!interaction_Verrouillee)
         {
             interaction_Verrouillee = true;
-            AttendreFinDeMouvementEtFinaliserLeTour();
+            StartCoroutine(FinaliserLeTour_Coroutine());
         }
-        
     }
 
-    public void AttendreFinDeMouvementEtFinaliserLeTour()
+    public IEnumerator FinaliserLeTour_Coroutine()
     {
-        StartCoroutine(AttendreFinDeMouvementEtFinaliserLeTour_Coroutine());
-    }
+        yield return StartCoroutine(MM.FaireMendierTousLesMendiants_Coroutine());
 
-    private IEnumerator AttendreFinDeMouvementEtFinaliserLeTour_Coroutine()
-    {
-        //yield return GD2P.StartCoroutine(GD2P.VerifieSiUneCarteBouge_Coroutine(GD2P.jeu_Main));
-        yield return null;
-        Invoke("FinaliserLeTour", 0.2f);
-    }
+        yield return new WaitForSeconds(tempsAvantDefausseDeFinDeTour);
 
-    public void FinaliserLeTour()
-    {
-        StartCoroutine(FinaliserLeTour_Coroutine());
-    }
-
-    private IEnumerator FinaliserLeTour_Coroutine()
-    {
-        //PAM.FermerLePanneauAction();
-        //PM.RendreToutesLesCases_NonSelectionables();
-
-        //yield return StartCoroutine(GD2P.DefausserLaMainEnFinDeTour_Coroutine());
-
-        //yield return StartCoroutine(GD2P.AttendreFinMouvementCartes_Coroutine());
-
-        //boutonFinDeTour_P1.GetComponent<Bouton_FinDeTour>().AfficherNbDeSupportLumaction(0);
-        // boutonFinDeTour_P2.GetComponent<Bouton_FinDeTour>().AfficherNbDeSupportLumaction(0);
         yield return StartCoroutine(MM.DefausserToutesLesCartesDeLaMain_Coroutine());
+
+        yield return StartCoroutine(BFTM.MasquerToutesLesBougies_BoutonFinDeTour(joueurActif));
+
         joueurActif = Joueur.Game;
-        DefinirQuelBoutonFinDeTourEstActif();
         
-        yield return new WaitForSeconds(0.2f);
+        DefinirQuelBoutonFinDeTourEstActif();
+
+        yield return new WaitForSeconds(tempsAvantChangementDeJoueur);
 
         ChangementDeJoueur();
+    }
+
+    // ============================================================
+    // VIE DES JOUEURS
+    // ============================================================
+
+    public void MiseAJourPointsDeVieDuJoueur(Joueur joueurCible, int pointsDeVieDuChateauCible)
+    {
+        if ( joueurCible == Joueur.P1)
+        {
+             PointsDeVie_P1 = pointsDeVieDuChateauCible;
+        }
+        else if (joueurCible == Joueur.P2)
+        {
+            PointsDeVie_P2 = pointsDeVieDuChateauCible;
+        }
+
+        StartCoroutine(MiseAJourPointsDeVieDuJoueur_Coroutine(joueurCible));
+    }
+
+    public IEnumerator MiseAJourPointsDeVieDuJoueur_Coroutine(Joueur joueurCible)
+    {
+        yield return StartCoroutine(IM.MiseAJourBarreDeVie_Coroutine(joueurCible));
+
+        VerificationDeVictoire();
+    }
+
+    // ============================================================
+    // CONDITIONS DE VICTOIRE
+    // ============================================================
+
+    public void VerificationDeVictoire()
+    {
+        if (PointsDeVie_P1 <= 0)
+        {
+            AnnoncerLaVictoire(Joueur.P2);
+        }
+        else if (PointsDeVie_P2 <= 0)
+        {
+            AnnoncerLaVictoire(Joueur.P1);
+        }
+        else
+        {
+            return;
+        }
+    }
+
+    public void AnnoncerLaVictoire(Joueur joueurCible)
+    {
+        interaction_Verrouillee = true;
+        PFM.DeclarerVictoire(joueurCible);
     }
 }

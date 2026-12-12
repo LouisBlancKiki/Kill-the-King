@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: Tuile_Data_Canon
   m_EditorClassIdentifier: 
   type: 16
-  pointDeVieMax: 0
+  estBombardable: 1
+  pointDeVieMax: 3
+  estEvolutif: 1
+  niveauDeDepart: 6
   tuileNiveauMinimumRecoltable: 0
-  tuileNiveauMaximum: 0
+  tuileNiveauMaximum: 6
   nbRessourcesRecolte: 0
-  estEvolutif: 0
   liste_SpriteSelonNiveau:
-  - {fileID: 21300000, guid: c79348a26c218e74eba8f6d92fe54f20, type: 3}
+  - {fileID: 21300000, guid: 6a630fb931a08a04187847b9390fa02b, type: 3}

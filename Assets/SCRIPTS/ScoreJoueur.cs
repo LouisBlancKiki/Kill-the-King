@@ -19,13 +19,16 @@ public class ScoreJoueur
     
 
     [Space(10)]
-
+    public int nbChateaux;
+    public int nbAilesDeChateaux;
+    [Space(10)]
     public int nbEntrepots;
     public int nbMarches;
     public int nbTavernes;
     public int nbMaisons;
-    public int nbForge;
-    public int nbChapelle;
-    public int nbTribunal;
-    public int nbMonuments;
+    public int nbForges;
+    public int nbChapelles;
+    public int nbSanctuaires;
+    public int nbFlambeaux;
+    public int nbCanons;
 }

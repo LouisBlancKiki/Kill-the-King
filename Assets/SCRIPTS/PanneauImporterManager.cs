@@ -115,7 +115,7 @@ public class PanneauImporterManager : MonoBehaviour
 
     public void ValiderImportation()
     {
-        GM.SM.ModifierScore(GM.joueurActif, ressourceImportee, nb_RessourcesImportee);
+        StartCoroutine(GM.SM.ModifierScore_Coroutine(GM.joueurActif, ressourceImportee, nb_RessourcesImportee));
         GM.PAM.ValiderFinAction();
     }
 

@@ -14,7 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 1
   nom: 6
-  resource: 0
+  tuilePrerequise: 0
+  recrutable: 1
+  condamnable: 1
+  bannissable: 1
+  promouvable: 1
   sprite_Carte: {fileID: 21300000, guid: 6253c5915fa55974a9c417f5778db4a0, type: 3}
   sprite_EnteteAction: {fileID: 21300000, guid: c4358f91d7b2efe428c570a60edacf9a, type: 3}
   liste_Sprite_Bouton_Action:
@@ -27,12 +31,16 @@ MonoBehaviour:
   - {fileID: 21300000, guid: d9310681f6a3bba46a47e07193ef9469, type: 3}
   - {fileID: 21300000, guid: cd121748fe0068b4e891c7c89ef88bbe, type: 3}
   liste_Action: 0200000003000000
-  recrutable: 1
   sprite_BoutonRecrut: {fileID: 21300000, guid: f6656560bd67cd641b0d69a20a8599b3, type: 3}
-  prixEnPiece: 1
-  coutEnNourriture: 1
+  prixEnPiece: -4
+  coutEnNourriture: -1
   coutEnBois: 0
   coutEnPierre: 0
   coutEnCharbon: 0
   coutEnMetal: 0
+  emplacementRessource_1: 0
+  emplacementRessource_2: 6
+  emplacementRessource_3: 6
+  emplacementRessource_4: 6
+  emplacementRessource_5: 6
   carteGameObject: {fileID: 4546394304669347893, guid: c0e4b2e6d0923e041bdb7210466d5295, type: 3}

@@ -15,7 +15,10 @@ MonoBehaviour:
   type: 1
   nom: 8
   tuilePrerequise: 8
-  resource: 0
+  recrutable: 1
+  condamnable: 0
+  bannissable: 0
+  promouvable: 1
   sprite_Carte: {fileID: 21300000, guid: 8dacecb4bd9272c4fb98a3a367b29da9, type: 3}
   sprite_EnteteAction: {fileID: 21300000, guid: 973ce87bdba66e0478d3de0d7a4b9eec, type: 3}
   liste_Sprite_Bouton_Action:
@@ -25,12 +28,16 @@ MonoBehaviour:
   liste_Sprite_Info_Action:
   - {fileID: 21300000, guid: 8ae9703a0503c9c47a0bf1cff79fd3ca, type: 3}
   liste_Action: 06000000
-  recrutable: 1
   sprite_BoutonRecrut: {fileID: 21300000, guid: 231b03a7a9054f944a4761ce02e369c9, type: 3}
-  prixEnPiece: 3
+  prixEnPiece: -16
   coutEnNourriture: 0
   coutEnBois: 0
   coutEnPierre: 0
   coutEnCharbon: 0
   coutEnMetal: 0
+  emplacementRessource_1: 6
+  emplacementRessource_2: 6
+  emplacementRessource_3: 6
+  emplacementRessource_4: 6
+  emplacementRessource_5: 6
   carteGameObject: {fileID: 4546394304669347893, guid: c0e4b2e6d0923e041bdb7210466d5295, type: 3}

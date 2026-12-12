@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
 using Unity.VisualScripting;
@@ -27,9 +29,18 @@ public class PlateauManager : MonoBehaviour
 
     [Space(10)]
 
+    public Case caseSelectionnee;
+
+    [Space(10)]
+
     // PARAMETRES DE PLACEMENT DES GISEMENTS
-    [Header("<b><color=#FFDC99>PARAMETRES DU PLATEAU</color></b>")]
+    
     HashSet<Vector2Int> casesAvecGisement = new HashSet<Vector2Int>();
+
+    [Space(10)]
+    [Header("<b><color=#FFDC99>ACCESSOIRES DU PLATEAU</color></b>")]
+    public GameObject pictoCarte;
+    public ParticleSystem PS_ExplosionCase;
 
 
     // ============================================================
@@ -54,15 +65,13 @@ public class PlateauManager : MonoBehaviour
                 Case caseScript = caseGO.GetComponent<Case>();
 
                 caseScript.GM = GM;
-                caseScript.PM = this;
-                caseScript.PAM = GM.PAM;
 
-                caseScript.coordX = x;
-                caseScript.coordY = y;
-                caseScript.posX = x * largeur_Case;
-                caseScript.posY = y * hauteur_Case;
+                caseScript.grille_X = x;
+                caseScript.grille_Y = y;
+                caseScript.position_X = x * largeur_Case;
+                caseScript.position_Y = y * hauteur_Case;
 
-                Vector3 positionCase = new Vector3(caseScript.posX, -caseScript.posY, 0) + plateauAncrage;
+                Vector3 positionCase = new Vector3(caseScript.position_X, -caseScript.position_Y, 0) + plateauAncrage;
                 caseGO.transform.position = positionCase;
 
                 caseScript.case_Cadre_Couleur_Joueur = caseGO.transform.Find("Cadre_Couleur_Joueur").gameObject;
@@ -71,7 +80,7 @@ public class PlateauManager : MonoBehaviour
                 caseScript.case_LumSelect = caseGO.transform.Find("case_LumSelect").gameObject;
                 caseScript.DefinirSelectionable(false);
 
-                GM.RM.AjouterCase(Joueur.Game, caseScript);
+                GM.RM.AjouterCaseAuRegistre(Joueur.Game, caseScript);
 
                 nouvelleGrille[x, y] = caseScript;
             }
@@ -83,8 +92,8 @@ public class PlateauManager : MonoBehaviour
     void ConstruirePlateaudeDepart()
     {
         PlacerTerrainPrairieEnDebutDePartie();
-        
-        PlacerTerrainGisementEnDebutDePartie();
+        PlacerLes3GisementsEnDebutDePartie();
+        //PlacerTerrainGisementEnDebutDePartie();
 
         PlacerTuilesChateauEnDebutDePartie(Joueur.P1);
         PlacerTuilesChateauEnDebutDePartie(Joueur.P2);
@@ -101,7 +110,7 @@ public class PlateauManager : MonoBehaviour
                 if (caseCible.estOccupee)
                     continue;
 
-                caseCible.InitialiserTerrain(TypeTerrain.Prairie);
+                caseCible.InitialiserNouveauTerrain(TypeTerrain.Prairie);
             }
         }
     }
@@ -121,44 +130,56 @@ public class PlateauManager : MonoBehaviour
             colonne = nbColonnes - 1;
         }
 
-        Case caseChateau_Haut = grillePlateau[colonne, 2];
-        Case caseChateau_Centre = grillePlateau[colonne, 3];
-        Case caseChateau_Bas = grillePlateau[colonne, 4];
+        Case caseChateau_Haut = grillePlateau[colonne, 1];
+        Case caseChateau_Centre = grillePlateau[colonne, 2];
+        Case caseChateau_Bas = grillePlateau[colonne, 3];
 
-        GM.RM.TransfererCase(caseChateau_Haut, proprietaire);
-        GM.RM.TransfererCase(caseChateau_Centre, proprietaire);
-        GM.RM.TransfererCase(caseChateau_Bas, proprietaire);
-
-        caseChateau_Haut.InitialiserTuile(proprietaire, TypeTuile.AileDeChateau);
-        caseChateau_Centre.InitialiserTuile(proprietaire, TypeTuile.Chateau);
-        caseChateau_Bas.InitialiserTuile(proprietaire, TypeTuile.AileDeChateau);
-
+        caseChateau_Haut.InitialiserNouvelleTuile(proprietaire, TypeTuile.AileDeChateau);
+        caseChateau_Centre.InitialiserNouvelleTuile(proprietaire, TypeTuile.Chateau);
+        caseChateau_Bas.InitialiserNouvelleTuile(proprietaire, TypeTuile.AileDeChateau);
     }
 
-    void PlacerTerrainGisementEnDebutDePartie()
+    public void PlacerLes3GisementsEnDebutDePartie()
+    {
+        PLacerGisement(TypeTerrain.GisementDePierre,1);
+        PLacerGisement(TypeTerrain.GisementDeCharbon,2);
+        PLacerGisement(TypeTerrain.GisementDeMetal,3);
+
+        PLacerGisement(TypeTerrain.GisementDePierre, 8);
+        PLacerGisement(TypeTerrain.GisementDeCharbon, 7);
+        PLacerGisement(TypeTerrain.GisementDeMetal, 6);
+    }
+
+    public void PLacerGisement(TypeTerrain GisementCible,int colonneCible)
+    {
+        int ligneCible = UnityEngine.Random.Range(0, nbLignes);
+        grillePlateau[colonneCible, ligneCible].InitialiserNouveauTerrain(GisementCible);
+    }
+    
+    /*void PlacerTerrainGisementEnDebutDePartie()
     {
         HashSet<Vector2Int> casesUtilisees = new HashSet<Vector2Int>();
 
-        // ZONE 1 : ligne 0 et 1, colonnes 0 à 6
-        PlacerGisementsDansLesZones(0, 1, 0, 6, -1, false, casesUtilisees);
+        // ZONE 1 : ligne 0, colonnes 0 à 4
+        PlacerGisementsDansLesZones(0, 0, 0, 4, -1, false, casesUtilisees);
 
-        // ZONE 2 : ligne 0 et 1, colonnes 9 à 13
-        PlacerGisementsDansLesZones(0, 1, 9, 13, 1, false, casesUtilisees);
+        // ZONE 2 : ligne 0, colonnes 5 à 9
+        PlacerGisementsDansLesZones(0, 0, 5, 9, 1, false, casesUtilisees);
 
-        // ZONE 3 : lignes 2 à 4, colonnes 1 à 6
-        PlacerGisementsDansLesZones(2, 4, 1, 6, -1, true, casesUtilisees);
+        // ZONE 3 : lignes 1 à 3, colonnes 1 à 4
+        PlacerGisementsDansLesZones(2, 3, 1, 4, -1, true, casesUtilisees);
 
-        // ZONE 4 : lignes 2 à 4, colonnes 9 à 12
-        PlacerGisementsDansLesZones(2, 4, 9, 12, 1, true, casesUtilisees);
+        // ZONE 4 : lignes 1 à 3, colonnes 5 à 9
+        PlacerGisementsDansLesZones(2, 3, 5, 9, 1, true, casesUtilisees);
 
-        // ZONE 5 : ligne 5 et 6, colonnes 0 à 6
-        PlacerGisementsDansLesZones(5, 6, 0, 6, -1, false, casesUtilisees);
+        // ZONE 5 : ligne 4, colonnes 0 à 4
+        PlacerGisementsDansLesZones(4, 4, 0, 4, -1, false, casesUtilisees);
 
-        // ZONE 6 : ligne 5 et 6, colonnes 9 à 13
-        PlacerGisementsDansLesZones(5, 6, 9, 13, 1, false, casesUtilisees);
-    }
+        // ZONE 6 : ligne 4, colonnes 5 à 9
+        PlacerGisementsDansLesZones(4, 4, 5, 9, 1, false, casesUtilisees);
+    }*/
 
-    void PlacerGisementsDansLesZones(int ligneMin, int ligneMax, int colonneMin, int colonneMax, int pierreSens, bool uneCaseParLigne, HashSet<Vector2Int> casesUtilisees)
+    /*void PlacerGisementsDansLesZones(int ligneMin, int ligneMax, int colonneMin, int colonneMax, int pierreSens, bool uneCaseParLigne, HashSet<Vector2Int> casesUtilisees)
     {
         List<Vector2Int> casesDisponibles = new List<Vector2Int>();
 
@@ -177,7 +198,7 @@ public class PlateauManager : MonoBehaviour
         // Mélanger les cases disponibles
         for (int i = casesDisponibles.Count - 1; i > 0; i--)
         {
-            int index = Random.Range(0, i + 1);
+            int index = UnityEngine.Random.Range(0, i + 1);
             Vector2Int temporaire = casesDisponibles[i];
             casesDisponibles[i] = casesDisponibles[index];
             casesDisponibles[index] = temporaire;
@@ -218,7 +239,7 @@ public class PlateauManager : MonoBehaviour
 
         Vector2Int positionPierre = casesChoisies[indexPierre];
 
-        grillePlateau[positionPierre.x, positionPierre.y].InitialiserTerrain(TypeTerrain.GisementDePierre);
+        grillePlateau[positionPierre.x, positionPierre.y].InitialiserNouveauTerrain(TypeTerrain.GisementDePierre);
         casesUtilisees.Add(positionPierre);
         casesChoisies.RemoveAt(indexPierre);
         gisements.Remove(TypeTerrain.GisementDePierre);
@@ -226,18 +247,25 @@ public class PlateauManager : MonoBehaviour
         // Placer le charbon et le métal aléatoirement
         foreach (Vector2Int position in casesChoisies)
         {
-            int index = Random.Range(0, gisements.Count);
+            int index = UnityEngine.Random.Range(0, gisements.Count);
             TypeTerrain type = gisements[index];
 
-            grillePlateau[position.x, position.y].InitialiserTerrain(type);
+            grillePlateau[position.x, position.y].InitialiserNouveauTerrain(type);
             casesUtilisees.Add(position);
             gisements.RemoveAt(index);
         }
     }
-
+    */
+    
     // ============================================================
     // ACCES AU DONNEES DES TUILES
     // ============================================================
+    
+    public Case GetCase_GrillePlateau(int x, int y)
+    {
+        return grillePlateau[x, y];
+    }
+
     public Terrain_Data GetTerrainData(TypeTerrain type)
     {
         Terrain_Data data = terrainsDatabase.liste_Terrains.Find(t => t.type == type);
@@ -262,16 +290,8 @@ public class PlateauManager : MonoBehaviour
     // SELECTION DE CASE
     // ============================================================
 
-    public bool EstInoccupeeEtAdjacenteAUneCaseOccupee(Case[,] grille, int x, int y, Joueur joueur)
+    public bool EstUneCaseAdjacenteA(Case caseCible, Predicate<Case> condition = null)
     {
-        int colonnes = grille.GetLength(0);
-        int lignes = grille.GetLength(1);
-
-        Case caseCible = grille[x, y];
-
-        if (caseCible.estOccupee)
-            return false;
-
         for (int dx = -1; dx <= 1; dx++)
         {
             for (int dy = -1; dy <= 1; dy++)
@@ -279,15 +299,16 @@ public class PlateauManager : MonoBehaviour
                 if (dx == 0 && dy == 0)
                     continue;
 
-                int voisinX = x + dx;
-                int voisinY = y + dy;
+                int voisinX = caseCible.grille_X + dx;
+                int voisinY = caseCible.grille_Y + dy;
 
-                if (voisinX < 0 || voisinX >= colonnes || voisinY < 0 || voisinY >= lignes)
+                if (voisinX < 0 || voisinX >= grillePlateau.GetLength(0) ||
+                    voisinY < 0 || voisinY >= grillePlateau.GetLength(1))
                     continue;
 
-                Case caseVoisine = grille[voisinX, voisinY];
+                Case caseReferente = grillePlateau[voisinX, voisinY];
 
-                if (caseVoisine.estOccupee && caseVoisine.proprietaire_Case == joueur)
+                if (condition == null || condition(caseReferente))
                     return true;
             }
         }
@@ -295,7 +316,26 @@ public class PlateauManager : MonoBehaviour
         return false;
     }
 
-    public void DefinirCaseSelectionables()
+    public void RendreSelectionableLesCasesLibresAutourDeCaseCentrale(Case caseCentrale)
+    {
+        caseCentrale.GetComponent<Case>().DefinirSelectionable(false);
+
+        for (int x = 0; x < GM.PM.grillePlateau.GetLength(0); x++)
+        {
+            for (int y = 0; y < GM.PM.grillePlateau.GetLength(1); y++)
+            {
+                Case caseCible = grillePlateau[x, y];
+
+                if (EstUneCaseAdjacenteA(caseCible, caseReferente => caseReferente == caseCentrale)
+                    && !caseCible.estOccupee)
+                {
+                    caseCible.GetComponent<Case>().DefinirSelectionable(true);
+                }
+            }
+        }
+    }
+
+    public void DefinirCasesSelectionables(ActionPersonnage actionCible)
     {
         int colonnes = grillePlateau.GetLength(0);
         int lignes = grillePlateau.GetLength(1);
@@ -304,21 +344,21 @@ public class PlateauManager : MonoBehaviour
         
 
         //RendreToutesLesCases_NonSelectionables();
-        switch (GM.PAM.actionSelectionee)
+        switch (actionCible)
         {
-            case Action.Semer :
-            case Action.Planter:
-            case Action.Construire_Canon:
-            case Action.Construire_Chapelle:
-            case Action.Construire_Entrepot:
-            case Action.Construire_Forge:
-            case Action.Construire_Maison:
-            case Action.Construire_Marche:
-            case Action.Construire_Monument:
-            case Action.Construire_Moulin:
-            case Action.Construire_Rempart:
-            case Action.Construire_Taverne:
-            case Action.Construire_Tribunal:
+            case ActionPersonnage.Semer :
+            case ActionPersonnage.Planter:
+            case ActionPersonnage.Construire_Canon:
+            case ActionPersonnage.Construire_Chapelle:
+            case ActionPersonnage.Construire_Entrepot:
+            case ActionPersonnage.Construire_Forge:
+            case ActionPersonnage.Construire_Maison:
+            case ActionPersonnage.Construire_Marche:
+            case ActionPersonnage.Construire_Monument:
+            case ActionPersonnage.Construire_Moulin:
+            case ActionPersonnage.Construire_Rempart:
+            case ActionPersonnage.Construire_Taverne:
+            case ActionPersonnage.Construire_Sanctuaire:
 
                 for (int x = 0; x < colonnes; x++)
                 {
@@ -326,7 +366,8 @@ public class PlateauManager : MonoBehaviour
                     {
                         Case caseCible = grillePlateau[x, y];
 
-                        if (EstInoccupeeEtAdjacenteAUneCaseOccupee(grillePlateau, x, y, GM.joueurActif))
+                        if (EstUneCaseAdjacenteA(caseCible, caseReferente => caseReferente.estOccupee && caseReferente.case_Proprietaire == GM.joueurActif)
+                            && !caseCible.estOccupee && !caseCible.estUnGisement)
                         {
                             caseCible.GetComponent<Case>().DefinirSelectionable(true);
                         }
@@ -334,7 +375,7 @@ public class PlateauManager : MonoBehaviour
                 }
                 break;
 
-            case Action.Creuser:
+            case ActionPersonnage.Creuser:
                 
                 for (int x = 0; x < colonnes; x++)
                 {
@@ -342,7 +383,8 @@ public class PlateauManager : MonoBehaviour
                     {
                         Case caseCible = grillePlateau[x, y];
 
-                        if (EstInoccupeeEtAdjacenteAUneCaseOccupee(grillePlateau, x, y, GM.joueurActif) && caseCible.estUnGisement)
+                        if (EstUneCaseAdjacenteA(caseCible, caseReferente => caseReferente.estOccupee && caseReferente.case_Proprietaire == GM.joueurActif) 
+                            && caseCible.estUnGisement && !caseCible.estOccupee)
                         {
                             caseCible.GetComponent<Case>().DefinirSelectionable(true);
                         }
@@ -350,7 +392,7 @@ public class PlateauManager : MonoBehaviour
                 }
                 break;
 
-            case Action.Recolter:
+            case ActionPersonnage.Recolter:
 
                 foreach (Case caseCible in GM.RM.ObtenirRegistreCases(GM.joueurActif))
                 {
@@ -358,10 +400,15 @@ public class PlateauManager : MonoBehaviour
                     {
                         caseCible.DefinirSelectionable(true);
                     }
+
+                    if (caseCible.case_TypeTuile == TypeTuile.Moulin && EstUneCaseAdjacenteA(caseCible, caseReferente => caseReferente.case_TypeTuile == TypeTuile.Champ && caseReferente.case_Proprietaire == GM.joueurActif && caseReferente.niveau >= GetTuileData(caseReferente.case_TypeTuile).tuileNiveauMinimumRecoltable))
+                    {
+                        caseCible.DefinirSelectionable(true);
+                    }
                 }
                 break;
 
-            case Action.Couper:
+            case ActionPersonnage.Couper:
 
                 foreach (Case caseCible in GM.RM.ObtenirRegistreCases(GM.joueurActif))
                 {
@@ -372,7 +419,7 @@ public class PlateauManager : MonoBehaviour
                 }
                 break;
 
-            case Action.Extraire:
+            case ActionPersonnage.Extraire:
                 foreach (Case caseCible in GM.RM.ObtenirRegistreCases(GM.joueurActif))
                 {
                     if (caseCible.case_TypeTuile == TypeTuile.MineDePierre || caseCible.case_TypeTuile == TypeTuile.MineDeCharbon || caseCible.case_TypeTuile == TypeTuile.MineDeMetal)
@@ -384,11 +431,59 @@ public class PlateauManager : MonoBehaviour
                     }
                 }
                 break;
+
+            case ActionPersonnage.Bombarder:
+                foreach (Case caseCible in GM.RM.ObtenirRegistreCases(GM.joueurActif))
+                {
+                    if (caseCible.case_TypeTuile == TypeTuile.Canon && !caseCible.GetComponent<Canon>().estEnraye)
+                    {
+                        caseCible.DefinirSelectionable(true);
+                    }
+                }
+
+                break;
+
+            case ActionPersonnage.Manoeuvrer:
+                foreach (Case caseCible in GM.RM.ObtenirRegistreCases(GM.joueurActif))
+                {
+                    if (caseCible.case_TypeTuile == TypeTuile.Canon && !caseCible.GetComponent<Canon>().estEnraye)
+                    {
+                        if (EstUneCaseAdjacenteA(caseCible, c => !c.estOccupee))
+                        {
+                            caseCible.DefinirSelectionable(true);
+                        }
+                    }
+                }
+                break;
+
+            case ActionPersonnage.Reparer:
+                foreach (Case caseCible in GM.RM.ObtenirRegistreCases(GM.joueurActif))
+                {
+                    if (caseCible.case_TypeTuile == TypeTuile.Canon)
+                    {
+                        if (caseCible.GetComponent<Canon>().estEnraye)
+                        {
+                            caseCible.DefinirSelectionable(true);
+                        }
+                    }
+                }
+                break;
+
+            case ActionPersonnage.Demolir:
+                foreach (Case caseCible in GM.RM.ObtenirRegistreCases(GM.joueurActif))
+                {
+                    if (caseCible.case_TypeTuile != TypeTuile.Chateau && caseCible.case_TypeTuile != TypeTuile.AileDeChateau)
+                    {
+                        caseCible.DefinirSelectionable(true);
+                    }
+                }
+                break;
         }
     }
 
     public void RendreToutesLesCases_NonSelectionables()
     {
+        Debug.Log($"<b><color=#ACFF80> --> Toutes les cases sont rendues non séléctionnable  </color></b>");
         int colonnes = grillePlateau.GetLength(0);
         int lignes = grillePlateau.GetLength(1);
         for (int x = 0; x < colonnes; x++)
@@ -398,32 +493,57 @@ public class PlateauManager : MonoBehaviour
                 grillePlateau[x, y].GetComponent<Case>().DefinirSelectionable(false);
             }
         }
+        caseSelectionnee = null;
+    }
+
+    public void DefinirCaseSelectionnee(Case caseCible)
+    {
+        Debug.Log($"<b><color=#ACFF80> --> case séléctionée : {caseCible.case_TypeTuile} ( X: {caseCible.grille_X} / Y: {caseCible.grille_Y}) </color></b>");
+        caseSelectionnee = caseCible;
     }
 
     // ============================================================
     // ACTIONS
     // ============================================================
 
-    public void PlacerTuile(Case caseCible, TypeTuile tuileCible)
+    public IEnumerator PlacerTuile(Case caseCible, TypeTuile tuileCible)
     {
-        Debug.Log($"<b><color=#ACFF80> --> La tuile de type : {tuileCible} est placé sur la case ( X: {caseCible.coordX} / Y: {caseCible.coordY})</color></b>");
-        caseCible.proprietaire_Case = GM.joueurActif;
-        GM.RM.TransfererCase(caseCible, GM.joueurActif);
-        caseCible.DefinirTypeTuile(tuileCible);
-
+        Debug.Log($"<b><color=#ACFF80> --> La tuile de type : {tuileCible} est placé sur la case ( X: {caseCible.grille_X} / Y: {caseCible.grille_Y})</color></b>");
+        caseCible.case_Proprietaire = GM.joueurActif;
+        GM.RM.TransfererCaseDeRegistre(caseCible, GM.joueurActif);
         GM.SM.ModifierNombreDeBatiment(GM.joueurActif, tuileCible, 1);
+        caseCible.InitialiserNouvelleTuile(caseCible.case_Proprietaire, tuileCible);
+        caseCible.AnimerPoseNouvelleTuile();
+        yield return null;
     }
 
-    public void SuprimerTuile(Case caseCible)
+    public void SupprimerTuile(Joueur joueurCible, Case caseCible)
     {
         caseCible.niveau = 0;
-        caseCible.vie = 0;
-        caseCible.proprietaire_Case = Joueur.Game;
-        GM.RM.TransfererCase(caseCible, Joueur.Game);
-        
-        TypeTuile tuileCible = caseCible.case_TypeTuile;
-        caseCible.DefinirTypeTuile(TypeTuile.Vide);
+        caseCible.case_vie = 0;
+        caseCible.case_Proprietaire = Joueur.Game;
+        GM.RM.TransfererCaseDeRegistre(caseCible, Joueur.Game);
 
-        GM.SM.ModifierNombreDeBatiment(GM.joueurActif, tuileCible, -1);
+        TypeTuile tuileCible = caseCible.case_TypeTuile;
+        caseCible.InitialiserNouvelleTuile(caseCible.case_Proprietaire, TypeTuile.Vide);
+
+        GM.SM.ModifierNombreDeBatiment(joueurCible, tuileCible, -1);
+    }
+
+    public void ExplosionCase(Joueur joueurCible,Case caseCible)
+    {
+        PS_ExplosionCase.transform.position = caseCible.transform.position;
+        Instantiate(PS_ExplosionCase);
+    }
+
+    public void DeplacerTuile(Case caseDepartCible,Case caseDestinationCible)
+    {
+        StartCoroutine (PlacerTuile(caseDestinationCible, caseDepartCible.case_TypeTuile));
+        caseDestinationCible.niveau = caseDepartCible.niveau;
+        caseDestinationCible.case_vie = caseDepartCible.case_vie;
+        caseDestinationCible.MiseAJourVisuelCase();
+
+        StartCoroutine(caseDepartCible.FaireDisparaitreTuile());
+
     }
 }

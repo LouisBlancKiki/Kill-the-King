@@ -19,6 +19,6 @@ public class Bouton_Recrut : MonoBehaviour
         carteData = carteDataCible;
 
         GetComponent<Image>().sprite = carteData.sprite_BoutonRecrut;
-        txt_Prix.text = carteData.prixEnPiece.ToString();
+        txt_Prix.text = Mathf.Abs(carteData.prixEnPiece).ToString();
     }
 }

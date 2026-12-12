@@ -71,23 +71,25 @@ public class PanneauValidationManager : MonoBehaviour
     public void OuvertureDuPanneauValidation(NomCarte nomCarteCible, int nbRessourceCible)
     {
         StopAllCoroutines();
+        //PositionnerBoutonAnnuler();
         StartCoroutine(OuvertureDuPanneauValidation_Coroutine(nomCarteCible,nbRessourceCible));
     }
 
     private IEnumerator OuvertureDuPanneauValidation_Coroutine(NomCarte nomCarteCible, int nbRessourceCible)
     {
-        Debug.Log($"<b><color=#FFFF00> --> Affichage du panneau de validation : {nomCarteCible}</color></b>");
-
         if (panneau_Ouvert)
         {
             yield return StartCoroutine(FermetureDuPanneau_Coroutine());
         }
+
+        Debug.Log($"<b><color=#FFFF00> --> Affichage du panneau de validation : {nomCarteCible}</color></b>");
 
         panneauValidation.SetActive(true);
         panneau_Ouvert = true;
         cartePayee = false;
 
         InstancierCarteAValider(GM.joueurActif, nomCarteCible, nbRessourceCible);
+        DefinirAccesBoutonPayer();
 
         float positionFinale;
         float positionDepart;
@@ -112,6 +114,8 @@ public class PanneauValidationManager : MonoBehaviour
 
         Transform cible = panneauValidation.transform;
         cible.position = new Vector3(positionDepart, cible.position.y, cible.position.z);
+
+        
 
         // PHASE 1 : ARRIVEE AVEC ACCELERATION
         while (temps < duree)
@@ -147,9 +151,24 @@ public class PanneauValidationManager : MonoBehaviour
         }
 
         cible.position = new Vector3(positionFinale, cible.position.y, cible.position.z);
+    }
 
-        boutonPayer.GetComponent<BoxCollider2D>().enabled = true;
-        boutonAnnuler.GetComponent<BoxCollider2D>().enabled = true;
+    // ============================================================
+    // POSITIONNER LE BOUTON ANNULER
+    // ============================================================
+
+    public void PositionnerBoutonAnnuler()
+    {
+        if ( GM.joueurActif == Joueur.P1)
+        {
+            boutonAnnuler.transform.position = panneauValidation.transform .position + new Vector3(-1,0,0);
+            boutonAnnuler.transform.rotation = Quaternion.Euler(0, 0, 180);
+        }
+        else
+        {
+            boutonAnnuler.transform.position = panneauValidation.transform.position + new Vector3(1, 0, 0);
+            boutonAnnuler.transform.rotation = Quaternion.Euler(0, 0, 0);
+        }
     }
 
     // ============================================================
@@ -171,41 +190,32 @@ public class PanneauValidationManager : MonoBehaviour
         
         switch (nomCarte)
         {
-            case NomCarte.Paysan:
-
-                break;
-
-            case NomCarte.Bucheron:
-
-                break;
-
-            case NomCarte.Mineur:
-
-                break;
-
             case NomCarte.Colporteur_Nourriture:
-                carteAValider.ressource = Ressource.Nourriture;
+                carteAValider.ressourceTransportees = Ressource.Nourriture;
                 break;
 
             case NomCarte.Colporteur_Bois:
-                carteAValider.ressource = Ressource.Bois;
+                carteAValider.ressourceTransportees = Ressource.Bois;
                 break;
 
             case NomCarte.Colporteur_Pierre:
-                carteAValider.ressource = Ressource.Pierre;
+                carteAValider.ressourceTransportees = Ressource.Pierre;
                 break;
 
             case NomCarte.Colporteur_Charbon:
-                carteAValider.ressource = Ressource.Charbon;
+                carteAValider.ressourceTransportees = Ressource.Charbon;
                 break;
 
             case NomCarte.Colporteur_Metal:
-                carteAValider.ressource = Ressource.Metal;
+                carteAValider.ressourceTransportees = Ressource.Metal;
                 break;
 
+            default:
+                carteAValider.ressourceTransportees = Ressource.Aucune;
+                break;
         }
 
-        carteAValider.nombreDeRessources = nbRessourceCible;
+        carteAValider.nombreDeRessourcesTransportees = nbRessourceCible;
 
         // CREATION DU VISUEL
         visuelCarteAvalider = Instantiate(carteData.carteGameObject, positionCarte.transform);
@@ -220,13 +230,14 @@ public class PanneauValidationManager : MonoBehaviour
         if (carteData.type == TypeCarte.Personnage)
         {
             prixCarte = carteData.prixEnPiece;
+
         }
         else if (carteData.type == TypeCarte.Ressource)
         {
-            prixCarte = GM.PMM.prixTotalNegocie;
+            prixCarte = - GM.PMM.prixTotalNegocie;
         }
 
-        txt_PrixAPayer.text = prixCarte.ToString();
+        MiseAJourPrixAPayer(prixCarte);
 
         carteAValider.InitialiserCarte();
         carteAValider.MiseAJourVisuelCarte(true, "Panneau_Validation", 1);
@@ -235,6 +246,29 @@ public class PanneauValidationManager : MonoBehaviour
 
         // AJOUT AU REGISTRE
         GM.RM.AjouterCarteAuRegistre(joueurCible, carteAValider);
+    }
+
+    public void MiseAJourPrixAPayer(int prixCarteAValider)
+    {
+        txt_PrixAPayer.text = Mathf.Abs(prixCarteAValider).ToString();
+    }
+
+    // ============================================================
+    // ACCES BOUTON PAYER
+    // ============================================================
+
+    public void DefinirAccesBoutonPayer()
+    {
+        if (Mathf.Abs(prixCarte) <= GM.SM.ObtenirScore(GM.joueurActif).scorePiece)
+        {
+            boutonPayer.GetComponent<BoxCollider2D>().enabled = true;
+            boutonPayer.GetComponent<SpriteRenderer>().color = GM.BM.couleur_Bout_Accessible;
+        }
+        else
+        {
+            boutonPayer.GetComponent<BoxCollider2D>().enabled = false;
+            boutonPayer.GetComponent<SpriteRenderer>().color = GM.BM.couleur_Bout_Inaccessible;
+        }
     }
 
     // ============================================================
@@ -312,15 +346,18 @@ public class PanneauValidationManager : MonoBehaviour
     // ============================================================
     // VALIDATION ACHAT CARTE
     // ============================================================
-
-    public void ValiderAchatCarte()
+    public void DemanderValidationAchatCarte()
+    {
+        StartCoroutine(DemanderValidationAchatCarte_Coroutine());
+    }
+    public IEnumerator DemanderValidationAchatCarte_Coroutine()
     {
         GM.interaction_Verrouillee = true;
 
-        carteAValider.MiseAJourVisuelCarte(true, "PremierPlan", 1000);
+        carteAValider.MiseAJourVisuelCarte(true, "PremierPlan", 100);
         carteAValider.gameObject.transform.SetParent(GM.DM.defausse_Actif.transform, true);
-        
-        GM.SM.ModifierScore(GM.joueurActif, Ressource.Piece, -prixCarte);
+
+        yield return StartCoroutine(GM.SM.ModifierScore_Coroutine(GM.joueurActif, Ressource.Piece, prixCarte, boutonPayer));
         cartePayee = true;
 
         FermetureDuPanneauValidation();
@@ -330,7 +367,7 @@ public class PanneauValidationManager : MonoBehaviour
     private IEnumerator ValiderAchatCarte_Coroutine()
     {
         yield return StartCoroutine(AnimationAquisitionNouvelleCarte_Coroutine(carteAValider));
-        StartCoroutine(GM.PAM.ValiderFinAction_Coroutine());
+        GM.PAM.ValiderFinAction();
     }
 
     private IEnumerator AnimationAquisitionNouvelleCarte_Coroutine(Carte carteCible)

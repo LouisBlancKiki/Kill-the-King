@@ -32,10 +32,10 @@ public static class Elements
         Forge,
         Moulin,
         Chapelle,
-        Tribunal,
+        Sanctuaire,
         Rempart,
         Canon,
-        Monument,
+        Flambeau,
         Vide
     }
 
@@ -62,10 +62,9 @@ public static class Elements
         Architecte,
         Forgeron,
         Aumonier,
-        Magistrat,
+        Inquisiteur,
         Mendiant,
         Artilleur,
-        Assassin,
     }
     public enum Ressource
     {
@@ -74,10 +73,18 @@ public static class Elements
         Pierre,
         Charbon,
         Metal,
-        Piece
+        Piece,
+        Aucune
+    }
+    public enum TypeActionPersonnage
+    {
+        Aucun,
+        Plateau,
+        Jugement,
+        Autre
     }
 
-    public enum Action
+    public enum ActionPersonnage
     {
         Semer,
         Recolter,
@@ -93,7 +100,7 @@ public static class Elements
         Bannir,
         Bombarder,
         Manoeuvrer,
-        Assassiner,
+        Condamner,
         Construire_Maison,
         Construire_Marche,
         Construire_Taverne,
@@ -101,14 +108,63 @@ public static class Elements
         Construire_Forge,
         Construire_Moulin,
         Construire_Chapelle,
-        Construire_Tribunal,
+        Construire_Sanctuaire,
         Construire_Rempart,
         Construire_Canon,
         Construire_Monument,
         Demolir,
-        Ravitailler
+        Ravitailler, 
+        Reparer,
+        Aucune
     }
 
+    public static TypeActionPersonnage ObtenirTypeAction(ActionPersonnage actionCible)
+    {
+        switch (actionCible)
+        {
+            case ActionPersonnage.Semer:
+            case ActionPersonnage.Recolter:
+            case ActionPersonnage.Planter:
+            case ActionPersonnage.Couper:
+            case ActionPersonnage.Creuser:
+            case ActionPersonnage.Extraire:
+            case ActionPersonnage.Bombarder:
+            case ActionPersonnage.Manoeuvrer:
+            case ActionPersonnage.Demolir:
+            case ActionPersonnage.Reparer:
+            case ActionPersonnage.Convertir:
+            case ActionPersonnage.Celebrer:
+            case ActionPersonnage.Construire_Maison:
+            case ActionPersonnage.Construire_Marche:
+            case ActionPersonnage.Construire_Taverne:
+            case ActionPersonnage.Construire_Entrepot:
+            case ActionPersonnage.Construire_Forge:
+            case ActionPersonnage.Construire_Moulin:
+            case ActionPersonnage.Construire_Chapelle:
+            case ActionPersonnage.Construire_Sanctuaire:
+            case ActionPersonnage.Construire_Rempart:
+            case ActionPersonnage.Construire_Canon:
+            case ActionPersonnage.Construire_Monument:
+
+                return TypeActionPersonnage.Plateau;
+
+            case ActionPersonnage.Promouvoir:
+            case ActionPersonnage.Bannir:
+            case ActionPersonnage.Condamner:
+
+                return TypeActionPersonnage.Jugement;
+
+            case ActionPersonnage.Marchander:
+            case ActionPersonnage.Recruter:
+            case ActionPersonnage.Ravitailler:
+
+                return TypeActionPersonnage.Autre;
+
+            default:
+
+                return TypeActionPersonnage.Aucun;
+        }
+    }
 }
 
 

@@ -33,14 +33,9 @@ public class BoutonManager : MonoBehaviour
         GM.PMM.DefinirNbRessourceSelectionee(-1);
     }
 
-    public void Bouton_Marche_Negocier()
-    {
-        GM.PMM.DemanderAffichagePanneauValidation();
-    }
-
     public void Bouton_Validation_Payer()
     {
-        GM.PVM.ValiderAchatCarte();
+        GM.PVM.DemanderValidationAchatCarte();
     }
 
     public void Bouton_Validation_Annuler()
@@ -58,4 +53,23 @@ public class BoutonManager : MonoBehaviour
         GM.PIM.AnnulerImportation();
     }
 
+    public void Bouton_Canon_Feu()
+    {
+        GM.PTCM.DemanderLeTirDuCanon();
+    }
+
+    public void Bouton_Canon_CesserLeFeu()
+    {
+        GM.PTCM.CesserLeFeu();
+    }
+
+    public void Bouton_Jugement_Valider()
+    {
+        GM.PJM.ValiderJugement();
+    }
+
+    public void Bouton_Jugement_Annuler()
+    {
+        GM.PJM.FermeturePanneauJugement();
+    }
 }

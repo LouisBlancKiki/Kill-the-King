@@ -13,20 +13,23 @@ MonoBehaviour:
   m_Name: Tuile_Data_Foret
   m_EditorClassIdentifier: 
   type: 3
+  estBombardable: 0
   pointDeVieMax: 0
-  tuileNiveauMinimumRecoltable: 0
+  estEvolutif: 1
+  niveauDeDepart: 0
+  tuileNiveauMinimumRecoltable: 1
   tuileNiveauMaximum: 10
   nbRessourcesRecolte: 1
-  estEvolutif: 1
   liste_SpriteSelonNiveau:
-  - {fileID: 21300000, guid: b84031493b14eee47b335d3d84a79dac, type: 3}
-  - {fileID: 21300000, guid: 86998c693d2f4284688c6aa277e10724, type: 3}
-  - {fileID: 21300000, guid: 6ece068f79847de448d18e1fe9a293d7, type: 3}
-  - {fileID: 21300000, guid: 0cb7d96d1e6149d449200522b5ad220f, type: 3}
-  - {fileID: 21300000, guid: 61b4dde81d51df146a64fca033d33882, type: 3}
-  - {fileID: 21300000, guid: 1f55bba3810d48f4d8813e2af75e1c88, type: 3}
-  - {fileID: 21300000, guid: 1796170e1f1336244995905a4d25ffdc, type: 3}
-  - {fileID: 21300000, guid: 62214f4b2c70eb846a35634148537f8d, type: 3}
-  - {fileID: 21300000, guid: 8c6027959c8cbaf4d8db564bf3b32132, type: 3}
-  - {fileID: 21300000, guid: c0800c23e6f10104ab02086bf4b5d720, type: 3}
-  - {fileID: 21300000, guid: a0470fa0f28fc7c4eb210ecf51874c2a, type: 3}
+  - {fileID: 21300000, guid: 8fdfc3b30d8259c4cb09de8847d8f3a5, type: 3}
+  - {fileID: 21300000, guid: 49034da4403609043a2efed7e62d90e5, type: 3}
+  - {fileID: 21300000, guid: a9ab24179fccbb74087f1022429fd1cb, type: 3}
+  - {fileID: 21300000, guid: 0795f9330ce94904d88baadcb6289625, type: 3}
+  - {fileID: 21300000, guid: 78eb413cebe0b9246a50fd84f4ba4e4c, type: 3}
+  - {fileID: 21300000, guid: 418014ac5786445409dc108bc4704257, type: 3}
+  - {fileID: 21300000, guid: dd09b01f20e5e6445b6836690d5dd111, type: 3}
+  - {fileID: 21300000, guid: cdb5175edb1b547478b5b44fd2e5f86a, type: 3}
+  - {fileID: 21300000, guid: 5e7720e3a1b27ec4f82e7724f7fa4b50, type: 3}
+  - {fileID: 21300000, guid: ead139422d5e02449b08c775afa196a7, type: 3}
+  - {fileID: 21300000, guid: ee1443f6a26ed0d4282775369a70664a, type: 3}
+  - {fileID: 21300000, guid: 50b915a66fe3668499438a5a5b53d0dc, type: 3}

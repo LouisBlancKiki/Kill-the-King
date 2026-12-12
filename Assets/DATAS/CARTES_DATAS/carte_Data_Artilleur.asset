@@ -15,25 +15,35 @@ MonoBehaviour:
   type: 1
   nom: 17
   tuilePrerequise: 16
-  resource: 0
+  recrutable: 1
+  condamnable: 1
+  bannissable: 1
+  promouvable: 1
   sprite_Carte: {fileID: 21300000, guid: 2630dd73f37229e4298cb4aac33d2b96, type: 3}
   sprite_EnteteAction: {fileID: 21300000, guid: c1bccaa2c74c39e4693473b7dd27bd0c, type: 3}
   liste_Sprite_Bouton_Action:
   - {fileID: 21300000, guid: 56b1f2cacafa7c8439913736cbf3a7e7, type: 3}
   - {fileID: 21300000, guid: 5218d484e75e9e84c90ae36f2ca1faa4, type: 3}
+  - {fileID: 21300000, guid: 92bad8c2ab502aa4fa5cdb41b6c753f0, type: 3}
   liste_Sprite_BoutonSelect_Action:
   - {fileID: 21300000, guid: 07dd5c4d8a1992040a3faf5fa68d6e76, type: 3}
   - {fileID: 21300000, guid: 2f3d9c084e20eb9459f784c73ab372c4, type: 3}
+  - {fileID: 21300000, guid: 460fede676527e34fba72e9890328846, type: 3}
   liste_Sprite_Info_Action:
   - {fileID: 21300000, guid: ae4f7d6d91e23b54cb2c833da4d94c1c, type: 3}
   - {fileID: 21300000, guid: fa85cc71d6c5dd64b85fea7a9a28eab8, type: 3}
-  liste_Action: 0c0000000d000000
-  recrutable: 1
+  - {fileID: 21300000, guid: c983b7167ba068244b1aacf4c5080dcd, type: 3}
+  liste_Action: 0c0000000d0000001c000000
   sprite_BoutonRecrut: {fileID: 21300000, guid: 353485ecdaf96374da0c6a6daa06a847, type: 3}
-  prixEnPiece: 12
-  coutEnNourriture: 1
+  prixEnPiece: -22
+  coutEnNourriture: -1
   coutEnBois: 0
   coutEnPierre: 0
-  coutEnCharbon: 1
+  coutEnCharbon: -1
   coutEnMetal: 0
+  emplacementRessource_1: 0
+  emplacementRessource_2: 3
+  emplacementRessource_3: 6
+  emplacementRessource_4: 6
+  emplacementRessource_5: 6
   carteGameObject: {fileID: 4546394304669347893, guid: c0e4b2e6d0923e041bdb7210466d5295, type: 3}

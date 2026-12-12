@@ -47,7 +47,11 @@ public class Bouton_Marche_Ressource : MonoBehaviour
     
     private void OnMouseDown()
     {
+        Debug.Log("<b><color=#FF80FF> [ CLIC GAUCHE ] : " + gameObject.name + "</color></b>");
+        
         GM.PMM.DefinirRessourceSelectionnee(ressource);
+        GM.PMM.DemanderAffichagePanneauValidation();
+
     }
 
     public void SelectionnerBouton()
